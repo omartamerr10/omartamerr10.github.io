@@ -488,7 +488,7 @@ body.has-win .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <section class="finale" id="contact" data-shape="galaxy" data-name="Contact" data-tint="232,201,143">
-    <p class="kicker" data-scramble style="pointer-events:auto">Open to graduate and junior roles</p>
+    <p class="kicker" data-scramble style="pointer-events:auto">Open to new opportunities</p>
     <h2 class="talk" aria-label="Let's talk" style="pointer-events:auto"></h2>
     <div class="contact-mail" style="pointer-events:auto"><code id="email">omartamer1009@gmail.com</code><button class="btn btn-p mag" id="copy" type="button">Copy email</button><a class="btn btn-g mag" href="https://linkedin.com/in/omar-tamer-farouk">LinkedIn <span class="arr" aria-hidden="true">↗</span></a><a class="btn btn-g mag" href="https://github.com/omartamerr10">GitHub <span class="arr" aria-hidden="true">↗</span></a></div>
   </section>
@@ -625,7 +625,7 @@ RENDER.about = (b) => {
     <div class="ph"><img src="../assets/img/omar-cutout.webp" alt="Portrait of Omar Tamer" width="720" height="742"></div>
     <div>
       <h1>Omar Tamer</h1><p class="ar" lang="ar" dir="rtl" style="text-align:left">عمر تامر</p>
-      <p class="role">Software engineer in Cairo, open to graduate and junior roles</p>
+      <p class="role">Software engineer in Cairo, open to new opportunities</p>
       <p class="bio">I build full-stack apps, AI systems and the odd 3D game. I graduated in Computer Science and Engineering from the German University in Cairo, worked on ERP modules clients run every day, and wrote a thesis where a genetic algorithm tunes a deep-learning cartoonizer.</p>
       <div class="facts"><span>GUC, class of 2026</span><span>Thesis graded Excellent</span><span>Arabic · English · French</span><span>German and Spanish, fair</span></div>
     </div></div>
@@ -676,7 +676,7 @@ RENDER.projects = (b, ctx) => {
 
 RENDER.mail = (b) => {
   b.classList.add('pad');
-  b.innerHTML = `<div class="mail"><h2>Let's build something together</h2><p>I'm looking for graduate and junior software roles in Cairo or remote. Email is the fastest way to reach me.</p>
+  b.innerHTML = `<div class="mail"><h2>Let's build something together</h2><p>I'm open to new opportunities: full-stack, backend or applied AI roles, in Cairo or remote. Email is the fastest way to reach me.</p>
     <div class="addr"><code>${EMAIL}</code><button class="btn btn-p" id="cp">Copy email</button></div>
     <div class="links"><a class="btn btn-g" href="mailto:${EMAIL}">Open in mail app</a><a class="btn btn-g" href="https://linkedin.com/in/omar-tamer-farouk" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn btn-g" href="https://github.com/omartamerr10" target="_blank" rel="noopener">GitHub ↗</a></div></div>`;
   const cp = b.querySelector('#cp');
@@ -1010,7 +1010,7 @@ RENDER.maze = (b, ctx) => {
 
   /* ---------- loader ---------- */
   const ldNum = document.getElementById('ldNum'), ldBar = document.getElementById('ldBar'), ldMsg = document.getElementById('ldMsg'), loader = document.getElementById('loader');
-  let loadP = reduce ? 1 : 0, loaded = false; const msgs = ['Assembling 14,000 particles', 'Sampling a portrait', 'Generating a maze', 'Wiring a knowledge graph', 'Pumping up the handball'];
+  let loadP = reduce ? 1 : 0, loaded = false; const msgs = [`Assembling ${phoneW() ? '9,000' : '14,000'} particles`, 'Sampling a portrait', 'Generating a maze', 'Wiring a knowledge graph', 'Pumping up the handball']; { const lm = document.getElementById('ldMsg'); if (lm) lm.textContent = msgs[0]; }
   const finishLoad = () => { if (loaded) return; loaded = true; loader.classList.add('done'); body.classList.remove('loading'); body.classList.add('ready'); setTimeout(() => document.querySelector('.hero').classList.add('ready-text'), 250); setTimeout(() => loader.remove(), 1300); };
   const ldStart = performance.now();
   const ldTick = (now) => { if (loaded) return; const k = Math.min(1, (now - ldStart)/2200); loadP = 1 - Math.pow(1 - k, 3);
