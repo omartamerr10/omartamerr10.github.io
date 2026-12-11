@@ -811,7 +811,7 @@ const tick = () => { $('#clock').textContent = 'Cairo ' + fmt.format(new Date())
 .ovs-veil{position:fixed;inset:0;z-index:99999;pointer-events:none;background:#0f1a2a;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
 .ovs-veil.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
 @media (prefers-reduced-motion:reduce){.ovs-panel{animation:none}.ovs-veil{transition:none}}
-@media (max-width:760px){.ovs{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}body.has-win .ovs{display:none}}
+.ovs{z-index:2147483000!important}@media (max-width:760px){.ovs{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
 </style>
 <script>
 (() => {
