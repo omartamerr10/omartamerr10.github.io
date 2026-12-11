@@ -49,7 +49,7 @@
   /* ---------- what I know: every answer comes from the portfolio ---------- */
   const KB = [
     { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
-      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels.",
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels, and I'm open to new opportunities.",
       links:[L('My CV', CV), L('GitHub', GH)], next:['powerline','thesis','skills'] },
     { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
       a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
@@ -95,7 +95,7 @@
     { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
       a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
     { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
-      a:"I work at Powerline as an ERP Support Engineer and Software Developer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      a:"Yes, I'm open to new opportunities: full-stack, backend or applied AI roles, in Cairo or remote. The fastest way to reach me is email, omartamer1009@gmail.com, and I usually reply within a day.",
       links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
     { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
       a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
