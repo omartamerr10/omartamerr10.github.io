@@ -181,7 +181,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   resize(); addEventListener('resize', resize);
 
   const isSolid = (tx, ty) => solid.has(key(tx, ty));
-  const hitBlock = (tx, ty) => { const b = blocks.find(b => b.x === tx && b.y === ty); if (!b) return; b.bump = 1; window.__sfx && window.__sfx(b.used ? 'tick' : 'block'); if (!b.used){ b.used = true; found++; document.getElementById('hPr').textContent = found; burst(tx*T + 16, ty*T, '#ffcc4d', 16); setTimeout(() => openCard(b.id), 260); } };
+  const hitBlock = (tx, ty) => { const b = blocks.find(b => b.x === tx && b.y === ty); if (!b) return; b.bump = 1; window.__sfx && window.__sfx(b.used ? 'tick' : 'block'); if (!b.used){ b.used = true; found++; document.getElementById('hPr').textContent = found; burst(tx*T + 16, ty*T, '#ffcc4d', 16); setTimeout(() => (window.__cardFrom = { x:(tx*T + 16 - camX)*scale/Math.min(2, devicePixelRatio || 1), y:(ty*T + 16 + offY)*scale/Math.min(2, devicePixelRatio || 1) }, openCard(b.id)), 260); } };
 
   function move(dt){
     const accel = P.on ? 2200 : 1400, max = 230, fr = P.on ? 1800 : 300;
@@ -287,8 +287,17 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     else { const c = CARDS[id]; mcard.innerHTML = `${shot(id)}<p class="tag">${c.tag}</p><h2 id="mTitle">${c.title}</h2><p>${c.body}</p><ul>${c.chips.map(x => `<li>${x}</li>`).join('')}</ul><div class="mrow"><button class="mbtn go" type="button" id="cont">CONTINUE ▶</button>${c.link ? `<a class="mbtn lk" href="${c.link}">CODE ↗</a>` : ''}</div>`;
       mcard.querySelector('#cont').addEventListener('click', closeCard); }
     modal.classList.add('on'); setTimeout(() => (mcard.querySelector('#cont') || mcard.querySelector('a'))?.focus(), 60);
+    const o = window.__cardFrom; window.__cardFrom = null; cardFrom = o;
+    if (o && mcard.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){ const r = mcard.getBoundingClientRect();
+      mcard.animate([{ transform:`translate(${o.x - (r.left + r.width/2)}px,${o.y - (r.top + r.height/2)}px) scale(.06)`, opacity:.6 }, { transform:'translate(0,0) scale(1.04)', opacity:1, offset:.75 }, { transform:'none', opacity:1 }], { duration:520, easing:'steps(9, end)' }); }
   }
-  function closeCard(){ modal.classList.remove('on'); state = 'play'; last = performance.now(); }
+  let cardFrom = null;
+  function closeCard(){ const o = cardFrom; cardFrom = null;
+    const done = () => { modal.classList.remove('on'); state = 'play'; last = performance.now(); };
+    if (!o || !mcard.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    const r = mcard.getBoundingClientRect(); state = 'card';
+    const a = mcard.animate([{ transform:'none', opacity:1 }, { transform:`translate(${o.x - (r.left + r.width/2)}px,${o.y - (r.top + r.height/2)}px) scale(.06)`, opacity:.4 }], { duration:340, easing:'steps(6, end)', fill:'forwards' });
+    a.onfinish = () => { done(); a.cancel(); }; }
 
   /* ---------------- input ---------------- */
   const KM = { ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ArrowUp:'jump', w:'jump', W:'jump', ' ':'jump' };
