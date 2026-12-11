@@ -378,6 +378,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .ovs[data-pos$="l"] .ovs-panel{left:0}
 .ovs[data-pos$="r"] .ovs-panel{right:0}
 .ovs-panel[hidden]{display:none}
+.ovs-panel{max-height:calc(100svh - 90px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media (max-height:760px){.ovs-panel a{padding:7px 10px}.ovs-panel a span{font-size:12px}}
+@media (max-height:600px){.ovs-panel a span{display:none}.ovs-panel a{padding:7px 10px}}
 @keyframes ovsIn{from{opacity:0;transform:scale(.92) translateY(8px)}}
 .ovs-h{margin:4px 10px 8px;font:600 11px/1 "Inter",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#718096}
 .ovs-panel a{display:grid;gap:2px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#0f1a2a;transition:background-color .15s}
@@ -399,7 +402,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   const cur = root.dataset.current;
   try { localStorage.setItem('omar-view', cur); } catch {}
   panel.querySelector(`[data-v="${cur}"]`)?.setAttribute('aria-current', 'page');
-  const toggle = (open) => { panel.hidden = !open; pill.setAttribute('aria-expanded', String(open)); if (open) panel.querySelector('a')?.focus(); };
+  const fit = () => { const r = pill.getBoundingClientRect(), top = root.dataset.pos[0] === 't'; panel.style.maxHeight = Math.max(160, (top ? innerHeight - r.bottom : r.top) - 22) + 'px'; };
+  addEventListener('resize', () => { if (!panel.hidden) fit(); });
+  const toggle = (open) => { if (open) fit(); panel.hidden = !open; pill.setAttribute('aria-expanded', String(open)); if (open) panel.querySelector('a')?.focus(); };
   pill.addEventListener('click', e => { e.stopPropagation(); toggle(panel.hidden); });
   document.addEventListener('click', e => { if (!root.contains(e.target)) toggle(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); pill.focus(); } });
