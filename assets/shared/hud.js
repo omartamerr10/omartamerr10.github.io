@@ -20,7 +20,7 @@
     { v:'og', name:'The OG', c:'#8a7f6e', d:'The original portfolio' },
   ];
   const href = v => ROOT + (v === 'hub' ? 'index.html' : v + '/index.html');
-  const SOUND_VIEWS = ['cinematic', 'arcade'];
+  const SOUND_VIEWS = ['hub','pro','cinematic','os','board','arcade','storybook','egypt','og'];
   const PROG_VIEWS = ['pro', 'cinematic', 'og'];
 
   /* ---------- small storage helpers that never throw ---------- */
@@ -199,9 +199,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
   const hud = document.createElement('div');
   hud.className = 'ohud'; hud.dataset.view = VIEW; hud.setAttribute('role', 'region'); hud.setAttribute('aria-label', 'Views and chat');
-  const face = `<span class="oc-face" aria-hidden="true"><img src="${ROOT}assets/img/story/center.webp" alt="" width="64" height="64"></span>`;
+  const FACE = n => `${ROOT}assets/img/face/${n}.webp`;
+  const face = `<span class="oc-face" aria-hidden="true"><img src="${FACE('center')}" alt="" width="64" height="64" decoding="async"></span>`;
   const sw = VIEW === 'hub' ? '' : `<div class="ovs">
-      <button class="ovs-pill hud-btn" type="button" aria-expanded="false" aria-controls="ovsPanel" aria-label="Switch view"><span class="ovs-dots" aria-hidden="true">${VIEWS.map(x => `<i style="--c:${x.c}" class="${x.v === VIEW ? 'here' : seen.has(x.v) ? 'seen' : ''}"></i>`).join('')}</span><span class="hud-t">Switch view</span></button>
+      <button class="ovs-pill hud-btn" type="button" aria-expanded="false" aria-controls="ovsPanel" aria-label="Switch view"><span class="ovs-dots" aria-hidden="true">${VIEWS.map((x, i) => `<i style="--c:${x.c};--i:${i}" class="${x.v === VIEW ? 'here' : seen.has(x.v) ? 'seen' : ''}"></i>`).join('')}</span><span class="hud-t">Switch view</span></button>
       <div class="ovs-panel" id="ovsPanel" role="menu" aria-label="Eight views" hidden>
         <div class="ovs-head"><p class="ovs-h">Eight ways to meet Omar</p><p class="ovs-prog"><span>${seen.size} of 8 explored</span><i aria-hidden="true"><b style="--p:${seen.size/8*100}%"></b></i></p></div>
         ${VIEWS.map(x => `<a class="ovs-v${seen.has(x.v) && x.v !== VIEW ? ' seen' : ''}" role="menuitem" href="${href(x.v)}" data-v="${x.v}" style="--c:${x.c}"${x.v === VIEW ? ' aria-current="page"' : ''}><b>${x.name}</b><span>${x.d}</span><em></em></a>`).join('')}
@@ -223,15 +224,77 @@
     </div>`;
   document.body.appendChild(hud);
 
+  /* ---------- morph: a panel grows out of the thing you pressed and shrinks back into it ---------- */
+  const SPRING = 'cubic-bezier(.2,1.12,.32,1)', SNAP = 'cubic-bezier(.55,0,.35,1)';
+  // the shape between a button (b) and a panel (p): px/py say how far each axis has travelled
+  function shape(el, from){
+    const p = el.getBoundingClientRect(), b = from.getBoundingClientRect();
+    if (!p.width || !p.height || !b.width || !b.height) return null;
+    const R = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18;
+    const at = (px, py) => { const w = b.width + (p.width - b.width)*px, h = b.height + (p.height - b.height)*py, l = b.left + (p.left - b.left)*px, t = b.top + (p.top - b.top)*py;
+      const sx = Math.max(.03, w/p.width), sy = Math.max(.03, h/p.height), r = px === 1 && py === 1 ? R : Math.min(w, h)/2;
+      return { transform:`translate(${l - p.left}px,${t - p.top}px) scale(${sx},${sy})`, borderRadius:`${r/sx}px / ${r/sy}px` }; };
+    // if the panel sits above or below its button, widen first and then unfold; otherwise grow evenly
+    const stacked = p.bottom <= b.top + 4 || p.top >= b.bottom - 4;
+    return { shut: at(0, 0), mid: stacked ? at(.9, .16) : at(.5, .5), open: at(1, 1) };
+  }
+  function absorb(btn){ if (btn && btn.animate && !reduce) btn.animate([{ transform:'scale(1)' }, { transform:'scale(1.14)' }, { transform:'scale(.97)' }, { transform:'scale(1)' }], { duration:420, easing:'ease-out' }); }
+  function morph(el, from, open, done){
+    const token = (el.__mt = (el.__mt || 0) + 1);
+    el.getAnimations().forEach(a => a.cancel()); [...el.children].forEach(k => k.getAnimations().forEach(a => a.cancel()));
+    if (open) el.hidden = false;
+    const sh = from && !reduce && el.animate ? shape(el, from) : null;
+    if (!sh){ el.hidden = !open; done && done(); return; }
+    el.style.transformOrigin = '0 0';
+    const kids = [...el.children];
+    if (open){
+      const a = el.animate([{ ...sh.shut, opacity:.55, easing:'cubic-bezier(.3,.6,.4,1)' }, { ...sh.mid, opacity:1, offset:.32, easing:SPRING }, { ...sh.open, opacity:1 }], { duration:620 });
+      kids.forEach((k, i) => k.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:380, delay:210 + Math.min(i, 8)*40, easing:'cubic-bezier(.2,.9,.1,1)', fill:'backwards' }));
+      a.onfinish = () => { if (el.__mt === token){ el.style.transformOrigin = ''; done && done(); } };
+    } else {
+      kids.forEach(k => k.animate([{ opacity:1 }, { opacity:0 }], { duration:120, fill:'forwards' }));
+      const a = el.animate([{ ...sh.open, opacity:1, easing:'cubic-bezier(.5,0,.7,.4)' }, { ...sh.mid, opacity:.9, offset:.6, easing:'cubic-bezier(.3,.6,.4,1)' }, { ...sh.shut, opacity:.4 }], { duration:430, delay:40, fill:'forwards' });
+      a.onfinish = () => { if (el.__mt !== token) return; el.hidden = true; a.cancel(); kids.forEach(k => k.getAnimations().forEach(x => x.cancel())); el.style.transformOrigin = ''; absorb(from); done && done(); };
+    }
+  }
+  window.__morph = morph;
+
+  /* windows in OmarOS and Cinematic fly out of what you clicked and back into the dock */
+  let lastPress = null, lastPressT = 0;
+  const notePress = el => { if (el && !el.closest('.ohud')){ lastPress = el; lastPressT = performance.now(); } };
+  addEventListener('pointerdown', e => notePress(e.target.closest && e.target.closest('button,a,[role=button],[data-app],.dicon')), true);
+  addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') notePress(document.activeElement !== document.body ? document.activeElement : null); }, true);
+  window.__winIn = w => {
+    const src = lastPress && performance.now() - lastPressT < 1500 && document.contains(lastPress) && !w.contains(lastPress) ? lastPress : null; lastPress = null;
+    if (reduce || !w.animate) return;
+    const sh = src ? shape(w, src) : null; w.style.animation = 'none'; w.style.transformOrigin = '0 0';
+    const a = sh ? w.animate([{ ...sh.shut, opacity:.4, easing:'cubic-bezier(.3,.6,.4,1)' }, { ...sh.mid, opacity:1, offset:.3, easing:SPRING }, { ...sh.open, opacity:1 }], { duration:560 })
+                 : w.animate([{ opacity:0, transform:'scale(.92) translateY(14px)' }, { opacity:1, transform:'none' }], { duration:420, easing:SPRING });
+    a.onfinish = () => { w.style.transformOrigin = ''; };
+    window.__sfx('open');
+  };
+  window.__winOut = (w, target, done) => {
+    if (reduce || !w.animate){ done(); return; }
+    const sh = target && target.getClientRects().length ? shape(w, target) : null; w.style.transformOrigin = '0 0'; w.style.pointerEvents = 'none';
+    const a = sh ? w.animate([{ ...sh.open, opacity:1, easing:'cubic-bezier(.5,0,.7,.4)' }, { ...sh.mid, opacity:.85, offset:.6, easing:'cubic-bezier(.3,.6,.4,1)' }, { ...sh.shut, opacity:.15 }], { duration:440, fill:'forwards' })
+                 : w.animate([{ opacity:1, transform:'none' }, { opacity:0, transform:'scale(.9) translateY(18px)' }], { duration:260, easing:SNAP, fill:'forwards' });
+    a.onfinish = () => { done(); absorb(target); };
+    window.__sfx('close');
+  };
+
   /* ---------- Switch view ---------- */
   const pill = hud.querySelector('.ovs-pill'), vpanel = hud.querySelector('.ovs-panel');
   const fab = hud.querySelector('.oc-fab'), panel = hud.querySelector('.oc-panel');
-  function closeAll(except){ if (vpanel && except !== vpanel && !vpanel.hidden){ vpanel.hidden = true; pill.setAttribute('aria-expanded', 'false'); } if (except !== panel && !panel.hidden) openChat(false, true); }
+  const buzz = ms => { if (coarse && navigator.vibrate) try { navigator.vibrate(ms); } catch {} };
+  function closeAll(except){ if (vpanel && except !== vpanel && !vpanel.hidden && !vpanel.__closing){ vpanel.__closing = true; pill.setAttribute('aria-expanded', 'false'); hud.classList.remove('panel-open'); morph(vpanel, pill, false, () => { vpanel.__closing = false; }); } if (except !== panel && !panel.hidden && !panel.__closing) openChat(false, true); }
   if (pill){
     const fit = () => { const r = hud.getBoundingClientRect(); vpanel.style.maxHeight = Math.max(200, r.top - 24) + 'px'; };
-    const toggle = open => { if (open){ closeAll(vpanel); fit(); } vpanel.hidden = !open; pill.setAttribute('aria-expanded', String(open)); if (open) vpanel.querySelector('[aria-current], a')?.focus({ preventScroll:true }); };
+    const toggle = open => { if (open === !vpanel.hidden && !vpanel.__closing) return; if (open){ closeAll(vpanel); fit(); }
+      pill.setAttribute('aria-expanded', String(open)); hud.classList.toggle('panel-open', open); window.__sfx(open ? 'open' : 'close'); buzz(6);
+      vpanel.__closing = !open; morph(vpanel, pill, open, () => { vpanel.__closing = false; });
+      if (open) setTimeout(() => vpanel.querySelector('[aria-current], a')?.focus({ preventScroll:true }), 120); };
     pill.addEventListener('click', e => { e.stopPropagation(); toggle(vpanel.hidden); if (!vpanel.hidden) track('switch-open'); });
-    document.addEventListener('click', e => { if (!vpanel.hidden && !vpanel.contains(e.target) && e.target !== pill) toggle(false); });
+    document.addEventListener('click', e => { if (!vpanel.hidden && !vpanel.__closing && !vpanel.contains(e.target) && !pill.contains(e.target)) toggle(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !vpanel.hidden){ toggle(false); pill.focus(); } });
     addEventListener('resize', () => { if (!vpanel.hidden) fit(); });
     vpanel.querySelector('.ovs-share').addEventListener('click', () => {
@@ -269,21 +332,21 @@
   log.addEventListener('click', e => { if (e.target.closest('[data-copy]')){ copy(EMAIL, 'Email copied: ' + EMAIL); track('copy-email'); } });
   let busy = false; const queue = [];
   function reply(r, nextDefault){
-    const dots = add('bot', '<span class="oc-dots"><i></i><i></i><i></i></span>');
+    const dots = add('bot', '<span class="oc-dots"><i></i><i></i><i></i></span>'); mood('thinking', 99999);
     const wait = reduce ? 0 : Math.min(1000, 360 + r.a.length*2.5);
     setTimeout(() => {
       dots.innerHTML = '<p></p>'; const p = dots.querySelector('p'); const text = r.a; let i = 0;
       const finish = () => { const lh = linksHTML(r.links); if (lh) dots.insertAdjacentHTML('beforeend', lh);
         const next = r.next || nextDefault || ['projects','hire','contact']; chipBtns(next);
         history.push({ who:'bot', html: '<p>' + esc(text) + '</p>' + lh }); save(next);
-        busy = false; log.scrollTop = log.scrollHeight; if (r.fx) r.fx(); if (queue.length) ask(queue.shift()); };
+        busy = false; log.scrollTop = log.scrollHeight; mood('happy', 1400); window.__sfx('msg'); if (r.fx) r.fx(); if (queue.length) ask(queue.shift()); };
       if (reduce){ p.textContent = text; finish(); return; }
       const step = () => { i = Math.min(text.length, i + 4); p.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; if (i < text.length) requestAnimationFrame(step); else finish(); };
       step();
     }, wait);
   }
   function ask(q){ q = q.trim(); if (!q) return; if (busy){ queue.push(q); return; } busy = true; lastQ = q; add('me', '<p>' + esc(q) + '</p>'); history.push({ who:'me', html:'<p>' + esc(q) + '</p>', q }); save(); hud.classList.add('talked'); const r = answer(q); track('ask-' + (r.id || 'other')); reply(r); }
-  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; if (v.trim()) window.__sfx('send'); ask(v); });
   let started = false;
   function start(){
     if (started) return; started = true;
@@ -296,60 +359,166 @@
       if (last?.who === 'me' && last.q){ busy = true; reply(answer(last.q)); }
     } else { reply({ a: voice.hello }, voice.chips); }
   }
-  function openChat(on, quiet){
+  function openChat(on, quiet, from){
+    if (on === !panel.hidden && !panel.__closing) return;
     if (on) closeAll(panel);
-    panel.hidden = !on; hud.classList.toggle('chat-open', on); fab.setAttribute('aria-expanded', String(on));
-    if (on){ start(); track('chat-open'); if (!coarse) setTimeout(() => input.focus({ preventScroll:true }), 60); }
+    hud.classList.toggle('chat-open', on); fab.setAttribute('aria-expanded', String(on)); window.__sfx(on ? 'open' : 'close'); buzz(6);
+    panel.__closing = !on;
+    morph(panel, on ? (from || fab) : fab, on, () => { panel.__closing = false; });
+    if (on){ start(); mood('wow', 700); hideTip(); track('chat-open'); if (!coarse) setTimeout(() => input.focus({ preventScroll:true }), 200); }
     else if (!quiet) fab.focus({ preventScroll:true });
   }
-  fab.addEventListener('click', e => { e.stopPropagation(); openChat(panel.hidden); });
+  fab.addEventListener('click', e => { e.stopPropagation(); openChat(panel.hidden || panel.__closing); });
   hud.querySelector('.oc-x').addEventListener('click', () => openChat(false));
   hud.querySelector('.oc-clear').addEventListener('click', () => { history = []; SS.set('omar-chat', null); log.replaceChildren(); started = false; start(); });
   hud.querySelector('.oc-copy').addEventListener('click', () => { copy(EMAIL, 'Email copied: ' + EMAIL); track('copy-email'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) openChat(false); });
-  document.addEventListener('click', e => { if (!panel.hidden && !hud.contains(e.target) && !e.target.closest('[data-ask]') && innerWidth > 560) openChat(false, true); });
-  window.__askOmar = { open: () => openChat(true), ask: q => { openChat(true); setTimeout(() => ask(q), started && history.length ? 50 : 1300); } };
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.__closing && !hud.contains(e.target) && !e.target.closest('[data-ask]') && e.target !== askFrom && innerWidth > 560) openChat(false, true); });
+  let askFrom = null;
+  window.__askOmar = { open: from => { askFrom = from || null; openChat(true, false, from); }, ask: (q, from) => { askFrom = from || null; openChat(true, false, from); setTimeout(() => ask(q), started && history.length ? 50 : 1300); } };
 
-  /* ---------- sound (Cinematic and the Quest): off until you turn it on ---------- */
+  /* ---------- sound: off until you turn it on; soft chimes everywhere, ambience in Cinematic and 5,000 Years, 8-bit in the Quest ---------- */
   let AC = null, soundOn = false, pad = null;
   const sndBtn = hud.querySelector('.hud-snd');
   const ac = () => AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
-  function tone(f1, f2, dur, type = 'square', vol = .06, delay = 0){
-    const c = ac(), t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
+  const UIW = VIEW === 'arcade' ? 'square' : 'sine';
+  // iPhones mute web audio when the ring switch is on silent, even inside the LinkedIn app. Ask for media playback instead.
+  let silent = null;
+  function unlockAudio(){
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    try { ac().resume(); } catch {}
+    if (navigator.audioSession || !/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+    try { if (!silent){ const n = 2400, buf = new ArrayBuffer(44 + n*2), v = new DataView(buf), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+        w(0, 'RIFF'); v.setUint32(4, 36 + n*2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n*2, true);
+        silent = new Audio(URL.createObjectURL(new Blob([buf], { type:'audio/wav' }))); silent.loop = true; silent.setAttribute('playsinline', ''); }
+      silent.play().catch(() => {}); } catch {}
   }
-  function noise(dur, vol = .08){ const c = ac(), b = c.createBuffer(1, c.sampleRate*dur, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2 - 1)*(1 - i/d.length); const s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(c.destination); s.start(); }
+  /* one small mixing desk: everything goes through a soft compressor, and a hall reverb gives the cinematic tail */
+  let master = null, hall = null;
+  function bus(){
+    if (master) return; const c = ac();
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .4;
+    master = c.createGain(); master.gain.value = .85; master.connect(comp).connect(c.destination);
+    const len = Math.floor(c.sampleRate*3.4), ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++){ const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/len, 2.6); }
+    const conv = c.createConvolver(); conv.buffer = ir; const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 4200;
+    hall = c.createGain(); hall.gain.value = .5; hall.connect(tone).connect(conv).connect(master);
+  }
+  const panner = (c, v) => { if (!c.createStereoPanner) return null; const p = c.createStereoPanner(); p.pan.value = v; return p; };
+  // a soft glass bell: three sine partials, quick attack, long gentle decay, mostly reverb
+  function bell(freq, { at = 0, vol = .035, dur = 1.8, wet = .55, pan = 0 } = {}){
+    const c = ac(); bus(); const t = c.currentTime + at, g = c.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    [[1, 1], [2.0, .18], [3.01, .05]].forEach(([m, amp]) => { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = freq*m; og.gain.value = amp; o.connect(og).connect(g); o.start(t); o.stop(t + dur + .05); });
+    const p = panner(c, pan), out = p ? (g.connect(p), p) : g;
+    const dry = c.createGain(); dry.gain.value = 1 - wet*.6; out.connect(dry).connect(master);
+    const send = c.createGain(); send.gain.value = wet; out.connect(send).connect(hall);
+  }
+  // a breath of air: filtered noise, for sending a message
+  function air(vol = .02, dur = .22){ const c = ac(); bus(); const n = Math.floor(c.sampleRate*dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random()*2 - 1)*Math.sin(Math.PI*i/n);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); src.buffer = buf; f.type = 'bandpass'; f.frequency.setValueAtTime(900, c.currentTime); f.frequency.exponentialRampToValueAtTime(3200, c.currentTime + dur); f.Q.value = .8; g.gain.value = vol;
+    src.connect(f).connect(g); g.connect(master); const w = c.createGain(); w.gain.value = .4; g.connect(w).connect(hall); src.start(); }
+  // the Quest keeps its 8-bit voice, but rounder and quieter: triangles through a warm filter
+  function chip(f1, f2, dur, vol = .05, delay = 0){
+    const c = ac(); bus(); const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); f.type = 'lowpass'; f.frequency.value = 2400;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(f).connect(g).connect(master); const w = c.createGain(); w.gain.value = .15; g.connect(w).connect(hall); o.start(t); o.stop(t + dur + .03);
+  }
+  function thump(vol = .08){ const c = ac(); bus(); const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(55, t + .16); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g).connect(master); o.start(t); o.stop(t + .22); }
   const SFX = {
-    coin: () => { tone(988, 0, .07, 'square', .05); tone(1319, 0, .22, 'square', .05, .07); },
-    jump: () => tone(300, 720, .16, 'square', .035),
-    block: () => { tone(523, 0, .08, 'triangle', .08); tone(784, 0, .16, 'triangle', .08, .08); },
-    stomp: () => { noise(.12, .12); tone(220, 90, .14, 'square', .05); },
-    hurt: () => tone(400, 120, .3, 'sawtooth', .05),
-    win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .18, 'square', .05, i*.12)),
-    tick: () => tone(1800, 1200, .04, 'sine', .025),
+    // interface: quiet chimes, the same in every view
+    open:  () => { bell(659.25, { vol:.045 }); bell(987.77, { at:.075, vol:.032 }); },
+    close: () => { bell(783.99, { vol:.036, dur:1.3 }); bell(523.25, { at:.07, vol:.03, dur:1.5 }); },
+    msg:   () => bell(880, { vol:.038, dur:2.2, wet:.65 }),
+    send:  () => { air(.026); bell(1174.66, { at:.05, vol:.018, dur:1.2, wet:.7 }); },
+    tick:  () => bell(1318.51, { vol:.02, dur:1, wet:.75, pan:(Math.random() - .5)*.6 }),
+    // the Quest
+    coin:  () => { chip(1046.5, 0, .09, .04); chip(1568, 0, .28, .035, .07); },
+    jump:  () => chip(330, 660, .16, .028),
+    block: () => { chip(523.25, 0, .1, .05); chip(783.99, 0, .22, .045, .09); },
+    stomp: () => { thump(.09); chip(392, 196, .14, .03); },
+    hurt:  () => chip(440, 165, .32, .04),
+    win:   () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(f, { at:i*.13, vol:.04, dur:2.4, wet:.5 })),
   };
+  if (VIEW === 'arcade'){ SFX.open = () => chip(523.25, 783.99, .12, .03); SFX.close = () => chip(659.25, 392, .12, .025); }
   const BUZZ = { coin:8, block:14, stomp:22, hurt:[30, 40, 30], win:[20, 30, 20, 30, 60] };
   window.__sfx = name => {
     if (coarse && navigator.vibrate && BUZZ[name]) try { navigator.vibrate(BUZZ[name]); } catch {}
     if (soundOn && SFX[name]) try { SFX[name](); } catch {}
   };
-  function ambient(on){ // Cinematic: a soft, slow pad under the particles
-    if (VIEW !== 'cinematic') return;
-    if (on && !pad){ const c = ac(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; g.gain.value = 0; g.connect(c.destination); f.connect(g);
-      const oscs = [110, 164.81, 220.5, 329.6].map((fr, i) => { const o = c.createOscillator(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = fr; o.detune.value = (i - 1.5)*6; o.connect(f); o.start(); return o; });
-      const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .07; lg.gain.value = 180; lfo.connect(lg).connect(f.frequency); lfo.start();
-      g.gain.linearRampToValueAtTime(.045, c.currentTime + 2.5); pad = { g, oscs:[...oscs, lfo] }; }
-    if (!on && pad){ const c = ac(), p = pad; pad = null; p.g.gain.cancelScheduledValues(c.currentTime); p.g.gain.setValueAtTime(p.g.gain.value, c.currentTime); p.g.gain.linearRampToValueAtTime(0, c.currentTime + .6); setTimeout(() => p.oscs.forEach(o => o.stop()), 700); }
+  /* ambience: a slow chord progression under Cinematic, a desert drone under 5,000 Years, with the odd chime on top */
+  const SCORES = {
+    cinematic:{ chords:[[130.81,196,246.94,329.63,392],[110,164.81,220,261.63,329.63],[87.31,130.81,174.61,220,329.63],[98,146.83,196,246.94,293.66]], sparkle:[523.25,587.33,659.25,783.99,880,1046.5], cut:1100 },
+    egypt:{ chords:[[73.42,110,146.83,220],[73.42,110,155.56,233.08],[73.42,110,146.83,185],[73.42,98,146.83,220]], sparkle:[587.33,622.25,739.99,783.99,880,932.33,1046.5], cut:900 },
+  };
+  function ambient(on){
+    const score = SCORES[VIEW]; if (!score) return;
+    if (on && !pad){
+      const c = ac(); bus(); const out = c.createGain(), lp = c.createBiquadFilter(); out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = score.cut; lp.Q.value = .2; lp.connect(out); out.connect(master);
+      const wet = c.createGain(); wet.gain.value = .9; out.connect(wet).connect(hall);
+      const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .05; lg.gain.value = score.cut*.35; lfo.connect(lg).connect(lp.frequency); lfo.start();
+      let voices = [], idx = 0;
+      const play = chord => { const t = c.currentTime;
+        voices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + 5); v.o.forEach(o => o.stop(t + 5.2)); });
+        voices = chord.map((f, i) => { const g = c.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.05/(1 + i*.35), t + 5);
+          const o1 = c.createOscillator(), o2 = c.createOscillator(); o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f*1.003; o2.detune.value = -4;
+          const og2 = c.createGain(); og2.gain.value = .35; o1.connect(g); o2.connect(og2).connect(g);
+          const p = panner(c, chord.length > 1 ? (i/(chord.length - 1))*1.1 - .55 : 0); (p ? (g.connect(p), p) : g).connect(lp); o1.start(t); o2.start(t); return { g, o:[o1, o2] }; }); };
+      play(score.chords[0]);
+      const iv = setInterval(() => { idx = (idx + 1) % score.chords.length; play(score.chords[idx]); }, 11000);
+      let sp; const spark = () => { sp = setTimeout(() => { const n = score.sparkle[Math.floor(Math.random()*score.sparkle.length)]; bell(n, { vol:.011, dur:3.5, wet:.9, pan:(Math.random() - .5)*1.4 }); spark(); }, 3200 + Math.random()*5200); }; spark();
+      out.gain.linearRampToValueAtTime(1, c.currentTime + 4);
+      pad = { stop(){ clearInterval(iv); clearTimeout(sp); const t = c.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + 1.5); setTimeout(() => { voices.forEach(v => v.o.forEach(o => { try { o.stop(); } catch {} })); try { lfo.stop(); } catch {} }, 1700); } };
+    }
+    if (!on && pad){ pad.stop(); pad = null; }
   }
+  // quiet when the tab is in the background, back when you return
+  document.addEventListener('visibilitychange', () => { if (!AC) return; document.hidden ? AC.suspend().catch(() => {}) : (soundOn && AC.resume().catch(() => {})); });
   if (sndBtn){
     const set = on => { soundOn = on; sndBtn.setAttribute('aria-pressed', String(on)); sndBtn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); LS.set('omar-sound', on); };
-    sndBtn.addEventListener('click', () => { const on = !soundOn; set(on); if (on){ ac().resume(); SFX.coin(); } ambient(on); toast(on ? 'Sound on' : 'Sound off'); track(on ? 'sound-on' : 'sound-off'); });
-    if (LS.get('omar-sound', false)){ sndBtn.setAttribute('aria-pressed', 'true'); // browsers need a tap before audio, so resume on the first one
-      const wake = () => { set(true); ac().resume(); ambient(true); removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); };
+    sndBtn.addEventListener('click', e => { e.stopPropagation(); hideTip(); const on = !soundOn; set(on); if (on){ unlockAudio(); VIEW === 'arcade' ? SFX.coin() : SFX.open(); } else if (silent) silent.pause(); ambient(on);
+      toast(on ? (VIEW === 'cinematic' || VIEW === 'egypt' ? 'Sound on: ambience fading in' : VIEW === 'arcade' ? 'Sound on: coins, jumps and bugs' : 'Sound on: soft chimes') : 'Sound off'); track(on ? 'sound-on' : 'sound-off'); });
+    if (LS.get('omar-sound', false)){ sndBtn.setAttribute('aria-pressed', 'true'); // browsers need a tap before audio, so wake it on the first one
+      const wake = () => { set(true); unlockAudio(); ambient(true); removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); };
       addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true); }
     if (VIEW === 'cinematic') document.addEventListener('click', e => { if (soundOn && e.target.closest('a,button')) SFX.tick(); }, true);
   }
+
+  /* ---------- alive: the face follows your cursor, blinks, thinks while typing, smiles when done ---------- */
+  const faces = [...hud.querySelectorAll('.oc-face img')];
+  let gaze = 'center', moodName = '', moodUntil = 0, shown = 'center';
+  const paint = () => { const k = performance.now() < moodUntil ? moodName : gaze; if (k !== shown){ shown = k; faces.forEach(i => i.src = FACE(k)); } };
+  function mood(name, ms){ moodName = name; moodUntil = performance.now() + ms; paint(); clearTimeout(mood.t); mood.t = setTimeout(paint, ms + 20); }
+  if (!reduce){
+    const later = window.requestIdleCallback || (f => setTimeout(f, 1800));
+    later(() => ['left','right','up','down','up-left','up-right','down-left','down-right','blink','wink','thinking','happy','wow'].forEach(n => { const i = new Image(); i.src = FACE(n); }));
+    if (!coarse) addEventListener('pointermove', e => {
+      if (e.target.closest && e.target.closest('.oc-fab')) { if (gaze !== 'happy-hover'){ gaze = 'center'; mood('happy', 600); } return; }
+      const r = faces[0].getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2), d = Math.hypot(dx, dy);
+      let g = 'center'; if (d > 70){ const a = Math.atan2(dy, dx)*180/Math.PI; const dirs = ['right','down-right','down','down-left','left','up-left','up','up-right']; g = dirs[Math.round(((a + 360) % 360)/45) % 8]; }
+      if (g !== gaze){ gaze = g; paint(); }
+    }, { passive:true });
+    else (function glance(){ setTimeout(() => { if (!document.hidden && performance.now() > moodUntil){ gaze = ['left','right','up-left','up-right','left','right'][Math.floor(Math.random()*6)]; paint(); setTimeout(() => { gaze = 'center'; paint(); }, 900); } glance(); }, 4500 + Math.random()*4000); })();
+    (function blink(){ setTimeout(() => { if (!document.hidden && performance.now() > moodUntil) mood(Math.random() < .12 ? 'wink' : 'blink', Math.random() < .12 ? 380 : 150); blink(); }, 2600 + Math.random()*4200); })();
+  }
+
+  /* one friendly nudge per visit: a speech bubble from the face, or the speaker in the views made for sound */
+  let tipEl = null;
+  function hideTip(){ if (!tipEl) return; const t = tipEl; tipEl = null; t.classList.add('out'); setTimeout(() => t.remove(), 300); }
+  function tip(btn, text){
+    if (tipEl || !btn) return; tipEl = document.createElement('button'); tipEl.type = 'button'; tipEl.className = 'hud-tip'; tipEl.textContent = text;
+    const b = btn.getBoundingClientRect(), h = hud.getBoundingClientRect(); tipEl.style.setProperty('--tx', (h.right - (b.left + b.width/2)) + 'px');
+    tipEl.addEventListener('click', e => { e.stopPropagation(); hideTip(); btn.click(); }); hud.appendChild(tipEl); setTimeout(hideTip, 6500);
+  }
+  if (!reduce && !SS.get('omar-nudged', false)){
+    const sound = ['cinematic', 'arcade', 'egypt'].includes(VIEW) && sndBtn && !LS.get('omar-sound', false);
+    setTimeout(() => { if (!panel.hidden || (vpanel && !vpanel.hidden) || document.hidden) return;
+      if (sound) tip(sndBtn, VIEW === 'arcade' ? 'Want sound? Tap the speaker' : 'Best with sound. Tap the speaker');
+      else if (VIEW !== 'arcade' && !history.length){ tip(fab, VIEW === 'egypt' ? 'The Sphinx answers questions' : 'Ask me anything about my work'); mood('happy', 1200); }
+      SS.set('omar-nudged', true); }, sound ? 3500 : 9000);
+  }
+  addEventListener('scroll', () => { if (tipEl && scrollY > 400) hideTip(); }, { passive:true });
 
   /* ---------- Konami code: ↑ ↑ ↓ ↓ ← → ← → B A ---------- */
   const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let kpos = 0;
@@ -430,11 +599,10 @@
     [...panel.querySelectorAll('a,[role=menuitem],.oc-m,.oc-chips button,.oc-head,.oc-form,li')].slice(0, 14).forEach((el, i) => el.animate([{ opacity:0, translate:'0 10px' }, { opacity:1, translate:'0 0' }], { duration:420, delay:140 + i*38, easing:'cubic-bezier(.2,.9,.1,1)', fill:'backwards' }));
   }
   document.addEventListener('click', e => {
-    const btn = e.target.closest && e.target.closest('[aria-controls][aria-expanded]'); if (!btn) return;
+    const btn = e.target.closest && e.target.closest('[aria-controls][aria-expanded]'); if (!btn || btn.closest('.ohud')) return;
     requestAnimationFrame(() => { if (btn.getAttribute('aria-expanded') !== 'true') return; const panel = document.getElementById(btn.getAttribute('aria-controls')); if (panel && !panel.hidden && panel.getClientRects().length) grow(panel, btn); });
   }, true);
   // the chat can also be opened from page buttons (the Sphinx, "Ask" buttons): grow those from the chat button
-  if (window.MutationObserver){ const oc = document.querySelector('.oc-panel'); if (oc) new MutationObserver(() => { if (!oc.hidden && !oc.__grown){ oc.__grown = 1; requestAnimationFrame(() => { if (!oc.getAnimations().length) grow(oc, document.querySelector('.oc-fab')); }); } if (oc.hidden) oc.__grown = 0; }).observe(oc, { attributes:true, attributeFilter:['hidden'] }); }
 
   /* ---------- reading progress on long pages ---------- */
   if (PROG){
