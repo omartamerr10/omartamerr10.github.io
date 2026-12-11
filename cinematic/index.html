@@ -1319,7 +1319,8 @@ RENDER.maze = (b, ctx) => {
   .oc .oc-fab .oc-label{display:none}
   .oc .oc-fab{padding:0 5px;width:44px;justify-content:center}
   .oc .oc-ping{left:34px}
-  .oc-panel{position:fixed;left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto;height:min(78svh,600px)}
+  body:has(.oc.open) .ovs{display:none}
+  .oc .oc-panel{position:fixed;left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto;height:min(78svh,600px)}
 }
 @media (prefers-reduced-motion:reduce){.oc-panel,.oc-m{animation:none}.oc-ping::after{animation:none}}
 </style>
@@ -1489,7 +1490,7 @@ RENDER.maze = (b, ctx) => {
 <!-- Small touches shared by every view: magnetic buttons, springy presses, menus that grow out of their buttons, a reading-progress bar. The normal cursor stays. -->
 <style>
 ::selection{background:#e8c98f;color:#1a1307}
-html.tx .ovs-panel,html.tx .oc-panel{animation:none}
+html.tx-grow .ovs-panel,html.tx-grow .oc-panel{animation:none}
 .tx-prog{position:fixed;left:0;top:0;z-index:99990;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:#e8c98f;pointer-events:none}
 </style>
 <script>
@@ -1498,6 +1499,9 @@ html.tx .ovs-panel,html.tx .oc-panel{animation:none}
   const PROG = true;
   if (reduce) return;
   document.documentElement.classList.add('tx');
+  // the grow-from-button effect only on desktop browsers that fully support it; phones keep the plain open
+  const GROW = fine && innerWidth > 760 && window.CSS && CSS.supports('translate', '1px') && CSS.supports('clip-path', 'inset(0px round 1px)');
+  if (GROW) document.documentElement.classList.add('tx-grow');
 
   /* ---------- springs: every moving thing eases toward a target, so nothing jumps ---------- */
   const live = new Set();
@@ -1535,6 +1539,7 @@ html.tx .ovs-panel,html.tx .oc-panel{animation:none}
 
   /* ---------- menus grow out of the button that opened them ---------- */
   function grow(panel, btn){
+    if (!GROW) return;
     const now = performance.now(); if (now - (panel.__gt || 0) < 300) return; panel.__gt = now;
     const p = panel.getBoundingClientRect(), b = btn.getBoundingClientRect(); if (!p.width || !b.width) return;
     const w = Math.min(b.width, p.width), h = Math.min(b.height, p.height);
