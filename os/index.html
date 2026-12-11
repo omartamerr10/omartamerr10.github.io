@@ -39,7 +39,7 @@
 /* Layout: a working desktop. Night-blue wallpaper, light readable windows, a dock. Sand and Nile blue carry over from Cairo. */
 :root{
   --wall-1:#0a1424; --wall-2:#12304f; --sand:#e9e2d6; --sand-deep:#c9a978;
-  --win:#fbfcfd; --win-2:#f1f4f8; --ink:#0f1a2a; --muted:#4a5568; --faint:#718096; --line:#dfe5ec;
+  --win:#fbfcfd; --win-2:#f1f4f8; --ink:#0f1a2a; --muted:#4a5568; --faint:#5b6779; --line:#dfe5ec;
   --accent:#1f5bb5; --accent-soft:#e3ecfa; --term:#0d1117; --term-ink:#d6e2f0; --term-green:#7ee2a8; --term-blue:#8db7ff; --term-sand:#e8c98f;
   --menu:rgba(10,20,36,.72); --dock:rgba(255,255,255,.14);
   --display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
@@ -437,7 +437,7 @@ RENDER.about = (b) => {
     <div class="ph"><img src="../assets/img/omar-cutout.webp" alt="Portrait of Omar Tamer" width="720" height="742"></div>
     <div>
       <h1>Omar Tamer</h1><p class="ar" lang="ar" dir="rtl" style="text-align:left">عمر تامر</p>
-      <p class="role">Software engineer in Cairo, open to graduate and junior roles</p>
+      <p class="role">Software engineer in Cairo, open to new opportunities</p>
       <p class="bio">I build full-stack apps, AI systems and the odd 3D game. I graduated in Computer Science and Engineering from the German University in Cairo, worked on ERP modules clients run every day, and wrote a thesis where a genetic algorithm tunes a deep-learning cartoonizer.</p>
       <div class="facts"><span>GUC, class of 2026</span><span>Thesis graded Excellent</span><span>Arabic · English · French</span><span>German and Spanish, fair</span></div>
     </div></div>
@@ -488,7 +488,7 @@ RENDER.projects = (b, ctx) => {
 
 RENDER.mail = (b) => {
   b.classList.add('pad');
-  b.innerHTML = `<div class="mail"><h2>Let's build something together</h2><p>I'm looking for graduate and junior software roles in Cairo or remote. Email is the fastest way to reach me.</p>
+  b.innerHTML = `<div class="mail"><h2>Let's build something together</h2><p>I'm open to new opportunities: full-stack, backend or applied AI roles, in Cairo or remote. Email is the fastest way to reach me.</p>
     <div class="addr"><code>${EMAIL}</code><button class="btn btn-p" id="cp">Copy email</button></div>
     <div class="links"><a class="btn btn-g" href="mailto:${EMAIL}">Open in mail app</a><a class="btn btn-g" href="https://linkedin.com/in/omar-tamer-farouk" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn btn-g" href="https://github.com/omartamerr10" target="_blank" rel="noopener">GitHub ↗</a></div></div>`;
   const cp = b.querySelector('#cp');
