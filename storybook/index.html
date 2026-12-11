@@ -257,7 +257,7 @@ section{position:relative}
   .path li{width:auto;margin-left:40px!important}
   .path li::after{left:-35px!important;right:auto!important}
   .bubble{left:auto;right:-2%;top:-8%;border-radius:18px 18px 4px 18px;transform-origin:100% 100%}
-  .nface{--nf:70px}
+  .nface{--nf:76px}
   .nbub{margin-bottom:20px;font-size:13.5px}
 }
 @media (max-width:600px){
@@ -266,7 +266,11 @@ section{position:relative}
   .omar{margin-bottom:calc(var(--bw)*-.13)}
   .pages{inset:21% 7% 13%;gap:10%;font-size:clamp(12px,3.7vw,16px)}
   .pages p{min-height:0}
-  .bubble{max-width:62vw}
+  .bubble{left:50%;right:auto;top:3%;translate:-50% 0;width:max-content;max-width:calc(100vw - 40px);text-align:center;border-radius:18px;transform-origin:50% 100%}
+}
+@media (max-width:600px){
+  .narr{flex-direction:column-reverse;align-items:flex-end;gap:30px}
+  .nbub{margin:0;max-width:min(300px,calc(100vw - 32px));border-radius:18px 18px 4px 18px}
 }
 @media (max-width:520px){
   .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
