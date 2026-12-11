@@ -390,6 +390,7 @@ function open(app){
   openWins[app] = ctx;
   RENDER[app](body, ctx);
   focusWin(w);
+  window.__winIn && window.__winIn(w);
   w.addEventListener('pointerdown', () => focusWin(w));
   dragify(w); resizable(w);
   const act = (cls, fn) => { const b = lights.querySelector('.'+cls); b.addEventListener('click', e => { e.stopPropagation(); fn(); }); b.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); fn(); } }); };
@@ -404,8 +405,9 @@ function open(app){
 function close(app){
   const o = openWins[app]; if (!o) return;
   o.cleanup.forEach(f => f()); delete openWins[app];
-  o.el.classList.add('closing'); setTimeout(() => o.el.remove(), 180);
   markDock();
+  const home = document.querySelector(`.dock [data-app="${app}"]`) || document.querySelector(`.dicon[data-app="${app}"]`) || document.querySelector(`[data-app="${app}"]:not(.win):not(.win *)`);
+  if (window.__winOut) window.__winOut(o.el, home, () => o.el.remove()); else { o.el.classList.add('closing'); setTimeout(() => o.el.remove(), 180); }
   const rest = Object.values(openWins); if (rest.length) focusWin(rest[rest.length-1].el); else $('#appName').textContent = 'Finder';
 }
 function toggleMax(w){
