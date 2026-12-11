@@ -4,6 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Omar Tamer — Computer Engineer</title>
+<meta name="description" content="Omar Tamer, software engineer in Cairo. His original portfolio: web apps, AI systems, databases and 3D graphics.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://omartamerr10.github.io/og/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Tamer">
+<meta property="og:title" content="Omar Tamer — Computer Engineer">
+<meta property="og:description" content="Omar Tamer, software engineer in Cairo. His original portfolio: web apps, AI systems, databases and 3D graphics.">
+<meta property="og:url" content="https://omartamerr10.github.io/og/">
+<meta property="og:image" content="https://omartamerr10.github.io/assets/og/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omar Tamer — Computer Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omar Tamer — Computer Engineer">
+<meta name="twitter:description" content="Omar Tamer, software engineer in Cairo. His original portfolio: web apps, AI systems, databases and 3D graphics.">
+<meta name="twitter:image" content="https://omartamerr10.github.io/assets/og/og.jpg">
+<meta name="author" content="Omar Tamer">
+<link rel="icon" href="../assets/icons/og.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/og-180.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../assets/icons/og-180.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/shared/hud.css">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +39,7 @@
   --border: rgba(255,255,255,0.07);
   --border-hover: rgba(255,255,255,0.18);
   --text: #f0ede8;
-  --text-muted: #6b6966;
+  --text-muted: #8f8a85;
   --text-secondary: #9b9693;
   --accent: #e8d5b0;
   --accent2: #c4a882;
@@ -52,20 +76,20 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem
 nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-color: var(--border); }
 .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
 .nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
 .nav-links a:hover { color: var(--text); }
 
 /* Hero */
 .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 4rem; padding: 7rem 3rem 4rem; }
 .hero-left { flex: 1; }
-.hero-counter { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
+.hero-counter { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s ease 0.2s forwards; }
 .hero-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1rem; opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards; }
 .hero-title .accent { color: var(--accent); }
 .hero-subtitle { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards; }
 .hero-desc { max-width: 420px; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.7s ease 0.6s forwards; }
 .hero-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards; }
-.hero-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border: 1px solid var(--border); }
-.hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.5rem; border: 1px solid var(--border-hover); color: var(--text); text-decoration: none; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; opacity: 0; animation: fadeUp 0.7s ease 0.8s forwards; }
+.hero-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border: 1px solid var(--border); }
+.hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.5rem; border: 1px solid var(--border-hover); color: var(--text); text-decoration: none; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; opacity: 0; animation: fadeUp 0.7s ease 0.8s forwards; }
 .hero-cta:hover { background: var(--bg2); border-color: var(--accent); color: var(--accent); }
 
 /* Hero photo */
@@ -74,7 +98,7 @@ nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); bor
 
 /* Sections */
 section { padding: 6rem 3rem; }
-.section-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+.section-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
 .section-label::after { content: ''; height: 1px; background: var(--border); width: 60px; }
 
 /* About */
@@ -85,16 +109,16 @@ section { padding: 6rem 3rem; }
 .about-text { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.9; margin-bottom: 1.2rem; }
 .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
 .stat-row:first-child { border-top: 1px solid var(--border); }
-.stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.stat-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .stat-value { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; }
 
 /* Skills */
 .skills { background: var(--bg2); border-top: 1px solid var(--border); }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
 .skill-group { background: var(--bg2); padding: 2rem; }
-.skill-group-title { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.25rem; }
+.skill-group-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.25rem; }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skill-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); padding: 0.25rem 0.6rem; border: 1px solid var(--border); transition: all 0.2s; }
+.skill-tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); padding: 0.25rem 0.6rem; border: 1px solid var(--border); transition: all 0.2s; }
 .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Projects */
@@ -104,13 +128,13 @@ section { padding: 6rem 3rem; }
 .project-card:hover { background: var(--bg3); }
 .project-card:hover .project-arrow { transform: translate(3px, -3px); }
 .project-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.project-num { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.1em; }
+.project-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; }
 .project-arrow { color: var(--text-muted); transition: transform 0.2s; }
-.project-badge { font-family: var(--font-mono); font-size: 0.6rem; color: var(--bg); background: var(--accent); padding: 0.2rem 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.project-badge { font-family: var(--font-mono); font-size: 0.75rem; color: var(--bg); background: var(--accent); padding: 0.2rem 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .project-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; flex: 1; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
-.project-tech { font-family: var(--font-mono); font-size: 0.63rem; color: var(--accent2); padding: 0.2rem 0.5rem; border: 1px solid rgba(196,168,130,0.2); text-transform: uppercase; letter-spacing: 0.06em; }
+.project-tech { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent2); padding: 0.2rem 0.5rem; border: 1px solid rgba(196,168,130,0.2); text-transform: uppercase; letter-spacing: 0.06em; }
 .project-featured { grid-column: 1 / -1; }
 .project-thumb { aspect-ratio: 16/10; border: 1px solid var(--border); overflow: hidden; margin-bottom: 0.5rem; filter: brightness(0.82) saturate(0.7); transition: filter 0.3s, transform 0.5s cubic-bezier(.2,.7,.2,1); }
 .project-thumb svg { width: 100%; height: 100%; display: block; }
@@ -124,9 +148,9 @@ section { padding: 6rem 3rem; }
 .experience { background: var(--bg2); border-top: 1px solid var(--border); }
 .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
 .exp-item:first-of-type { border-top: 1px solid var(--border); }
-.exp-date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.06em; padding-top: 0.3rem; }
+.exp-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.06em; padding-top: 0.3rem; }
 .exp-role { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
-.exp-company { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent2); letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+.exp-company { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent2); letter-spacing: 0.06em; margin-bottom: 0.75rem; }
 .exp-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.8; }
 
 /* Contact */
@@ -135,13 +159,13 @@ section { padding: 6rem 3rem; }
 .contact-title span { color: var(--accent); }
 .contact-text { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2.5rem; max-width: 380px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-.contact-link { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.25rem; border: 1px solid var(--border); color: var(--text-secondary); text-decoration: none; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.2s; }
+.contact-link { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.25rem; border: 1px solid var(--border); color: var(--text-secondary); text-decoration: none; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.2s; }
 .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(232,213,176,0.04); }
 
 /* Footer */
 footer { border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
-footer p { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
-.status-dot { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); }
+footer p { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+.status-dot { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
 .status-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease infinite; }
 
 /* Reveal */
@@ -353,417 +377,6 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 reveals.forEach(el => obs.observe(el));
 </script>
-<!-- view switcher: shared by every version -->
-<div class="ovs" data-pos="br" data-current="og">
-  <button class="ovs-pill" type="button" aria-expanded="false" aria-controls="ovsPanel"><span class="ovs-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Switch view</span></button>
-  <div class="ovs-panel" id="ovsPanel" role="menu" hidden>
-    <p class="ovs-h">Eight ways to meet Omar</p>
-    <a role="menuitem" href="../pro/index.html" data-v="pro"><b style="--c:#1f5bb5">Professional</b><span>Clean and quick to read</span></a>
-    <a role="menuitem" href="../cinematic/index.html" data-v="cinematic"><b style="--c:#e8c98f">Cinematic 3D</b><span>14,000 particles, playable apps</span></a>
-    <a role="menuitem" href="../os/index.html" data-v="os"><b style="--c:#2fc7a7">OmarOS</b><span>A working desktop and terminal</span></a>
-    <a role="menuitem" href="../board/index.html" data-v="board"><b style="--c:#f2a65a">The Board</b><span>An infinite canvas to explore</span></a>
-    <a role="menuitem" href="../arcade/index.html" data-v="arcade"><b style="--c:#d94f4f">Omar's Quest</b><span>Play through my story</span></a>
-    <a role="menuitem" href="../storybook/index.html" data-v="storybook"><b style="--c:#f4c46b">Storybook</b><span>A cartoon me tells the story</span></a>
-    <a role="menuitem" href="../egypt/index.html" data-v="egypt"><b style="--c:#c99a3b">5,000 Years</b><span>From the pyramids to Cairo in 2100</span></a>
-    <a role="menuitem" href="../og/index.html" data-v="og"><b style="--c:#8a7f6e">The OG</b><span>The original portfolio</span></a>
-    <a class="ovs-all" role="menuitem" href="../index.html">See all eight side by side</a>
-  </div>
-</div>
-<style>
-.ovs{position:fixed;z-index:99990;font:500 14px/1.3 "Inter",system-ui,sans-serif;color:#0f1a2a}
-.ovs[data-pos="bl"]{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.ovs[data-pos="br"]{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.ovs[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
-.ovs[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
-.ovs-pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#0f1a2a;font:600 13.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.45),0 0 0 1px rgba(15,26,42,.08);transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.ovs-pill:hover{transform:translateY(-2px)}
-.ovs-dots{display:grid;grid-template-columns:repeat(8,6px);gap:3px}
-.ovs-dots i{width:6px;height:6px;border-radius:50%;background:#c3cad5}
-.ovs-dots i:nth-child(1){background:#1f5bb5}.ovs-dots i:nth-child(2){background:#e8c98f}.ovs-dots i:nth-child(3){background:#2fc7a7}.ovs-dots i:nth-child(4){background:#f2a65a}.ovs-dots i:nth-child(5){background:#d94f4f}.ovs-dots i:nth-child(6){background:#f4c46b}.ovs-dots i:nth-child(7){background:#c99a3b}.ovs-dots i:nth-child(8){background:#8a7f6e}
-.ovs-panel{position:absolute;width:290px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -16px rgba(0,0,0,.5),0 0 0 1px rgba(15,26,42,.08);display:grid;gap:2px;transform-origin:bottom left;animation:ovsIn .3s cubic-bezier(.16,1,.3,1)}
-.ovs[data-pos^="b"] .ovs-panel{bottom:50px}
-.ovs[data-pos^="t"] .ovs-panel{top:50px;transform-origin:top right}
-.ovs[data-pos$="l"] .ovs-panel{left:0}
-.ovs[data-pos$="r"] .ovs-panel{right:0}
-.ovs-panel[hidden]{display:none}
-.ovs-panel{max-height:calc(100svh - 90px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-@media (max-height:760px){.ovs-panel a{padding:7px 10px}.ovs-panel a span{font-size:12px}}
-@media (max-height:600px){.ovs-panel a span{display:none}.ovs-panel a{padding:7px 10px}}
-@keyframes ovsIn{from{opacity:0;transform:scale(.92) translateY(8px)}}
-.ovs-h{margin:4px 10px 8px;font:600 11px/1 "Inter",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#718096}
-.ovs-panel a{display:grid;gap:2px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#0f1a2a;transition:background-color .15s}
-.ovs-panel a:hover,.ovs-panel a:focus-visible{background:#f1f4f8;outline:none}
-.ovs-panel a b{display:flex;align-items:center;gap:8px;font-weight:600}
-.ovs-panel a b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.ovs-panel a span{color:#5b6779;font-size:12.5px;padding-left:17px}
-.ovs-panel a[aria-current="page"]{background:#f1f4f8}
-.ovs-panel a[aria-current="page"] b::after{content:"You're here";margin-left:auto;font:500 11px/1 "Inter",system-ui,sans-serif;color:#718096}
-.ovs-panel .ovs-all{margin-top:4px;padding:11px 10px;border-radius:12px;background:#0f1a2a;color:#fff;font-weight:600;text-align:center}
-.ovs-panel .ovs-all:hover{background:#24324a}
-.ovs-veil{position:fixed;inset:0;z-index:99999;pointer-events:none;background:#0f1a2a;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
-.ovs-veil.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
-@media (prefers-reduced-motion:reduce){.ovs-panel{animation:none}.ovs-veil{transition:none}}
-</style>
-<script>
-(() => {
-  const root = document.querySelector('.ovs'), pill = root.querySelector('.ovs-pill'), panel = root.querySelector('.ovs-panel');
-  const cur = root.dataset.current;
-  try { localStorage.setItem('omar-view', cur); } catch {}
-  panel.querySelector(`[data-v="${cur}"]`)?.setAttribute('aria-current', 'page');
-  const fit = () => { const r = pill.getBoundingClientRect(), top = root.dataset.pos[0] === 't'; panel.style.maxHeight = Math.max(160, (top ? innerHeight - r.bottom : r.top) - 22) + 'px'; };
-  addEventListener('resize', () => { if (!panel.hidden) fit(); });
-  const toggle = (open) => { if (open) fit(); panel.hidden = !open; pill.setAttribute('aria-expanded', String(open)); if (open) panel.querySelector('a')?.focus(); };
-  pill.addEventListener('click', e => { e.stopPropagation(); toggle(panel.hidden); });
-  document.addEventListener('click', e => { if (!root.contains(e.target)) toggle(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); pill.focus(); } });
-  // circular wipe out of the page, in the colour of where you're going
-  const veil = document.createElement('div'); veil.className = 'ovs-veil'; document.body.appendChild(veil);
-  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
-    if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); toggle(false); return; }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    e.preventDefault(); const r = pill.getBoundingClientRect();
-    veil.style.setProperty('--x', (r.left + r.width/2) + 'px'); veil.style.setProperty('--y', (r.top + r.height/2) + 'px');
-    veil.style.background = getComputedStyle(a.querySelector('b') || a).getPropertyValue('--c') || '#0f1a2a';
-    veil.classList.add('on'); setTimeout(() => { location.href = a.href; }, 560);
-  }));
-  addEventListener('pageshow', () => veil.classList.remove('on'));
-})();
-</script>
-
-<!-- Ask Omar: a small chat that answers from the portfolio itself. No server, no guessing. -->
-<div class="oc" data-pos="bl" data-view="og">
-  <button class="oc-fab" type="button" aria-expanded="false" aria-controls="ocPanel">
-    <span class="oc-face" aria-hidden="true"><img src="../assets/img/story/center.webp" alt=""></span>
-    <span class="oc-label">Ask Omar</span>
-    <span class="oc-ping" aria-hidden="true"></span>
-  </button>
-  <div class="oc-panel" id="ocPanel" role="dialog" aria-label="Ask Omar" hidden>
-    <div class="oc-head">
-      <span class="oc-face lg" aria-hidden="true"><img src="../assets/img/story/center.webp" alt=""></span>
-      <div><b>Ask Omar</b><small><i></i>Answers from my real work</small></div>
-      <button class="oc-x" type="button" aria-label="Close chat"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    </div>
-    <div class="oc-log" role="log" aria-live="polite"></div>
-    <div class="oc-chips"></div>
-    <form class="oc-form" autocomplete="off">
-      <label class="sr-oc" for="ocIn">Ask a question</label>
-      <input id="ocIn" type="text" maxlength="200" placeholder="Ask me anything about my work…">
-      <button type="submit" aria-label="Send"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h12M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </form>
-  </div>
-</div>
-<style>
-.oc{--oc-accent:#1a1a1a;--oc-on:#e8d5b0;position:fixed;z-index:99980;font:400 14.5px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:#122033}
-.oc[data-pos="bl"]{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.oc[data-pos="br"]{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
-.oc[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
-.oc[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
-.oc[data-view="arcade"]{top:calc(max(16px,env(safe-area-inset-top,0px)) + 54px)}
-@media (max-width:760px){.oc[data-view="os"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body.has-win .oc[data-view="os"]{display:none}}
-.oc,.oc *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
-.oc-panel,.oc-head,.oc-log,.oc-form,.oc-chips{margin:0;position:static}
-.oc .oc-panel{position:absolute}
-.sr-oc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.oc-fab{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 5px;border:0;border-radius:999px;background:#fff;color:#122033;font:650 13.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5),0 0 0 1px rgba(18,32,51,.08);transition:transform .3s cubic-bezier(.16,1,.3,1)}
-.oc-fab:hover{transform:translateY(-2px)}
-.oc-face{--f:38px;position:relative;display:block;flex:none;width:var(--f);height:var(--f)}
-.oc-face::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 75%,#f6c284,#b56c8f 70%,#5a4590);box-shadow:0 0 0 2px var(--oc-accent)}
-.oc-face img{position:absolute;left:50%;bottom:0;width:calc(var(--f)*1.42);height:calc(var(--f)*1.42);max-width:none;transform:translateX(-50%);display:block;transition:transform .35s cubic-bezier(.16,1,.3,1);transform-origin:50% 100%;
-  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2));
-  mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2))}
-.oc-fab:hover .oc-face img{transform:translateX(-50%) scale(1.06) rotate(-3deg)}
-.oc-face.lg{--f:42px}
-.oc-ping{position:absolute;left:34px;top:4px;width:10px;height:10px;border-radius:50%;background:#2fc76b;box-shadow:0 0 0 2px #fff}
-.oc-ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fc76b;animation:ocPing 2.4s ease-out infinite}
-@keyframes ocPing{70%,100%{transform:scale(2.6);opacity:0}}
-.oc.open .oc-fab{opacity:0;pointer-events:none}
-.oc-panel{position:absolute;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 110px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px rgba(18,32,51,.08);animation:ocIn .35s cubic-bezier(.16,1,.3,1)}
-.oc-panel[hidden]{display:none}
-.oc[data-pos^="b"] .oc-panel{bottom:0;transform-origin:bottom}
-.oc[data-pos^="t"] .oc-panel{top:0;transform-origin:top}
-.oc[data-pos$="l"] .oc-panel{left:0}
-.oc[data-pos$="r"] .oc-panel{right:0}
-@keyframes ocIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
-.oc-head{display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px;border-bottom:1px solid #eef1f5}
-.oc-head div{flex:1;min-width:0;display:grid;gap:1px}
-.oc-head b{font:700 15.5px/1.2 "Inter",system-ui,sans-serif}
-.oc-head small{display:flex;align-items:center;gap:6px;color:#667085;font-size:12.5px}
-.oc-head small i{width:7px;height:7px;border-radius:50%;background:#2fc76b}
-.oc-x{width:34px;height:34px;border:0;border-radius:10px;background:#f2f4f7;color:#344054;display:grid;place-items:center;cursor:pointer}
-.oc-x:hover{background:#e4e7ec}
-.oc-log{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.oc-m{max-width:86%;padding:10px 13px;border-radius:16px;animation:ocMsg .3s cubic-bezier(.16,1,.3,1);overflow-wrap:anywhere}
-@keyframes ocMsg{from{opacity:0;transform:translateY(6px)}}
-.oc-m.bot{align-self:flex-start;background:#f2f4f7;border-bottom-left-radius:5px}
-.oc-m.me{align-self:flex-end;background:var(--oc-accent);color:var(--oc-on);border-bottom-right-radius:5px}
-.oc-m p{margin:0}.oc-m p+p{margin-top:6px}
-.oc-m a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px}
-.oc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.oc-links a{padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e4e7ec;text-decoration:none;font-size:12.5px;color:#122033}
-.oc-links a:hover{box-shadow:0 0 0 1.5px var(--oc-accent)}
-.oc-dots{display:inline-flex;gap:4px;padding:2px 0}
-.oc-dots i{width:7px;height:7px;border-radius:50%;background:#98a2b3;animation:ocDot 1s ease-in-out infinite}
-.oc-dots i:nth-child(2){animation-delay:.15s}.oc-dots i:nth-child(3){animation-delay:.3s}
-@keyframes ocDot{40%{transform:translateY(-4px);opacity:.5}}
-.oc-chips{display:flex;gap:6px;padding:6px 14px 8px;overflow-x:auto;scrollbar-width:none}
-.oc-chips::-webkit-scrollbar{display:none}
-.oc-chips button{flex:none;padding:7px 11px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e4e7ec;color:#122033;font:550 12.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.oc-chips button:hover{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
-.oc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #eef1f5}
-.oc-form input{flex:1;min-width:0;height:42px;padding:0 14px;border:0;border-radius:12px;background:#f2f4f7;color:#122033;font:16px/1 "Inter",system-ui,sans-serif;outline:none}
-.oc-form input:focus{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
-.oc-form button{width:42px;height:42px;border:0;border-radius:12px;background:var(--oc-accent);color:var(--oc-on);display:grid;place-items:center;cursor:pointer}
-@media (max-width:560px){
-  .oc .oc-fab .oc-label{display:none}
-  .oc .oc-fab{padding:0 5px;width:44px;justify-content:center}
-  .oc .oc-ping{left:34px}
-  body:has(.oc.open) .ovs{display:none}
-  .oc .oc-panel{position:fixed;left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto;height:min(78svh,600px)}
-}
-@media (prefers-reduced-motion:reduce){.oc-panel,.oc-m{animation:none}.oc-ping::after{animation:none}}
-</style>
-<script>
-(() => {
-  const root = document.querySelector('.oc'); if (!root) return;
-  const fab = root.querySelector('.oc-fab'), panel = root.querySelector('.oc-panel'), log = root.querySelector('.oc-log'), chips = root.querySelector('.oc-chips');
-  const form = root.querySelector('.oc-form'), input = root.querySelector('input'), closeB = root.querySelector('.oc-x');
-  const CV = '../assets/Omar-Tamer-CV.pdf', GH = 'https://github.com/omartamerr10', LI = 'https://linkedin.com/in/omar-tamer-farouk', MAIL = 'mailto:omartamer1009@gmail.com';
-  const L = (t, u) => [t, u];
-
-  /* ---------- what I know: every answer comes from the portfolio ---------- */
-  const KB = [
-    { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
-      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels.",
-      links:[L('My CV', CV), L('GitHub', GH)], next:['powerline','thesis','skills'] },
-    { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
-      a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
-    { id:'thesis', k:'thesis bachelor cartoon cartoonize cartoonizing anime animegan genetic algorithm ga ssim portrait face landmarks caricature mediapipe pygad favourite favorite proud best strongest project', q:'Tell me about your thesis',
-      a:"My thesis is a web app that turns a portrait into a cartoon. A pretrained AnimeGANv2 model does the style, a genetic algorithm tunes colour and contrast so the face keeps its structure, and 468 face landmarks drive a caricature effect on the eyes and face. The tuning raised structural similarity (SSIM) by about 0.15. It's the project I'm proudest of.",
-      links:[L('Read the code', GH + '/Cartoonizing-Images')], next:['why_ga','hotel','ai'] },
-    { id:'why_ga', k:'why genetic algorithm instead grid search optimisation optimization fitness', q:'Why a genetic algorithm?',
-      a:"The settings I tune pass through image filters, so there's no gradient to follow. A genetic algorithm only needs a score, so I used SSIM against the original as the fitness. It found good settings in about 30 runs, where a grid search would need around a thousand.", next:['thesis','ai'] },
-    { id:'hotel', k:'hotel travel assistant chatbot graph rag graphrag neo4j cypher llm groq faiss knowledge graph embeddings semantic search streamlit intent', q:'What is the Hotel Assistant?',
-      a:"A Graph-RAG travel assistant I built with a team of four. An LLM sorts each question into one of ten intents, Cypher queries on a Neo4j knowledge graph and vector search find the hotels, FAISS looks up visa rules, and the answer is written only from what was found. My part was the review, location and comparison flows: how their results are merged and how their prompts are built.",
-      links:[L('Read the code', GH + '/hotel-travel-assistant')], next:['ai','duck'] },
-    { id:'duck', k:'ducksplorer duck travel tourism mern booking stripe payments wallet amadeus tripadvisor flights mongodb express node', q:'What is Ducksplorer?',
-      a:"Ducksplorer is a MERN tourism platform for tourists, tour guides, advertisers, sellers and admins. Flights and transfers come from Amadeus, hotels from TripAdvisor, and tourists pay by card through Stripe or from an in-app wallet with loyalty points.",
-      links:[L('Read the code', GH + '/ducksplorer-travel-planner')], next:['maze','backend'] },
-    { id:'maze', k:'maze runner game opengl c++ cpp 3d graphics labyrinth lighting glut', q:'Tell me about the 3D game',
-      a:"A two-level 3D maze game in C++ and OpenGL. The maze is carved with a randomised depth-first search, the second level is lit only by a torch that follows you, and it has 3D models, a skybox, a day-cycle sun and first- and third-person cameras.",
-      links:[L('Read the code', GH + '/3d-maze-runner-opengl')], next:['db','projects'] },
-    { id:'db', k:'javaxsql database engine b+ tree btree index java sql pages storage', q:'What is JavaXSQL?',
-      a:"A database engine I wrote in Java. Tables live in pages on disk, queries use an SQL-like syntax, and B+ tree indexes find rows in a few steps instead of scanning the whole table. The code isn't public, but I'm happy to walk through it.", next:['databases','projects'] },
-    { id:'small', k:'last of us legacy joal charity java oop game requirements user stories', q:'Any other projects?',
-      a:"Two smaller ones: The Last of Us: Legacy, a turn-based Java game built around a clean class hierarchy, and JOAL, a charity platform where our team of six wrote 150 user stories and the requirements behind them.",
-      links:[L('Last of Us: Legacy', GH + '/last-of-us-legacy'), L('JOAL', GH + '/joal-charity-platform')], next:['projects'] },
-    { id:'projects', k:'projects portfolio built build work show examples what have you made', q:'What have you built?',
-      a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
-      next:['thesis','hotel','duck'] },
-    { id:'powerline', k:'powerline current currently nowadays today panels electrical erpnext frappe helpdesk tickets support engineer agents automate automation order factory', q:'Where do you work now?',
-      a:"Since September 2026 I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.",
-      next:['seafood','work','erp'] },
-    { id:'seafood', k:'seafood factory seafoodfactory launch testing tester test qa quality website admin panel apps sister', q:'What do you do at Seafood Factory?',
-      a:"Seafood Factory is a Powerline sister company, and I'm part of the team launching its new website, admin panel and mobile apps. I handle quality assurance: I test every flow end to end across the website, the apps and the admin side, so issues get fixed before customers see them.",
-      next:['powerline','work'] },
-    { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
-      a:"Right now I'm an ERP Support Engineer and Software Developer at Powerline (since September 2026), and I handle QA for the launch of its sister company Seafood Factory's new website and apps. Before that, at I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
-      links:[L('My CV', CV)], next:['powerline','erp','hire'] },
-    { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
-      a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
-    { id:'ai', k:'ai artificial intelligence machine learning ml deep learning llm models train trained data science', q:'What AI work have you done?',
-      a:"I build systems around models: a GAN pipeline tuned by a genetic algorithm in my thesis, and a Graph-RAG assistant with LLMs, sentence embeddings, FAISS and Neo4j. To be straight with you: I've used pretrained models rather than trained large ones myself.", next:['thesis','hotel'] },
-    { id:'skills', k:'skills stack tech technologies tools languages programming know use good at', q:'What is your tech stack?',
-      a:"Languages: Python, Java, JavaScript, C#, C++ and SQL. Building: React, Node and Express, Flask, Spring Boot and .NET. Data: PostgreSQL, Oracle, MongoDB, Neo4j, Redis, Cassandra and Elasticsearch. AI and graphics: PyTorch, LLMs with RAG, FAISS and OpenGL. Plus Git and Docker.", next:['databases','ai'] },
-    { id:'databases', k:'databases database data sql nosql', q:'Which databases do you know?',
-      a:"Oracle at I-Axiom, MongoDB in Ducksplorer, Neo4j in the Hotel Assistant, and PostgreSQL, Redis, Cassandra and Elasticsearch in a multi-database Spring Boot platform at university. I also wrote my own database engine with B+ trees.", next:['db','skills'] },
-    { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
-      a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
-    { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
-      a:"I work at Powerline as an ERP Support Engineer and Software Developer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
-      links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
-    { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
-      a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
-    { id:'contact', k:'contact email reach phone linkedin github message talk', q:'How can I contact you?',
-      a:"Email is best: omartamer1009@gmail.com. You can also find me on LinkedIn and GitHub.", links:[L('Email', MAIL), L('LinkedIn', LI), L('GitHub', GH), L('CV', CV)] },
-    { id:'cv', k:'cv resume résumé download pdf', q:'Can I see your CV?', a:"Of course, here it is.", links:[L('Open my CV', CV)] },
-    { id:'where', k:'where based live location city country cairo egypt relocate', q:'Where are you based?', a:"I'm based in Cairo, Egypt.", next:['hire'] },
-    { id:'langs', k:'speak spoken languages arabic english french german spanish', q:'Which languages do you speak?',
-      a:"Arabic is my first language, I'm fluent in English and French, and I have a fair level of German and Spanish.", next:['about'] },
-    { id:'handball', k:'handball sport sports hobby hobbies free time play athlete', q:'What do you do outside work?',
-      a:"I've played professional handball since 2013. It taught me most of what I know about teams: train the boring parts, and pass when someone else has the better angle.", next:['about'] },
-    { id:'site', k:'this site website portfolio built build how made design designed eight versions views storybook cartoon avatar egypt timeline', q:'How did you make this site?',
-      a:"I designed it as eight different versions of the same portfolio, from a clean résumé view to a game and a trip through 5,000 years of Egypt, and built it with an AI coding assistant. It's plain HTML, CSS and JavaScript on GitHub Pages, with WebGL for the 3D parts. The cartoon of me was drawn with an AI image tool and animated here.", next:['projects','bot'] },
-    { id:'bot', k:'are you ai bot real human chatgpt how do you work you work', q:'Are you a real AI?',
-      a:"I'm a small search engine that runs in your browser. I match your question to what's actually in Omar's portfolio, so I never make things up. If I don't know something, I'll say so.", next:['about','hire'] },
-    { id:'salary', k:'salary pay rate expected compensation money', q:'What salary do you expect?', a:"Happy to talk about that directly. Drop me an email and we'll find a fit.", links:[L('Email me', MAIL)] },
-  ];
-  const HELLO = { a:"Hi! I'm Omar, or at least the version of me that lives on this page. Ask me about my projects, my skills, or whether I'm open to work." };
-
-  /* tech I can point to a real project for; anything else, I won't claim */
-  const TECH = {
-    python:'my thesis and the Hotel Assistant', java:'JavaXSQL, the Last of Us game and a Spring Boot platform', javascript:'Ducksplorer and this site', js:'Ducksplorer and this site',
-    'c#':'ERP modules at I-Axiom', csharp:'ERP modules at I-Axiom', 'c++':'my 3D maze game', cpp:'my 3D maze game', sql:'Oracle at I-Axiom and my own database engine',
-    react:'Ducksplorer and my thesis front end', node:'Ducksplorer\'s back end', nodejs:'Ducksplorer\'s back end', express:'Ducksplorer\'s back end', flask:'my thesis back end',
-    'spring':'a multi-database e-commerce platform at university', springboot:'a multi-database e-commerce platform at university', '.net':'ERP modules at I-Axiom', dotnet:'ERP modules at I-Axiom',
-    mongodb:'Ducksplorer', mongo:'Ducksplorer', postgresql:'a Spring Boot platform at university', postgres:'a Spring Boot platform at university', oracle:'ERP work at I-Axiom',
-    redis:'a Spring Boot platform at university', cassandra:'a Spring Boot platform at university', elasticsearch:'a Spring Boot platform at university', neo4j:'the Hotel Assistant\'s knowledge graph',
-    cypher:'the Hotel Assistant', docker:'a multi-service Spring Boot project', git:'every project', pytorch:'my thesis (AnimeGANv2)', torch:'my thesis', opengl:'my 3D maze game',
-    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)', erpnext:'my job at Powerline', frappe:'my job at Powerline (Frappe Framework and Helpdesk)',
-    streamlit:'the Hotel Assistant\'s interface', stripe:'Ducksplorer\'s payments', html:'every web project', css:'every web project', vhdl:'university coursework', blender:'university coursework', maya:'university coursework'
-  };
-  const NOPE = ['kubernetes','k8s','aws','azure','gcp','terraform','angular','vue','svelte','swift','kotlin','flutter','golang','rust','php','laravel','ruby','rails','scala','tensorflow','keras','langchain','langgraph','kafka','graphql','typescript','next.js','nextjs','salesforce','sap'];
-
-  /* ---------- the matcher: tokens, a little stemming, fuzzy spelling, then scoring ---------- */
-  const STOP = new Set('a an the is are was were be been do does did you your yours i me my we our to of in on at for with and or but what whats which who whom how can could would should will tell about please any some it its this that there have has had as by from so just also more much very'.split(' '));
-  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/,'') : w;
-  const toks = s => s.toLowerCase().replace(/[“”"'’?!.,;:()]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
-  const keyTok = s => toks(s).filter(w => !STOP.has(w)).map(stem);
-  const DOCS = KB.map(e => ({ e, set: new Set(keyTok(e.k + ' ' + e.q)) }));
-  const VOCAB = new Set(DOCS.flatMap(d => [...d.set]));
-  const DF = {}; DOCS.forEach(d => d.set.forEach(w => DF[w] = (DF[w] || 0) + 1));
-  function lev(a, b){ if (Math.abs(a.length - b.length) > 1) return 9; const m = a.length, n = b.length, d = Array.from({ length:m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
-    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; }
-  function fix(w){ if (VOCAB.has(w) || w.length < 5) return w; for (const v of VOCAB) if (lev(w, v) === 1) return v; return w; }
-  function best(q){
-    const qs = keyTok(q).map(fix); if (!qs.length) return null;
-    let top = null, score = 0;
-    for (const d of DOCS){ let s = 0; for (const w of qs) if (d.set.has(w)) s += Math.log(1 + DOCS.length / DF[w]); if (s > score){ score = s; top = d.e; } }
-    return score >= 1.2 ? top : null;
-  }
-  function techAnswer(q){
-    const low = ' ' + q.toLowerCase().replace(/[?!,]/g, ' ') + ' ';
-    if (!/\b(use|used|using|know|experience|worked|work with|familiar|tried|skill)\b/.test(low) && !/\b(do you|have you|can you)\b/.test(low)) return null;
-    const hits = Object.keys(TECH).filter(t => low.includes(' ' + t + ' ') || low.includes(' ' + t + '?'));
-    if (hits.length){ const t = hits[0]; const NICE = { js:'JavaScript', erpnext:'ERPNext', frappe:'Frappe', 'c#':'C#', csharp:'C#', '.net':'.NET', dotnet:'.NET', mongodb:'MongoDB', postgresql:'PostgreSQL', neo4j:'Neo4j', faiss:'FAISS', llm:'LLMs', llms:'LLMs', rag:'RAG', pytorch:'PyTorch', opengl:'OpenGL', mediapipe:'MediaPipe', javascript:'JavaScript', nodejs:'Node.js', node:'Node.js', sql:'SQL' };
-      return { a:`Yes. I've used ${NICE[t] || t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
-    const miss = NOPE.find(t => low.includes(' ' + t + ' '));
-    if (miss) return { a:`I haven't used ${miss.replace(/^./, c => c.toUpperCase())} in a project yet, so I won't claim it. I pick things up fast, though: I learned C#, .NET and Oracle on the job.`, next:['skills','hire'] };
-    return null;
-  }
-  function answer(q){
-    const low = q.toLowerCase().trim();
-    if (/^(hi|hey|hello|salam|salam alaikum|ahlan|yo|good (morning|evening|afternoon))\b/.test(low)) return HELLO;
-    if (/\b(thanks|thank you|shukran|merci|cheers)\b/.test(low)) return { a:"Anytime! If you want to talk properly, email me at omartamer1009@gmail.com.", links:[L('Email me', MAIL)] };
-    if (/\b(joke|funny)\b/.test(low)) return { a:"Why did the B+ tree never get lost? Every leaf knows its next neighbour.", next:['db'] };
-    const exact = KB.find(e => e.q.toLowerCase() === low); if (exact) return exact;
-    if (/\b(who are you|who r u|about you|yourself|introduce)\b/.test(low)) return byId.about;
-    if (/\b(work now|working now|current job|currently work|where do you work)\b/.test(low)) return byId.powerline;
-    const t = techAnswer(q); if (t) return t;
-    const e = best(q); if (e) return e;
-    return { a:"I don't have a good answer for that one, and I'd rather not guess. Try one of these, or email me and I'll answer it myself.", links:[L('Email me', MAIL)], next:['projects','skills','hire'] };
-  }
-
-  /* ---------- the chat itself ---------- */
-  const byId = Object.fromEntries(KB.map(e => [e.id, e]));
-  const esc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
-  function add(who, html){ const m = document.createElement('div'); m.className = 'oc-m ' + who; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
-  function setChips(ids){ chips.replaceChildren(...ids.map(id => byId[id]).filter(Boolean).map(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e.q; b.addEventListener('click', () => ask(e.q)); return b; })); }
-  let busy = false; const queue = [];
-  function reply(r){
-    const dots = add('bot', '<span class="oc-dots"><i></i><i></i><i></i></span>');
-    const wait = Math.min(1100, 380 + r.a.length*3);
-    setTimeout(() => {
-      dots.innerHTML = '<p></p>'; const p = dots.querySelector('p'); const text = r.a; let i = 0;
-      const step = () => { i = Math.min(text.length, i + 4); p.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; if (i < text.length) requestAnimationFrame(step); else finish(); };
-      const finish = () => { if (r.links?.length){ const d = document.createElement('div'); d.className = 'oc-links'; r.links.forEach(([t, u]) => { const a = document.createElement('a'); a.textContent = t; a.href = u; if (!u.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } d.appendChild(a); }); dots.appendChild(d); }
-        setChips(r.next || ['projects','hire','contact']); busy = false; log.scrollTop = log.scrollHeight; if (queue.length) ask(queue.shift()); };
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? (p.textContent = text, finish()) : step();
-    }, wait);
-  }
-  function ask(q){ q = q.trim(); if (!q) return; if (busy){ queue.push(q); return; } busy = true; add('me', '<p>' + esc(q) + '</p>'); reply(answer(q)); }
-  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
-  let started = false;
-  function open(on){
-    panel.hidden = !on; root.classList.toggle('open', on); fab.setAttribute('aria-expanded', String(on));
-    if (on && !started){ started = true; reply(HELLO); setChips(['about','projects','hire','thesis']); }
-    if (on) setTimeout(() => input.focus({ preventScroll:true }), 60); else fab.focus({ preventScroll:true });
-  }
-  fab.addEventListener('click', () => open(true));
-  closeB.addEventListener('click', () => open(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
-  window.__askOmar = { open: () => open(true), ask: q => { open(true); setTimeout(() => ask(q), started ? 50 : 1400); } };
-})();
-</script>
-
-<!-- Small touches shared by every view: magnetic buttons, springy presses, menus that grow out of their buttons, a reading-progress bar. The normal cursor stays. -->
-<style>
-::selection{background:#1a1a1a;color:#e8d5b0}
-html.tx-grow .ovs-panel,html.tx-grow .oc-panel{animation:none}
-.tx-prog{position:fixed;left:0;top:0;z-index:99990;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:#1a1a1a;pointer-events:none}
-</style>
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
-  const PROG = true;
-  if (reduce) return;
-  document.documentElement.classList.add('tx');
-  // the grow-from-button effect only on desktop browsers that fully support it; phones keep the plain open
-  const GROW = fine && innerWidth > 760 && window.CSS && CSS.supports('translate', '1px') && CSS.supports('clip-path', 'inset(0px round 1px)');
-  if (GROW) document.documentElement.classList.add('tx-grow');
-
-  /* ---------- springs: every moving thing eases toward a target, so nothing jumps ---------- */
-  const live = new Set();
-  const st = el => el.__tx || (el.__tx = { x:0, y:0, vx:0, vy:0, tx:0, ty:0, s:1, vs:0, ts:1 });
-  function loop(){
-    for (const el of live){
-      const s = st(el);
-      s.vx += ((s.tx - s.x)*220 - s.vx*20)/60; s.vy += ((s.ty - s.y)*220 - s.vy*20)/60; s.vs += ((s.ts - s.s)*520 - s.vs*24)/60;
-      s.x += s.vx/60; s.y += s.vy/60; s.s += s.vs/60;
-      el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`; el.style.scale = s.s.toFixed(4);
-      if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) < .05 && Math.abs(s.ts - s.s) + Math.abs(s.vs) < .001){ if (!s.tx && !s.ty) el.style.translate = ''; if (s.ts === 1) el.style.scale = ''; live.delete(el); }
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-
-  /* ---------- magnetic buttons and springy presses ---------- */
-  const MAG = 'a.btn,button.btn,.enter,.pill,.ovs-pill,.oc-fab,.start,a.go,.skip,.welcome,.choose button,.icon-btn,.read,a.cta,.btn-o,.btn-l,.mbtn,.term-btn,.oc-chips button,.oc-form button,.oc-x,.turn,.links a,.list-link,.alt';
-  const PRESS = MAG + ',button,[role=button]';
-  const isMag = el => el && !el.closest('.mag,[data-no-magnet]') && el.getBoundingClientRect().width < 420;
-  if (fine){
-    addEventListener('pointermove', e => {
-      const el = e.target.closest && e.target.closest(MAG);
-      if (cur && cur !== el){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; }
-      if (el && isMag(el)){
-        cur = el; const r = el.getBoundingClientRect(), s = st(el), k = r.width > 240 ? .14 : .3;
-        s.tx = Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width/2 - s.x))*k)); s.ty = Math.max(-10, Math.min(10, (e.clientY - (r.top + r.height/2 - s.y))*k*1.2)); live.add(el);
-      }
-    }, { passive:true });
-    document.addEventListener('pointerleave', () => { if (cur){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; } });
-  }
-  let cur = null;
-  addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest(PRESS); if (!el || el.closest('.mag,canvas')) return; if (el.getBoundingClientRect().width > 420) return; const s = st(el); s.ts = .93; live.add(el);
-    const up = () => { s.ts = 1; live.add(el); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }, { passive:true });
-
-  /* ---------- menus grow out of the button that opened them ---------- */
-  function grow(panel, btn){
-    if (!GROW) return;
-    const now = performance.now(); if (now - (panel.__gt || 0) < 300) return; panel.__gt = now;
-    const p = panel.getBoundingClientRect(), b = btn.getBoundingClientRect(); if (!p.width || !b.width) return;
-    const w = Math.min(b.width, p.width), h = Math.min(b.height, p.height);
-    const x0 = Math.max(0, Math.min(p.width - w, b.left - p.left)), y0 = Math.max(0, Math.min(p.height - h, b.top - p.top));
-    const dx = (b.left - p.left) - x0, dy = (b.top - p.top) - y0, rr = getComputedStyle(panel).borderTopLeftRadius || '16px';
-    panel.animate([
-      { clipPath:`inset(${y0}px ${p.width - x0 - w}px ${p.height - y0 - h}px ${x0}px round ${h/2}px)`, translate:`${dx}px ${dy}px`, opacity:.4 },
-      { clipPath:`inset(0px 0px 0px 0px round ${rr})`, translate:'0px 0px', opacity:1 }
-    ], { duration:560, easing:'cubic-bezier(.2,.9,.1,1)' });
-    [...panel.querySelectorAll('a,[role=menuitem],.oc-m,.oc-chips button,.oc-head,.oc-form,li')].slice(0, 14).forEach((el, i) => el.animate([{ opacity:0, translate:'0 10px' }, { opacity:1, translate:'0 0' }], { duration:420, delay:140 + i*38, easing:'cubic-bezier(.2,.9,.1,1)', fill:'backwards' }));
-  }
-  document.addEventListener('click', e => {
-    const btn = e.target.closest && e.target.closest('[aria-controls][aria-expanded]'); if (!btn) return;
-    requestAnimationFrame(() => { if (btn.getAttribute('aria-expanded') !== 'true') return; const panel = document.getElementById(btn.getAttribute('aria-controls')); if (panel && !panel.hidden && panel.getClientRects().length) grow(panel, btn); });
-  }, true);
-  // the chat can also be opened from page buttons (the Sphinx, "Ask" buttons): grow those from the chat button
-  if (window.MutationObserver){ const oc = document.querySelector('.oc-panel'); if (oc) new MutationObserver(() => { if (!oc.hidden && !oc.__grown){ oc.__grown = 1; requestAnimationFrame(() => { if (!oc.getAnimations().length) grow(oc, document.querySelector('.oc-fab')); }); } if (oc.hidden) oc.__grown = 0; }).observe(oc, { attributes:true, attributeFilter:['hidden'] }); }
-
-  /* ---------- reading progress on long pages ---------- */
-  if (PROG){
-    const bar = document.createElement('div'); bar.className = 'tx-prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY/m) : 0})`; };
-    addEventListener('scroll', upd, { passive:true }); upd();
-  }
-})();
-</script>
-
+<script src="../assets/shared/hud.js" data-view="og"></script>
 </body>
 </html>
