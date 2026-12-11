@@ -724,10 +724,10 @@ a{color:inherit}
   addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; lastPointer = performance.now();
     const r = tomb.getBoundingClientRect(); if (r.width){ tomb.style.setProperty('--mx', ((px - r.left)/r.width*100) + '%'); tomb.style.setProperty('--my', ((py - r.top)/r.height*100) + '%'); } }, { passive:true });
   const robo = R('robo');
-  const ask = () => { if (window.__askOmar) window.__askOmar.ask('What is the future you want to build?'); };
-  robo.addEventListener('click', () => window.__askOmar ? window.__askOmar.open() : null);
+  const ask = () => { if (window.__askOmar) window.__askOmar.ask('What is the future you want to build?', robo); };
+  robo.addEventListener('click', () => window.__askOmar ? window.__askOmar.open(robo) : null);
   robo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); robo.click(); } });
-  R('askBtn').addEventListener('click', () => window.__askOmar ? window.__askOmar.open() : location.href = 'mailto:omartamer1009@gmail.com');
+  R('askBtn').addEventListener('click', e => window.__askOmar ? window.__askOmar.open(e.currentTarget) : location.href = 'mailto:omartamer1009@gmail.com');
 
   /* dust in the old world, stars at night, sparks in the future */
   const cv = R('dust'), g = cv.getContext('2d'); let W = 0, H = 0, D = 1;
