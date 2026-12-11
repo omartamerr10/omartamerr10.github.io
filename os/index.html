@@ -238,13 +238,15 @@ img{display:block;max-width:100%}
   .menubar .menus,.menubar .app-name{display:none}
   .wall-name{left:24px;right:24px;text-align:left;bottom:auto;top:62px}
   .wall-name b{font-size:44px}
-  .icons{top:auto;bottom:calc(104px + env(safe-area-inset-bottom,0px));left:16px;right:16px;height:auto;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .icons{top:auto;bottom:calc(164px + env(safe-area-inset-bottom,0px));left:16px;right:16px;height:auto;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .dicon{width:auto}
   .dicon .ic{width:58px;height:58px}
   .dock .ic{width:50px;height:50px}
   .dock .extra{display:none}
   .win{left:0!important;top:calc(32px + env(safe-area-inset-top,0px))!important;width:100%!important;height:calc(100% - 32px - env(safe-area-inset-top,0px))!important;border-radius:16px 16px 0 0}
   .resize{display:none}
+  .win .body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .win .body.pad{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   body.has-win .dock,body.has-win .icons{display:none}
   .about{grid-template-columns:minmax(0,1fr)}
   .ph{width:140px;height:140px}
@@ -811,7 +813,7 @@ const tick = () => { $('#clock').textContent = 'Cairo ' + fmt.format(new Date())
 .ovs-veil{position:fixed;inset:0;z-index:99999;pointer-events:none;background:#0f1a2a;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
 .ovs-veil.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
 @media (prefers-reduced-motion:reduce){.ovs-panel{animation:none}.ovs-veil{transition:none}}
-.ovs{z-index:2147483000!important}@media (max-width:760px){.ovs{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
+.ovs{z-index:2147483000!important}@media (max-width:760px){.ovs{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}body.has-win .ovs{bottom:max(14px,env(safe-area-inset-bottom,0px))!important}body.has-win .ovs-pill{height:36px;padding:0 13px 0 10px;font-size:12.5px}}
 </style>
 <script>
 (() => {
@@ -868,7 +870,7 @@ const tick = () => { $('#clock').textContent = 'Cairo ' + fmt.format(new Date())
 .oc[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
 .oc[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
 .oc[data-view="arcade"]{top:calc(max(16px,env(safe-area-inset-top,0px)) + 54px)}
-@media (max-width:760px){.oc[data-view="os"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body.has-win .oc[data-view="os"]{display:none}}
+@media (max-width:760px){.oc[data-view="os"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body.has-win .oc[data-view="os"]{bottom:max(14px,env(safe-area-inset-bottom,0px))}}
 .oc,.oc *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
 .oc-panel,.oc-head,.oc-log,.oc-form,.oc-chips{margin:0;position:static}
 .oc .oc-panel{position:absolute}
