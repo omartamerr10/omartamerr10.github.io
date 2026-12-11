@@ -39,7 +39,7 @@
 /* Layout: an infinite studio board. Warm paper with a dot grid, white cards, orange string between related things. One deliberate light look. */
 :root{
   --paper:#f4f1ea; --dot:#d9d2c3; --card:#ffffff; --ink:#1b1a17; --muted:#5b574f; --faint:#8a8477; --line:#e7e1d4;
-  --orange:#e8853a; --orange-soft:#fde9d6; --blue:#1f5bb5; --sticky:#ffe58a; --sticky-2:#c9f0d9; --sticky-3:#d9e6ff;
+  --orange:#e8853a;--orange-ink:#a9510e; --orange-soft:#fde9d6; --blue:#1f5bb5; --sticky:#ffe58a; --sticky-2:#c9f0d9; --sticky-3:#d9e6ff;
   --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.16,1,.3,1); color-scheme:light;
 }
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 svg.strings{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 svg.strings path{fill:none;stroke:var(--orange);stroke-width:2.2;stroke-dasharray:6 7;opacity:.75}
-svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
+svg.strings text{font:600 13px/1 var(--text);fill:var(--orange-ink)}
 .card{position:absolute;background:var(--card);border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 34px -16px rgba(60,45,20,.35),0 0 0 1px rgba(60,45,20,.06);padding:20px;cursor:grab;user-select:none;transform-origin:50% 0;transition:box-shadow .25s,transform .25s var(--ease),opacity .5s var(--ease);touch-action:none}
 .card.drag{cursor:grabbing;box-shadow:0 30px 60px -20px rgba(60,45,20,.45),0 0 0 1px rgba(60,45,20,.08);transition:box-shadow .25s}
 .card.pop{opacity:0;transform:scale(.6) rotate(-6deg)}
@@ -65,7 +65,7 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
 .card h2{font:700 24px/1.15 var(--display);letter-spacing:-.02em}
 .card h3{font:600 19px/1.25 var(--display);letter-spacing:-.01em}
 .card p{color:var(--muted);margin-top:8px}
-.card .kind{font:600 12px/1 var(--text);color:var(--orange);letter-spacing:.06em;text-transform:uppercase}
+.card .kind{font:600 12px/1 var(--text);color:var(--orange-ink);letter-spacing:.06em;text-transform:uppercase}
 .card .im{margin:-6px -6px 16px;aspect-ratio:16/10;overflow:hidden;border-radius:12px;background:#fbf8f1;box-shadow:inset 0 0 0 1.5px rgba(43,38,32,.12);transform:rotate(-.6deg)}
 .card:nth-child(odd) .im{transform:rotate(.5deg)}
 .card .im img,.card .im svg{width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -90,22 +90,22 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
 .tl li:nth-child(2) .th{transform:rotate(1deg)}
 .tl .th svg{width:100%;height:100%;display:block;pointer-events:none}
 .tl .has-th small{display:block}
-.tl small{font:600 12.5px/1.6 var(--text);color:var(--orange)}
+.tl small{font:600 12.5px/1.6 var(--text);color:var(--orange-ink)}
 .tl b{display:block}
 .tl span{color:var(--muted);font-size:14px}
-.note{position:absolute;font:600 18px/1.2 var(--display);color:var(--orange);pointer-events:none;white-space:nowrap}
+.note{position:absolute;font:600 18px/1.2 var(--display);color:var(--orange-ink);pointer-events:none;white-space:nowrap}
 .mail{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .mail code{padding:10px 12px;border-radius:10px;background:#f4f1ea;font:500 14.5px/1 var(--text);user-select:all}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;transition:background-color .2s,transform .15s}
 .btn:active{transform:scale(.96)}
-.btn-o{background:var(--orange);color:#fff}
+.btn-o{background:var(--orange-ink);color:#fff}
 .btn-o:hover{background:#cf6e24}
 .btn-l{background:#f4f1ea}
 .btn-l:hover{background:#ebe5d8}
 
 /* chrome */
 .title{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px));z-index:10;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px -12px rgba(60,45,20,.4),0 0 0 1px rgba(60,45,20,.06);font:600 14px/1.2 var(--text)}
-.title i{width:28px;height:28px;border-radius:8px;background:var(--orange);display:grid;place-items:center;color:#fff;font:700 14px/1 var(--display);font-style:normal}
+.title i{width:28px;height:28px;border-radius:8px;background:var(--orange-ink);display:grid;place-items:center;color:#fff;font:700 14px/1 var(--display);font-style:normal}
 .title small{display:block;color:var(--faint);font-weight:500;font-size:12px}
 .tools{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:4px;padding:6px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 14px 34px -14px rgba(60,45,20,.45),0 0 0 1px rgba(60,45,20,.06)}
 .tools button{white-space:nowrap;height:38px;min-width:38px;padding:0 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--ink);transition:background-color .15s}
@@ -151,7 +151,7 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
   </div>
 </div>
 <div class="tools" role="toolbar" aria-label="Board controls">
-  <button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" class="z" id="zLbl" aria-label="Reset zoom to 100%">100%</button><button type="button" id="zIn" aria-label="Zoom in">+</button>
+  <button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" class="z" id="zLbl" aria-label="Zoom 100%, reset to 100%">100%</button><button type="button" id="zIn" aria-label="Zoom in">+</button>
   <span class="sep" aria-hidden="true"></span><button type="button" id="fit">Fit all</button><button type="button" class="reset" id="reset">Tidy up</button><span class="sep s2" aria-hidden="true"></span><button type="button" class="tour" id="tour">▶ Take the tour</button>
 </div>
 <canvas class="mini" id="mini" width="380" height="256" aria-label="Minimap. Click to jump."></canvas>
@@ -165,7 +165,7 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
   const COURT = `<svg viewBox="0 0 400 210" style="width:100%;height:auto;margin-top:12px" aria-hidden="true"><rect width="400" height="210" rx="8" fill="rgba(255,255,255,.55)"/><rect width="400" height="5" fill="#3f3a2f"/><rect x="178" width="44" height="12" rx="2" fill="#3f3a2f"/><path d="M80 5a120 120 0 0 0 240 0Z" fill="rgba(255,255,255,.7)" stroke="#3f3a2f" stroke-width="3"/><path d="M26 5a174 174 0 0 0 348 0" fill="none" stroke="#3f3a2f" stroke-width="3" stroke-dasharray="9 8"/><circle cx="356" cy="44" r="14" fill="#e8853a"/></svg>`;
   // x, y in board units; w is the card width
   const CARDS = [
-    { id:'hello', x:0, y:0, w:560, cls:'hello', html:`<div class="ph"><img src="../assets/img/omar-cutout.webp" alt="Portrait of Omar Tamer"></div><div><h1>Omar Tamer</h1><p class="ar" lang="ar" dir="rtl" style="text-align:left">عمر تامر</p><p class="role">Software engineer in Cairo</p><p>I build full-stack apps, AI systems and 3D games. GUC Computer Science and Engineering, class of 2026. Open to graduate and junior roles.</p></div>`, tour:'Start here. This is me, Omar, a software engineer in Cairo.' },
+    { id:'hello', x:0, y:0, w:560, cls:'hello', html:`<div class="ph"><img src="../assets/img/omar-cutout.webp" alt="Portrait of Omar Tamer"></div><div><h1>Omar Tamer</h1><p class="ar" lang="ar" dir="rtl" style="text-align:left">عمر تامر</p><p class="role">Software engineer in Cairo</p><p>I build full-stack apps, AI systems and 3D games. GUC Computer Science and Engineering, class of 2026. Open to new opportunities.</p></div>`, tour:'Start here. This is me, Omar, a software engineer in Cairo.' },
     { id:'thesis', x:-760, y:-440, w:400, html:`<div class="im">${TH.thesis}</div><p class="kind">Bachelor's thesis · 2025</p><h3 style="margin-top:6px">Cartoonizing images with genetic algorithms</h3><p>AnimeGANv2 for style, 468 MediaPipe landmarks for exaggeration, and a genetic algorithm that tunes it all. +20% SSIM over the baseline, graded Excellent.</p><ul class="chips"><li>PyTorch</li><li>Flask</li><li>React</li><li>MediaPipe</li><li>PyGAD</li></ul><a class="go" href="https://github.com/omartamerr10/Cartoonizing-Images">Code on GitHub ↗</a>`, tour:'My thesis: a genetic algorithm tuning a deep-learning cartoonizer. Graded Excellent.' },
     { id:'hotel', x:-240, y:-560, w:380, html:`<div class="im">${TH.hotel}</div><p class="kind">AI chatbot · 2024</p><h3 style="margin-top:6px">Hotel Travel Assistant</h3><p>Groq LLM for intent, FAISS for semantic search, Neo4j for graph questions. Explained with SHAP and LIME.</p><ul class="chips"><li>Python</li><li>FAISS</li><li>Neo4j</li></ul><a class="go" href="https://github.com/omartamerr10/hotel-travel-assistant">Code on GitHub ↗</a>`, tour:'An AI hotel assistant with three retrieval layers: LLM, vectors and a graph.' },
     { id:'duck', x:720, y:-480, w:380, html:`<div class="im">${TH.duck}</div><p class="kind">Full-stack app · 2024</p><h3 style="margin-top:6px">Ducksplorer</h3><p>A MERN travel planner with real-time hotel and activity bookings, budgets and notifications.</p><ul class="chips"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li></ul><a class="go" href="https://github.com/omartamerr10/ducksplorer-travel-planner">Code on GitHub ↗</a>`, tour:'Ducksplorer, a full-stack travel planner built on MERN.' },
@@ -175,7 +175,7 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
     { id:'more', x:-760, y:500, w:360, html:`<p class="kind">Also built</p><ul class="tl"><li class="has-th"><span class="th">${TH.db}</span><div><small>2024</small><b>JavaXSQL</b><span>A database engine with SQL syntax and B+ tree indexes.</span></div></li><li class="has-th"><span class="th">${TH.tlou}</span><div><small>2023</small><b><a href="https://github.com/omartamerr10/last-of-us-legacy">The Last of Us: Legacy ↗</a></b><span>A turn-based survival game in Java.</span></div></li><li class="has-th"><span class="th">${TH.joal}</span><div><small>2024</small><b><a href="https://github.com/omartamerr10/joal-charity-platform">JOAL ↗</a></b><span>A React platform for NGOs and donors.</span></div></li></ul>`, tour:'More: a database engine, a survival game and a charity platform.' },
     { id:'ball', x:620, y:560, w:320, cls:'sticky y', html:`<h3>Off the keyboard</h3><p style="margin-top:6px">Right wing in Egypt's handball premier league since 2013. Partille Cup in Sweden, and a university silver medal.</p>${COURT}`, tour:'Off the keyboard I play right wing in Egypt\'s handball premier league.' },
     { id:'lang', x:280, y:-300, w:260, cls:'sticky g', html:`<h3>I speak</h3><p style="margin-top:6px">Arabic, native<br>English, fluent<br>French, fluent<br>German and Spanish, fair</p>`, tour:'Five languages, three of them fluently.' },
-    { id:'contact', x:200, y:820, w:440, html:`<p class="kind">Say hello</p><h2 style="margin-top:6px">Let's build something together</h2><p>Graduate and junior roles, Cairo or remote.</p><div class="mail"><code>omartamer1009@gmail.com</code><button class="btn btn-o" type="button" id="copy">Copy</button><a class="btn btn-l" href="https://linkedin.com/in/omar-tamer-farouk">LinkedIn ↗</a><a class="btn btn-l" href="https://github.com/omartamerr10">GitHub ↗</a></div>`, tour:'And here\'s how to reach me. Thanks for the tour.' },
+    { id:'contact', x:200, y:820, w:440, html:`<p class="kind">Say hello</p><h2 style="margin-top:6px">Let's build something together</h2><p>Full-stack, backend or applied AI work, Cairo or remote.</p><div class="mail"><code>omartamer1009@gmail.com</code><button class="btn btn-o" type="button" id="copy">Copy</button><a class="btn btn-l" href="https://linkedin.com/in/omar-tamer-farouk">LinkedIn ↗</a><a class="btn btn-l" href="https://github.com/omartamerr10">GitHub ↗</a></div>`, tour:'And here\'s how to reach me. Thanks for the tour.' },
   ];
   const STRINGS = [['hello','thesis','my thesis'],['hello','hotel'],['hello','duck'],['hello','xp','work'],['thesis','skills'],['hotel','skills','python'],['maze','duck'],['xp','contact','hire me'],['ball','hello','me too'],['skills','more'],['lang','hello']];
   const NOTES = [{ x:-110, y:-110, t:'start here ↓', r:-4 },{ x:940, y:70, t:'playable in the other views →', r:3 }];
@@ -194,7 +194,7 @@ svg.strings text{font:600 13px/1 var(--text);fill:var(--orange)}
   /* camera */
   const cam = { x:0, y:0, s:1 }; let anim = null;
   const zLbl = document.getElementById('zLbl');
-  const apply = () => { world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; const g = 28*cam.s; vp.style.setProperty('--g', g + 'px'); vp.style.setProperty('--gx', cam.x + 'px'); vp.style.setProperty('--gy', cam.y + 'px'); zLbl.textContent = Math.round(cam.s*100) + '%'; drawMini(); };
+  const apply = () => { world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; const g = 28*cam.s; vp.style.setProperty('--g', g + 'px'); vp.style.setProperty('--gx', cam.x + 'px'); vp.style.setProperty('--gy', cam.y + 'px'); zLbl.textContent = Math.round(cam.s*100) + '%'; zLbl.setAttribute('aria-label', 'Zoom ' + Math.round(cam.s*100) + '%, reset to 100%'); drawMini(); };
   const clampS = s => Math.min(2.2, Math.max(.18, s));
   const zoomAt = (px, py, f) => { const s2 = clampS(cam.s*f), wx = (px - cam.x)/cam.s, wy = (py - cam.y)/cam.s; cam.x = px - wx*s2; cam.y = py - wy*s2; cam.s = s2; apply(); };
   const fly = (tx, ty, ts, dur = 900) => { if (reduce) { Object.assign(cam, { x:tx, y:ty, s:ts }); return apply(); } const f = { ...cam }, t0 = performance.now(); cancelAnimationFrame(anim);
