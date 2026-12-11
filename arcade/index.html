@@ -98,7 +98,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     <a class="alt" href="../pro/index.html">Rather read than play? Open the Professional view</a>
   </div>
 </div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mcard" id="mcard"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Omar's Quest"><div class="mcard" id="mcard"></div></div>
 <div class="pad" id="pad"><div><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button></div><button class="jump" data-k="jump" aria-label="Jump">▲</button></div>
 
 <section class="sr"><h2>Omar Tamer's story, as a game</h2><p>Every card in the game is also in the Professional view. <a href="../pro/index.html">Open the Professional view</a>.</p></section>
@@ -282,7 +282,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   const modal = document.getElementById('modal'), mcard = document.getElementById('mcard');
   function openCard(id){
     state = 'card'; keys.left = keys.right = keys.jump = false; padBtns.forEach(b => b.classList.remove('on'));
-    if (id === 'end'){ window.__sfx && window.__sfx('win'); mcard.innerHTML = `<p class="tag">QUEST COMPLETE</p><h2 id="mTitle">You made it to the flag!</h2><p>Skills collected: <b>${got}/${SKILL_T}</b> · Projects found: <b>${found}/${PROJ_T}</b> · Bugs fixed: <b>${fixed}</b></p><p>I'm Omar Tamer, a software engineer in Cairo, open to graduate and junior roles. Thanks for playing. Let's talk.</p><p><b>omartamer1009@gmail.com</b></p><div class="mrow"><a class="mbtn go" href="mailto:omartamer1009@gmail.com">EMAIL ME</a><a class="mbtn lk" href="https://linkedin.com/in/omar-tamer-farouk">LINKEDIN</a><a class="mbtn lk" href="../assets/Omar-Tamer-CV.pdf" target="_blank" rel="noopener">RÉSUMÉ</a><button class="mbtn lk" type="button" id="again">PLAY AGAIN</button></div>`;
+    if (id === 'end'){ window.__sfx && window.__sfx('win'); mcard.innerHTML = `<p class="tag">QUEST COMPLETE</p><h2 id="mTitle">You made it to the flag!</h2><p>Skills collected: <b>${got}/${SKILL_T}</b> · Projects found: <b>${found}/${PROJ_T}</b> · Bugs fixed: <b>${fixed}</b></p><p>I'm Omar Tamer, a software engineer in Cairo, open to new opportunities. Thanks for playing. Let's talk.</p><p><b>omartamer1009@gmail.com</b></p><div class="mrow"><a class="mbtn go" href="mailto:omartamer1009@gmail.com">EMAIL ME</a><a class="mbtn lk" href="https://linkedin.com/in/omar-tamer-farouk">LINKEDIN</a><a class="mbtn lk" href="../assets/Omar-Tamer-CV.pdf" target="_blank" rel="noopener">RÉSUMÉ</a><button class="mbtn lk" type="button" id="again">PLAY AGAIN</button></div>`;
       mcard.querySelector('#again').addEventListener('click', () => location.reload()); }
     else { const c = CARDS[id]; mcard.innerHTML = `${shot(id)}<p class="tag">${c.tag}</p><h2 id="mTitle">${c.title}</h2><p>${c.body}</p><ul>${c.chips.map(x => `<li>${x}</li>`).join('')}</ul><div class="mrow"><button class="mbtn go" type="button" id="cont">CONTINUE ▶</button>${c.link ? `<a class="mbtn lk" href="${c.link}">CODE ↗</a>` : ''}</div>`;
       mcard.querySelector('#cont').addEventListener('click', closeCard); }
@@ -316,6 +316,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   window.__quest = { P, keys, openCard, get state(){ return state; } };
 })();
 </script>
+<script>(() => { const m = document.getElementById('modal'), c = document.getElementById('mcard'); if (!m || !c) return; const name = () => { const h = c.querySelector('h2,h3'); m.setAttribute('aria-label', h ? h.textContent.trim() : "Omar's Quest"); }; new MutationObserver(name).observe(c, { childList:true, subtree:true }); name(); })();</script>
 <script src="../assets/shared/hud.js" data-view="arcade"></script>
 </body>
 </html>
