@@ -96,6 +96,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     more: { tag:'SECRET BLOCK', title:'Three more builds', body:'<b>JavaXSQL</b>, a database engine with B+ tree indexes. <b>The Last of Us: Legacy</b>, a turn-based survival game. <b>JOAL</b>, a platform for NGOs and donors.', chips:['Java','B+ trees','React'], link:'https://github.com/omartamerr10' },
     bsh: { tag:'LEVEL 2 · INTERNSHIP 2024', title:'BSH Home Appliances Egypt', body:'<b>Pathfinder Intern.</b> Rotations through IT, marketing, logistics and HR, including the factory\'s IT infrastructure.', chips:['IT infrastructure','Operations'] },
     iaxiom: { tag:'LEVEL 3 · JOB 2025', title:'I-Axiom Cloud ERP', body:'<b>Junior Software Developer.</b> Built ERP modules for client companies in C#, .NET and Oracle, with Razor Pages dashboards, pagination and filtering.', chips:['C#','.NET','Oracle','Razor Pages'] },
+    powerline: { tag:'LEVEL 4 · JOB NOW', title:'Powerline', body:'<b>ERP Support Engineer</b> since September 2026. I look after Powerline\'s <b>ERPNext</b> system on the Frappe Framework, handle tickets in Frappe Helpdesk, and help automate the path from order to factory with <b>AI agents</b>. I also handle QA for the launch of sister company <b>Seafood Factory</b>\'s new website, admin panel and mobile apps.', chips:['ERPNext','Frappe','Helpdesk','AI agents','QA'] },
     ball: { tag:'BONUS · OFF THE KEYBOARD', title:'Right wing since 2013', body:'I play professional handball in Egypt\'s premier league. Played the Partille Cup in Sweden, and won silver at the Egyptian Universities Championship.', chips:['Teamwork','Fast breaks'] },
   };
   const SKILLS = ['Python','JavaScript','Java','C#','C++','SQL','React','Node.js','Flask','Spring','.NET','PyTorch','MongoDB','Neo4j','Redis','Docker','OpenGL','FAISS','Git','Oracle','Arabic','English','Français'];
@@ -133,7 +134,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   const bug = (x, a, b) => bugs.push({ x:x*T, y:(GROUND-1)*T + 8, vx:-1, a:a*T, b:b*T, dead:0 });
   // zones paint the background buildings
   zones.push({ x:0, w:26, kind:'cairo' }, { x:26, w:28, kind:'guc' }, { x:54, w:30, kind:'lab' }, { x:84, w:22, kind:'graph' }, { x:106, w:24, kind:'duck' }, { x:130, w:26, kind:'maze' }, { x:156, w:16, kind:'bsh' }, { x:172, w:22, kind:'office' }, { x:194, w:24, kind:'court' }, { x:218, w:14, kind:'finish' });
-  signs.push({ x:4, t:'CAIRO ►' }, { x:28, t:'GUC' }, { x:56, t:'THESIS LAB' }, { x:86, t:'HOTEL AI' }, { x:108, t:'DUCKSPLORER' }, { x:132, t:'MAZE RUNNER' }, { x:158, t:'BSH' }, { x:174, t:'I-AXIOM' }, { x:196, t:'COURT' }, { x:220, t:'HIRE ME ►' });
+  signs.push({ x:4, t:'CAIRO ►' }, { x:28, t:'GUC' }, { x:56, t:'THESIS LAB' }, { x:86, t:'HOTEL AI' }, { x:108, t:'DUCKSPLORER' }, { x:132, t:'MAZE RUNNER' }, { x:158, t:'BSH' }, { x:174, t:'I-AXIOM' }, { x:187, t:'POWERLINE' }, { x:196, t:'COURT' }, { x:220, t:'HIRE ME ►' });
   coinRow(9, 9, 5);
   block(36, 8, 'guc'); coinRow(31, 8, 3); plat(40, 9, 4); coinRow(40, 7, 4);
   plat(60, 9, 3); block(64, 8, 'thesis'); plat(67, 9, 3); coinRow(60, 7, 3); bug(70, 66, 80); coinRow(74, 9, 3);
@@ -142,7 +143,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   for (let x = 134; x < 152; x += 6){ plat(x, 11, 1, 'w'); plat(x, 10, 1, 'w'); }
   block(142, 8, 'maze'); coinRow(136, 8, 2); coinRow(146, 8, 2); bug(144, 135, 151);
   block(162, 8, 'bsh'); coinRow(159, 9, 2);
-  plat(176, 9, 5); block(184, 8, 'iaxiom'); coinRow(176, 7, 5); bug(186, 180, 192);
+  plat(176, 9, 5); block(181, 8, 'iaxiom'); coinRow(176, 7, 5); block(189, 8, 'powerline'); bug(186, 180, 192);
   block(204, 8, 'ball'); bug(200, 197, 210); bug(212, 208, 216); coinRow(198, 9, 3);
   const FLAG = 226;
   const SKILL_T = coins.length, PROJ_T = blocks.length;
@@ -466,8 +467,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
   /* ---------- what I know: every answer comes from the portfolio ---------- */
   const KB = [
     { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
-      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. I've also worked on ERP software that client companies use every day.",
-      links:[L('My CV', CV), L('GitHub', GH)], next:['thesis','hire','skills'] },
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels.",
+      links:[L('My CV', CV), L('GitHub', GH)], next:['powerline','thesis','skills'] },
     { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
       a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
     { id:'thesis', k:'thesis bachelor cartoon cartoonize cartoonizing anime animegan genetic algorithm ga ssim portrait face landmarks caricature mediapipe pygad favourite favorite proud best strongest project', q:'Tell me about your thesis',
@@ -492,9 +493,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     { id:'projects', k:'projects portfolio built build work show examples what have you made', q:'What have you built?',
       a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
       next:['thesis','hotel','duck'] },
+    { id:'powerline', k:'powerline current currently nowadays today panels electrical erpnext frappe helpdesk tickets support engineer agents automate automation order factory', q:'Where do you work now?',
+      a:"Since September 2026 I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.",
+      next:['seafood','work','erp'] },
+    { id:'seafood', k:'seafood factory seafoodfactory launch testing tester test qa quality website admin panel apps sister', q:'What do you do at Seafood Factory?',
+      a:"Seafood Factory is a Powerline sister company, and I'm part of the team launching its new website, admin panel and mobile apps. I handle quality assurance: I test every flow end to end across the website, the apps and the admin side, so issues get fixed before customers see them.",
+      next:['powerline','work'] },
     { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
-      a:"At I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
-      links:[L('My CV', CV)], next:['erp','hire'] },
+      a:"Right now I'm an ERP Support Engineer at Powerline (since September 2026), and I handle QA for the launch of its sister company Seafood Factory's new website and apps. Before that, at I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
+      links:[L('My CV', CV)], next:['powerline','erp','hire'] },
     { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
       a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
     { id:'ai', k:'ai artificial intelligence machine learning ml deep learning llm models train trained data science', q:'What AI work have you done?',
@@ -506,7 +513,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
       a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
     { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
-      a:"Yes, I'm open to hearing about roles in full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      a:"I work at Powerline as an ERP Support Engineer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
       links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
     { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
       a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
@@ -535,7 +542,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     mongodb:'Ducksplorer', mongo:'Ducksplorer', postgresql:'a Spring Boot platform at university', postgres:'a Spring Boot platform at university', oracle:'ERP work at I-Axiom',
     redis:'a Spring Boot platform at university', cassandra:'a Spring Boot platform at university', elasticsearch:'a Spring Boot platform at university', neo4j:'the Hotel Assistant\'s knowledge graph',
     cypher:'the Hotel Assistant', docker:'a multi-service Spring Boot project', git:'every project', pytorch:'my thesis (AnimeGANv2)', torch:'my thesis', opengl:'my 3D maze game',
-    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)',
+    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)', erpnext:'my job at Powerline', frappe:'my job at Powerline (Frappe Framework and Helpdesk)',
     streamlit:'the Hotel Assistant\'s interface', stripe:'Ducksplorer\'s payments', html:'every web project', css:'every web project', vhdl:'university coursework', blender:'university coursework', maya:'university coursework'
   };
   const NOPE = ['kubernetes','k8s','aws','azure','gcp','terraform','angular','vue','svelte','swift','kotlin','flutter','golang','rust','php','laravel','ruby','rails','scala','tensorflow','keras','langchain','langgraph','kafka','graphql','typescript','next.js','nextjs','salesforce','sap'];
@@ -561,7 +568,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     const low = ' ' + q.toLowerCase().replace(/[?!,]/g, ' ') + ' ';
     if (!/\b(use|used|using|know|experience|worked|work with|familiar|tried|skill)\b/.test(low) && !/\b(do you|have you|can you)\b/.test(low)) return null;
     const hits = Object.keys(TECH).filter(t => low.includes(' ' + t + ' ') || low.includes(' ' + t + '?'));
-    if (hits.length){ const t = hits[0]; return { a:`Yes. I've used ${t === 'js' ? 'JavaScript' : t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
+    if (hits.length){ const t = hits[0]; const NICE = { js:'JavaScript', erpnext:'ERPNext', frappe:'Frappe', 'c#':'C#', csharp:'C#', '.net':'.NET', dotnet:'.NET', mongodb:'MongoDB', postgresql:'PostgreSQL', neo4j:'Neo4j', faiss:'FAISS', llm:'LLMs', llms:'LLMs', rag:'RAG', pytorch:'PyTorch', opengl:'OpenGL', mediapipe:'MediaPipe', javascript:'JavaScript', nodejs:'Node.js', node:'Node.js', sql:'SQL' };
+      return { a:`Yes. I've used ${NICE[t] || t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
     const miss = NOPE.find(t => low.includes(' ' + t + ' '));
     if (miss) return { a:`I haven't used ${miss.replace(/^./, c => c.toUpperCase())} in a project yet, so I won't claim it. I pick things up fast, though: I learned C#, .NET and Oracle on the job.`, next:['skills','hire'] };
     return null;
@@ -571,6 +579,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;d
     if (/^(hi|hey|hello|salam|salam alaikum|ahlan|yo|good (morning|evening|afternoon))\b/.test(low)) return HELLO;
     if (/\b(thanks|thank you|shukran|merci|cheers)\b/.test(low)) return { a:"Anytime! If you want to talk properly, email me at omartamer1009@gmail.com.", links:[L('Email me', MAIL)] };
     if (/\b(joke|funny)\b/.test(low)) return { a:"Why did the B+ tree never get lost? Every leaf knows its next neighbour.", next:['db'] };
+    const exact = KB.find(e => e.q.toLowerCase() === low); if (exact) return exact;
+    if (/\b(who are you|who r u|about you|yourself|introduce)\b/.test(low)) return byId.about;
+    if (/\b(work now|working now|current job|currently work|where do you work)\b/.test(low)) return byId.powerline;
     const t = techAnswer(q); if (t) return t;
     const e = best(q); if (e) return e;
     return { a:"I don't have a good answer for that one, and I'd rather not guess. Try one of these, or email me and I'll answer it myself.", links:[L('Email me', MAIL)], next:['projects','skills','hire'] };

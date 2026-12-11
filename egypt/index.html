@@ -512,7 +512,7 @@ a{color:inherit}
           <div class="rule" aria-hidden="true">𓈗</div>
           <p class="ch">Chapter eight · Infrastructure</p>
           <h3>ERP systems that keep companies running</h3>
-          <p class="me">At I-Axiom Cloud ERP (2025) I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures and Razor Pages screens. Before that, BSH's Pathfinder rotation showed me how a factory actually runs.</p>
+          <p class="me">Fitting, since I now work for a maker of electrical panels. At <b>Powerline</b> (since 2026) I run the ERPNext system and help automate order-to-factory with AI agents, and I handle QA for the launch of sister company <b>Seafood Factory</b>'s new website, admin panel and mobile apps. Before that, I built ERP modules in C#, .NET and Oracle at I-Axiom Cloud ERP (2025).</p>
         </article>
       </section>
 
@@ -930,8 +930,8 @@ a{color:inherit}
   /* ---------- what I know: every answer comes from the portfolio ---------- */
   const KB = [
     { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
-      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. I've also worked on ERP software that client companies use every day.",
-      links:[L('My CV', CV), L('GitHub', GH)], next:['thesis','hire','skills'] },
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels.",
+      links:[L('My CV', CV), L('GitHub', GH)], next:['powerline','thesis','skills'] },
     { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
       a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
     { id:'thesis', k:'thesis bachelor cartoon cartoonize cartoonizing anime animegan genetic algorithm ga ssim portrait face landmarks caricature mediapipe pygad favourite favorite proud best strongest project', q:'Tell me about your thesis',
@@ -956,9 +956,15 @@ a{color:inherit}
     { id:'projects', k:'projects portfolio built build work show examples what have you made', q:'What have you built?',
       a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
       next:['thesis','hotel','duck'] },
+    { id:'powerline', k:'powerline current currently nowadays today panels electrical erpnext frappe helpdesk tickets support engineer agents automate automation order factory', q:'Where do you work now?',
+      a:"Since September 2026 I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.",
+      next:['seafood','work','erp'] },
+    { id:'seafood', k:'seafood factory seafoodfactory launch testing tester test qa quality website admin panel apps sister', q:'What do you do at Seafood Factory?',
+      a:"Seafood Factory is a Powerline sister company, and I'm part of the team launching its new website, admin panel and mobile apps. I handle quality assurance: I test every flow end to end across the website, the apps and the admin side, so issues get fixed before customers see them.",
+      next:['powerline','work'] },
     { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
-      a:"At I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
-      links:[L('My CV', CV)], next:['erp','hire'] },
+      a:"Right now I'm an ERP Support Engineer at Powerline (since September 2026), and I handle QA for the launch of its sister company Seafood Factory's new website and apps. Before that, at I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
+      links:[L('My CV', CV)], next:['powerline','erp','hire'] },
     { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
       a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
     { id:'ai', k:'ai artificial intelligence machine learning ml deep learning llm models train trained data science', q:'What AI work have you done?',
@@ -970,7 +976,7 @@ a{color:inherit}
     { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
       a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
     { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
-      a:"Yes, I'm open to hearing about roles in full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      a:"I work at Powerline as an ERP Support Engineer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
       links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
     { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
       a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
@@ -999,7 +1005,7 @@ a{color:inherit}
     mongodb:'Ducksplorer', mongo:'Ducksplorer', postgresql:'a Spring Boot platform at university', postgres:'a Spring Boot platform at university', oracle:'ERP work at I-Axiom',
     redis:'a Spring Boot platform at university', cassandra:'a Spring Boot platform at university', elasticsearch:'a Spring Boot platform at university', neo4j:'the Hotel Assistant\'s knowledge graph',
     cypher:'the Hotel Assistant', docker:'a multi-service Spring Boot project', git:'every project', pytorch:'my thesis (AnimeGANv2)', torch:'my thesis', opengl:'my 3D maze game',
-    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)',
+    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)', erpnext:'my job at Powerline', frappe:'my job at Powerline (Frappe Framework and Helpdesk)',
     streamlit:'the Hotel Assistant\'s interface', stripe:'Ducksplorer\'s payments', html:'every web project', css:'every web project', vhdl:'university coursework', blender:'university coursework', maya:'university coursework'
   };
   const NOPE = ['kubernetes','k8s','aws','azure','gcp','terraform','angular','vue','svelte','swift','kotlin','flutter','golang','rust','php','laravel','ruby','rails','scala','tensorflow','keras','langchain','langgraph','kafka','graphql','typescript','next.js','nextjs','salesforce','sap'];
@@ -1025,7 +1031,8 @@ a{color:inherit}
     const low = ' ' + q.toLowerCase().replace(/[?!,]/g, ' ') + ' ';
     if (!/\b(use|used|using|know|experience|worked|work with|familiar|tried|skill)\b/.test(low) && !/\b(do you|have you|can you)\b/.test(low)) return null;
     const hits = Object.keys(TECH).filter(t => low.includes(' ' + t + ' ') || low.includes(' ' + t + '?'));
-    if (hits.length){ const t = hits[0]; return { a:`Yes. I've used ${t === 'js' ? 'JavaScript' : t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
+    if (hits.length){ const t = hits[0]; const NICE = { js:'JavaScript', erpnext:'ERPNext', frappe:'Frappe', 'c#':'C#', csharp:'C#', '.net':'.NET', dotnet:'.NET', mongodb:'MongoDB', postgresql:'PostgreSQL', neo4j:'Neo4j', faiss:'FAISS', llm:'LLMs', llms:'LLMs', rag:'RAG', pytorch:'PyTorch', opengl:'OpenGL', mediapipe:'MediaPipe', javascript:'JavaScript', nodejs:'Node.js', node:'Node.js', sql:'SQL' };
+      return { a:`Yes. I've used ${NICE[t] || t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
     const miss = NOPE.find(t => low.includes(' ' + t + ' '));
     if (miss) return { a:`I haven't used ${miss.replace(/^./, c => c.toUpperCase())} in a project yet, so I won't claim it. I pick things up fast, though: I learned C#, .NET and Oracle on the job.`, next:['skills','hire'] };
     return null;
@@ -1035,6 +1042,9 @@ a{color:inherit}
     if (/^(hi|hey|hello|salam|salam alaikum|ahlan|yo|good (morning|evening|afternoon))\b/.test(low)) return HELLO;
     if (/\b(thanks|thank you|shukran|merci|cheers)\b/.test(low)) return { a:"Anytime! If you want to talk properly, email me at omartamer1009@gmail.com.", links:[L('Email me', MAIL)] };
     if (/\b(joke|funny)\b/.test(low)) return { a:"Why did the B+ tree never get lost? Every leaf knows its next neighbour.", next:['db'] };
+    const exact = KB.find(e => e.q.toLowerCase() === low); if (exact) return exact;
+    if (/\b(who are you|who r u|about you|yourself|introduce)\b/.test(low)) return byId.about;
+    if (/\b(work now|working now|current job|currently work|where do you work)\b/.test(low)) return byId.powerline;
     const t = techAnswer(q); if (t) return t;
     const e = best(q); if (e) return e;
     return { a:"I don't have a good answer for that one, and I'd rather not guess. Try one of these, or email me and I'll answer it myself.", links:[L('Email me', MAIL)], next:['projects','skills','hire'] };
