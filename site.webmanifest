@@ -1,0 +1,15 @@
+{
+  "name": "Omar Tamer · One engineer, eight ways in",
+  "short_name": "Omar Tamer",
+  "description": "Omar Tamer, software engineer in Cairo. One portfolio built eight ways.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0c11",
+  "theme_color": "#0a0c11",
+  "icons": [
+    { "src": "assets/icons/hub-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/hub-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/hub.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
