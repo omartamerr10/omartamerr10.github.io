@@ -359,7 +359,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   function fly(srcRect, dstRect, html, done){ if (reduce) return done(); const f = document.createElement('div'); f.className = 'flyer'; f.innerHTML = html; Object.assign(f.style, { left:srcRect.left+'px', top:srcRect.top+'px', width:srcRect.width+'px', height:srcRect.height+'px', borderRadius:'14px' }); document.body.appendChild(f);
     requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(f.style, { left:dstRect.left+'px', top:dstRect.top+'px', width:dstRect.width+'px', height:dstRect.height+'px', borderRadius:'26px 26px 0 0' }))); setTimeout(() => { f.remove(); done(); }, 560); }
   function openSheet(p, card){
-    from = card; heroIm.innerHTML = p.img;
+    from = card; lastImg = p.img; heroIm.innerHTML = p.img;
     inner.innerHTML = `<div><p class="sub">${p.kind} · ${p.when}</p></div><h2 id="sheetTitle">${p.name}</h2>${p.body.map(t => `<p>${t}</p>`).join('')}<div class="hl">${p.hl.map(h => `<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join('')}</div><ul class="tags">${p.stack.map(s => `<li>${s}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-p" href="${p.repo}">Code on GitHub <span class="arr" aria-hidden="true">→</span></a></div>`;
     sheet.classList.add('open'); box.scrollTop = 0; heroIm.style.visibility = 'hidden';
     const src = card.querySelector('.im').getBoundingClientRect(), dst = heroIm.getBoundingClientRect();
@@ -368,8 +368,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     fly(src, dst, p.img, () => { heroIm.style.visibility = ''; sheet.classList.add('ready'); });
     document.body.style.overflow = 'hidden'; setTimeout(() => sheet.querySelector('.close').focus(), 50);
   }
-  function closeSheet(){ if (!sheet.classList.contains('open')) return; sheet.classList.remove('ready'); box.style.opacity = 0; box.style.transform = 'translateY(16px)';
-    setTimeout(() => { sheet.classList.remove('open'); document.body.style.overflow = ''; from && from.focus(); }, 380); }
+  let lastImg = '';
+  function closeSheet(){ if (!sheet.classList.contains('open')) return; sheet.classList.remove('ready');
+    const im = from && from.querySelector('.im'), src = heroIm.getBoundingClientRect(), dst = im && im.getBoundingClientRect();
+    if (im && dst.width && src.width && !reduce){ heroIm.style.visibility = 'hidden'; im.style.visibility = 'hidden'; fly(src, dst, lastImg, () => { im.style.visibility = ''; from.animate && from.animate([{ transform:'scale(1)' }, { transform:'scale(1.03)' }, { transform:'scale(1)' }], { duration:360, easing:'ease-out' }); }); }
+    box.style.opacity = 0; box.style.transform = 'translateY(16px) scale(.97)';
+    setTimeout(() => { sheet.classList.remove('open'); heroIm.style.visibility = ''; document.body.style.overflow = ''; from && from.focus({ preventScroll:true }); }, 380); }
   sheet.querySelector('.close').addEventListener('click', closeSheet); sheet.querySelector('.scrim').addEventListener('click', closeSheet);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
