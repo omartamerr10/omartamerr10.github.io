@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omar Tamer</title>
-<meta name="description" content="Omar Tamer, software engineer in Cairo. Six ways to see his work: Professional, Cinematic 3D, OmarOS, The Board, Omar's Quest and the original.">
+<meta name="description" content="Omar Tamer, software engineer in Cairo. Eight ways to see his work: Professional, Cinematic 3D, OmarOS, The Board, Omar's Quest, Storybook, 5,000 Years and the original.">
 <meta name="theme-color" content="#0a0c11">
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
@@ -13,9 +13,11 @@
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(assets/fonts/press-start-2p-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:800;font-display:swap;src:url(assets/fonts/cinzel-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Hiero";font-display:swap;src:url(assets/fonts/hiero-subset.woff2) format("woff2")}
 @font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+FE70-FEFF}
 
-/* Layout: a lobby. Five doors in a row, one open at a time, each painted in the world it leads to. Night ground so every door's colour carries. */
+/* Layout: a lobby. Eight doors in a row, one open at a time, each painted in the world it leads to. Night ground so every door's colour carries. */
 :root{
   --bg:#0a0c11; --ink:#eef1f6; --muted:#a9b2c1; --faint:#7d8798; --line:rgba(255,255,255,.1); --sand:#e8c98f;
   --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -84,6 +86,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .d-og{--c-bg:#0a0a0a;--c-ink:#f0ede8;--c-muted:#9b9693;--c-accent:#e8d5b0;--c-on:#1a1307;--c-chip:rgba(255,255,255,.08);--c-fade:rgba(10,10,10,.95)}
 .d-arc h2{font:400 clamp(22px,2vw,34px)/1.3 "Press Start 2P",monospace;letter-spacing:0}
 
+.d-story{--c-bg:#d4561a;--c-ink:#fff4e8;--c-muted:#ffe0c4;--c-accent:#fff4e8;--c-on:#231008;--c-chip:rgba(255,244,232,.16);--c-fade:rgba(176,62,12,.95)}
+.d-story h2{text-transform:uppercase;letter-spacing:-.03em}
+.sc-story{background:radial-gradient(ellipse 80% 60% at 50% 40%,#ffa45a,#f57a32 40%,#d4561a 80%)}
+.sc-story .st{display:none}
+.sc-story .st{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6e0;box-shadow:0 0 10px #fff6e0;animation:blinkc 3s ease-in-out infinite}
+.sc-story .me-c{position:absolute;left:50%;top:5%;width:min(62%,320px);aspect-ratio:1;transform:translateX(-50%);animation:breatheh 4.4s ease-in-out infinite;transform-origin:50% 100%}
+.sc-story .me-c img{position:absolute;inset:0;width:100%;height:100%}
+.sc-story .me-c img.f2,.sc-story .me-c img.f3,.sc-story .me-c img.f4{opacity:0;animation:look 8s steps(1) infinite}
+.sc-story .me-c img.f2{animation-name:lookL}.sc-story .me-c img.f3{animation-name:lookR}.sc-story .me-c img.f4{animation-name:lookW}
+@keyframes lookL{0%,24%{opacity:0}25%,44%{opacity:1}45%,100%{opacity:0}}
+@keyframes lookR{0%,54%{opacity:0}55%,74%{opacity:1}75%,100%{opacity:0}}
+@keyframes lookW{0%,84%{opacity:0}85%,94%{opacity:1}95%,100%{opacity:0}}
+@keyframes breatheh{0%,100%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) translateY(-1%) scale(1.01,1.018)}}
+
 /* mini scenes */
 .sc-pro{padding:28px 30px;display:grid;align-content:start;gap:12px}
 .sc-pro .bar{height:12px;border-radius:6px;background:#dfe5ec;transform-origin:0 50%;animation:draw 4.5s var(--ease) infinite}
@@ -124,6 +140,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .og-txt small{font:400 11px/1 ui-monospace,Menlo,monospace;color:#6b6966;letter-spacing:.06em}
 .og-txt b{font:800 clamp(30px,3vw,52px)/.9 system-ui,sans-serif;letter-spacing:-.05em;color:#f0ede8}
 .og-txt b.t{color:#e8d5b0}
+.d-eg{--c-bg:#1a1030;--c-ink:#fff4dc;--c-muted:#e9d6b8;--c-accent:#e9b949;--c-on:#2a1607;--c-chip:rgba(255,255,255,.1);--c-fade:rgba(20,10,34,.94)}
+.d-eg h2,.d-eg .rail b{font-family:"Cinzel",Georgia,serif;letter-spacing:.01em}
+.sc-eg{background:linear-gradient(180deg,#1b1738 0%,#5b3b6b 45%,#e08b6b 80%,#f3b36f 100%);animation:egsky 10s ease-in-out infinite}
+@keyframes egsky{0%,40%{filter:none}55%,90%{filter:hue-rotate(200deg) saturate(1.4) brightness(.6)}100%{filter:none}}
+.sc-eg svg{position:absolute;left:50%;bottom:0;width:max(100%,560px);transform:translateX(-50%)}
+.sc-eg .eg-p{fill:#2a1420;stroke:#e9b949;stroke-width:0;animation:egneon 10s ease-in-out infinite}
+@keyframes egneon{0%,40%{stroke-width:0;fill:#2a1420}55%,90%{stroke-width:3;fill:rgba(79,240,255,.12);stroke:#4ff0ff}100%{stroke-width:0}}
+.sc-eg .eg-c{position:absolute;left:50%;top:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;padding:14px 12px 16px;border:3px solid #e9b949;border-radius:40px;font:normal 34px/1.05 "Hiero",serif;color:#ffe7a8;text-shadow:0 0 14px rgba(255,210,120,.7);box-shadow:0 0 30px rgba(233,185,73,.35)}
+.sc-eg .eg-y{position:absolute;right:22px;top:22px;font:800 15px/1 "Cinzel",Georgia,serif;color:#ffe7a8;letter-spacing:.08em}
+.sc-eg .eg-y span{position:absolute;right:0;top:0;white-space:nowrap;opacity:0;animation:egy 10s steps(1) infinite}
+.sc-eg .eg-y span:nth-child(2){animation-delay:-7.5s}.sc-eg .eg-y span:nth-child(3){animation-delay:-5s}.sc-eg .eg-y span:nth-child(4){animation-delay:-2.5s}
+@keyframes egy{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+.d-eg:not([data-open]) .eg-y{display:none}
 .og-txt i{display:block;height:8px;width:70%;background:#1c1c1b;border-radius:4px;margin-top:6px}
 .og-txt span{justify-self:start;margin-top:10px;padding:8px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:400 11px/1 ui-monospace,Menlo,monospace;color:#f0ede8;letter-spacing:.08em}
 .og-ph{aspect-ratio:5/6;border-radius:10px;overflow:hidden;background:#c8c8c8;animation:rise 6s var(--ease) .2s infinite}
@@ -164,9 +193,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </header>
 
   <section class="intro">
-    <h1>One engineer.<span>Six ways in.</span></h1>
+    <h1>One engineer.<span>Eight ways in.</span></h1>
     <div>
-      <p class="lead">I'm Omar Tamer, a software engineer in Cairo. I built my portfolio six times, from the original to a playable game, each in a different style. Pick the one that fits you. You can switch anytime.</p>
+      <p class="lead">I'm Omar Tamer, a software engineer in Cairo. I built my portfolio eight times, from the original to a playable game, each in a different style. Pick the one that fits you. You can switch anytime.</p>
       <a class="welcome" id="welcome" href="#" hidden></a>
     </div>
   </section>
@@ -178,6 +207,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button type="button" data-pick="os">I'm a developer</button>
     <button type="button" data-pick="arcade">I'd rather play</button>
     <button type="button" data-pick="board">I like to explore</button>
+    <button type="button" data-pick="storybook">Tell me a story</button>
+    <button type="button" data-pick="egypt">Take me through 5,000 years</button>
     <button type="button" data-pick="og">Show me the original</button>
   </div>
 
@@ -212,10 +243,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <span class="key" aria-hidden="true">5</span>
       <div class="info"><p class="kind">For players</p><h2>OMAR'S QUEST</h2><p class="tagline">Run through my story from Cairo to the finish flag. Hit the glowing blocks to find projects, collect skills as coins, stomp a few bugs.</p><ul class="facts"><li>Best for fun</li><li>4 minutes</li><li>Keyboard or touch</li><li>8-bit</li></ul><a class="enter" href="arcade/index.html">Press start <span class="arr" aria-hidden="true">→</span></a></div>
     </article>
+    <article class="door d-story" data-v="storybook" tabindex="0" aria-label="Storybook view">
+      <div class="scene sc-story" aria-hidden="true"><i class="st" style="left:14%;top:16%"></i><i class="st" style="left:72%;top:10%;animation-delay:-1s"></i><i class="st" style="left:84%;top:34%;animation-delay:-2s"></i><i class="st" style="left:24%;top:40%;animation-delay:-1.5s"></i><div class="me-c"><img src="assets/img/story/center.webp" alt=""><img class="f2" src="assets/img/story/left.webp" alt=""><img class="f3" src="assets/img/story/right.webp" alt=""><img class="f4" src="assets/img/story/wink.webp" alt=""></div></div>
+      <div class="rail" aria-hidden="true"><b>Storybook</b><i></i></div>
+      <span class="key" aria-hidden="true">6</span>
+      <div class="info"><p class="kind">For everyone</p><h2>Storybook</h2><p class="tagline">A big cartoon me on bold orange follows your cursor, breathes, blinks and reacts when you click him, then narrates my projects as a picture book.</p><ul class="facts"><li>Best for a smile</li><li>3 minutes</li><li>Any device</li><li>Click the cartoon</li></ul><a class="enter" href="storybook/index.html">Open the book <span class="arr" aria-hidden="true">→</span></a></div>
+    </article>
+    <article class="door d-eg" data-v="egypt" tabindex="0" aria-label="5,000 Years view">
+      <div class="scene sc-eg" aria-hidden="true"><div class="eg-c"><span>𓂝</span><span>𓅓</span><span>𓂋</span></div><b class="eg-y"><span>2560 BC</span><span>196 BC</span><span>1869 AD</span><span>2100 AD</span></b><svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMax meet"><path class="eg-p" d="M120 220L230 90L340 220Z"/><path class="eg-p" d="M300 220L380 124L460 220Z"/><path class="eg-p" d="M430 220L476 168L522 220Z"/><path d="M0 200Q280 186 560 204V220H0Z" fill="#2a1420"/></svg></div>
+      <div class="rail" aria-hidden="true"><b>5,000 Years</b><i></i></div>
+      <span class="key" aria-hidden="true">7</span>
+      <div class="info"><p class="kind">For dreamers</p><h2>5,000 Years</h2><p class="tagline">Scroll from the pyramids of Giza to an imagined Cairo in 2100. Each era of Egypt, told with real history, opens a chapter of my work. At the end, a robot Sphinx answers your questions.</p><ul class="facts"><li>Best for wonder</li><li>3 minutes</li><li>Scroll or arrow keys</li><li>Real history</li></ul><a class="enter" href="egypt/index.html">Start the journey <span class="arr" aria-hidden="true">→</span></a></div>
+    </article>
     <article class="door d-og" data-v="og" tabindex="0" aria-label="The OG view">
       <div class="scene sc-og" aria-hidden="true"><div class="og-txt"><small>001 — Portfolio</small><b>Omar</b><b class="t">Tamer</b><i></i><i style="width:46%"></i><span>View work ↗</span></div><div class="og-ph"><img src="assets/img/omar.jpg" alt=""></div></div>
       <div class="rail" aria-hidden="true"><b>The OG</b><i></i></div>
-      <span class="key" aria-hidden="true">6</span>
+      <span class="key" aria-hidden="true">8</span>
       <div class="info"><p class="kind">Where it started</p><h2>The OG</h2><p class="tagline">My original portfolio, kept exactly as it was. Dark, minimal and to the point, the one that started all of this.</p><ul class="facts"><li>The original</li><li>2 minutes</li><li>Any device</li><li>Classic</li></ul><a class="enter" href="og/index.html">Open the OG <span class="arr" aria-hidden="true">→</span></a></div>
     </article>
   </div>
@@ -227,8 +270,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const deck = document.getElementById('deck'), doors = [...deck.querySelectorAll('.door')];
-  const NAMES = { pro:'Professional', cinematic:'Cinematic 3D', os:'OmarOS', board:'The Board', arcade:"Omar's Quest", og:'The OG' };
-  const HREF = { pro:'pro/index.html', cinematic:'cinematic/index.html', os:'os/index.html', board:'board/index.html', arcade:'arcade/index.html', og:'og/index.html' };
+  const NAMES = { pro:'Professional', cinematic:'Cinematic 3D', os:'OmarOS', board:'The Board', arcade:"Omar's Quest", storybook:'Storybook', egypt:'5,000 Years', og:'The OG' };
+  const HREF = { pro:'pro/index.html', cinematic:'cinematic/index.html', os:'os/index.html', board:'board/index.html', arcade:'arcade/index.html', storybook:'storybook/index.html', egypt:'egypt/index.html', og:'og/index.html' };
   let saved = null; try { saved = localStorage.getItem('omar-view'); } catch {}
 
   const openDoor = (d) => { doors.forEach(x => x.toggleAttribute('data-open', x === d)); doors.forEach(x => x.setAttribute('aria-expanded', String(x === d))); };
@@ -250,7 +293,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const wb = document.getElementById('welcome');
   if (saved && NAMES[saved]) { wb.hidden = false; wb.href = HREF[saved]; wb.textContent = `Welcome back. Continue in ${NAMES[saved]} →`; wb.addEventListener('click', e => { e.preventDefault(); go(saved); }); }
 
-  // keys 1 to 5 open a door, Enter walks through it
+  // number keys open a door, Enter walks through it
   addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const n = +e.key; if (n >= 1 && n <= doors.length) { openDoor(doors[n-1]); doors[n-1].focus({ preventScroll:true }); }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const i = doors.findIndex(d => d.hasAttribute('data-open')); const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + doors.length) % doors.length; openDoor(doors[j]); doors[j].focus({ preventScroll:true }); } });
 
@@ -295,5 +338,325 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   requestAnimationFrame(loop);
 })();
 </script>
+<!-- Ask Omar: a small chat that answers from the portfolio itself. No server, no guessing. -->
+<div class="oc" data-pos="br" data-view="hub">
+  <button class="oc-fab" type="button" aria-expanded="false" aria-controls="ocPanel">
+    <span class="oc-face" aria-hidden="true"><img src="assets/img/story/center.webp" alt=""></span>
+    <span class="oc-label">Ask Omar</span>
+    <span class="oc-ping" aria-hidden="true"></span>
+  </button>
+  <div class="oc-panel" id="ocPanel" role="dialog" aria-label="Ask Omar" hidden>
+    <div class="oc-head">
+      <span class="oc-face lg" aria-hidden="true"><img src="assets/img/story/center.webp" alt=""></span>
+      <div><b>Ask Omar</b><small><i></i>Answers from my real work</small></div>
+      <button class="oc-x" type="button" aria-label="Close chat"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="oc-log" role="log" aria-live="polite"></div>
+    <div class="oc-chips"></div>
+    <form class="oc-form" autocomplete="off">
+      <label class="sr-oc" for="ocIn">Ask a question</label>
+      <input id="ocIn" type="text" maxlength="200" placeholder="Ask me anything about my work…">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h12M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </div>
+</div>
+<style>
+.oc{--oc-accent:#1f5bb5;--oc-on:#ffffff;position:fixed;z-index:99980;font:400 14.5px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:#122033}
+.oc[data-pos="bl"]{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.oc[data-pos="br"]{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.oc[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.oc[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.oc[data-view="arcade"]{top:calc(max(16px,env(safe-area-inset-top,0px)) + 54px)}
+@media (max-width:760px){.oc[data-view="os"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body.has-win .oc[data-view="os"]{display:none}}
+.oc,.oc *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+.oc-panel,.oc-head,.oc-log,.oc-form,.oc-chips{margin:0;position:static}
+.oc .oc-panel{position:absolute}
+.sr-oc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.oc-fab{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 5px;border:0;border-radius:999px;background:#fff;color:#122033;font:650 13.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5),0 0 0 1px rgba(18,32,51,.08);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.oc-fab:hover{transform:translateY(-2px)}
+.oc-face{--f:38px;position:relative;display:block;flex:none;width:var(--f);height:var(--f)}
+.oc-face::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 75%,#f6c284,#b56c8f 70%,#5a4590);box-shadow:0 0 0 2px var(--oc-accent)}
+.oc-face img{position:absolute;left:50%;bottom:0;width:calc(var(--f)*1.42);height:calc(var(--f)*1.42);max-width:none;transform:translateX(-50%);display:block;transition:transform .35s cubic-bezier(.16,1,.3,1);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2));
+  mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2))}
+.oc-fab:hover .oc-face img{transform:translateX(-50%) scale(1.06) rotate(-3deg)}
+.oc-face.lg{--f:42px}
+.oc-ping{position:absolute;left:34px;top:4px;width:10px;height:10px;border-radius:50%;background:#2fc76b;box-shadow:0 0 0 2px #fff}
+.oc-ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fc76b;animation:ocPing 2.4s ease-out infinite}
+@keyframes ocPing{70%,100%{transform:scale(2.6);opacity:0}}
+.oc.open .oc-fab{opacity:0;pointer-events:none}
+.oc-panel{position:absolute;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 110px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px rgba(18,32,51,.08);animation:ocIn .35s cubic-bezier(.16,1,.3,1)}
+.oc-panel[hidden]{display:none}
+.oc[data-pos^="b"] .oc-panel{bottom:0;transform-origin:bottom}
+.oc[data-pos^="t"] .oc-panel{top:0;transform-origin:top}
+.oc[data-pos$="l"] .oc-panel{left:0}
+.oc[data-pos$="r"] .oc-panel{right:0}
+@keyframes ocIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.oc-head{display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px;border-bottom:1px solid #eef1f5}
+.oc-head div{flex:1;min-width:0;display:grid;gap:1px}
+.oc-head b{font:700 15.5px/1.2 "Inter",system-ui,sans-serif}
+.oc-head small{display:flex;align-items:center;gap:6px;color:#667085;font-size:12.5px}
+.oc-head small i{width:7px;height:7px;border-radius:50%;background:#2fc76b}
+.oc-x{width:34px;height:34px;border:0;border-radius:10px;background:#f2f4f7;color:#344054;display:grid;place-items:center;cursor:pointer}
+.oc-x:hover{background:#e4e7ec}
+.oc-log{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.oc-m{max-width:86%;padding:10px 13px;border-radius:16px;animation:ocMsg .3s cubic-bezier(.16,1,.3,1);overflow-wrap:anywhere}
+@keyframes ocMsg{from{opacity:0;transform:translateY(6px)}}
+.oc-m.bot{align-self:flex-start;background:#f2f4f7;border-bottom-left-radius:5px}
+.oc-m.me{align-self:flex-end;background:var(--oc-accent);color:var(--oc-on);border-bottom-right-radius:5px}
+.oc-m p{margin:0}.oc-m p+p{margin-top:6px}
+.oc-m a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.oc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.oc-links a{padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e4e7ec;text-decoration:none;font-size:12.5px;color:#122033}
+.oc-links a:hover{box-shadow:0 0 0 1.5px var(--oc-accent)}
+.oc-dots{display:inline-flex;gap:4px;padding:2px 0}
+.oc-dots i{width:7px;height:7px;border-radius:50%;background:#98a2b3;animation:ocDot 1s ease-in-out infinite}
+.oc-dots i:nth-child(2){animation-delay:.15s}.oc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ocDot{40%{transform:translateY(-4px);opacity:.5}}
+.oc-chips{display:flex;gap:6px;padding:6px 14px 8px;overflow-x:auto;scrollbar-width:none}
+.oc-chips::-webkit-scrollbar{display:none}
+.oc-chips button{flex:none;padding:7px 11px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e4e7ec;color:#122033;font:550 12.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.oc-chips button:hover{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
+.oc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #eef1f5}
+.oc-form input{flex:1;min-width:0;height:42px;padding:0 14px;border:0;border-radius:12px;background:#f2f4f7;color:#122033;font:16px/1 "Inter",system-ui,sans-serif;outline:none}
+.oc-form input:focus{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
+.oc-form button{width:42px;height:42px;border:0;border-radius:12px;background:var(--oc-accent);color:var(--oc-on);display:grid;place-items:center;cursor:pointer}
+@media (max-width:560px){
+  .oc .oc-fab .oc-label{display:none}
+  .oc .oc-fab{padding:0 5px;width:44px;justify-content:center}
+  .oc .oc-ping{left:34px}
+  .oc-panel{position:fixed;left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto;height:min(78svh,600px)}
+}
+@media (prefers-reduced-motion:reduce){.oc-panel,.oc-m{animation:none}.oc-ping::after{animation:none}}
+</style>
+<script>
+(() => {
+  const root = document.querySelector('.oc'); if (!root) return;
+  const fab = root.querySelector('.oc-fab'), panel = root.querySelector('.oc-panel'), log = root.querySelector('.oc-log'), chips = root.querySelector('.oc-chips');
+  const form = root.querySelector('.oc-form'), input = root.querySelector('input'), closeB = root.querySelector('.oc-x');
+  const CV = 'assets/Omar-Tamer-CV.pdf', GH = 'https://github.com/omartamerr10', LI = 'https://linkedin.com/in/omar-tamer-farouk', MAIL = 'mailto:omartamer1009@gmail.com';
+  const L = (t, u) => [t, u];
+
+  /* ---------- what I know: every answer comes from the portfolio ---------- */
+  const KB = [
+    { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. I've also worked on ERP software that client companies use every day.",
+      links:[L('My CV', CV), L('GitHub', GH)], next:['thesis','hire','skills'] },
+    { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
+      a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
+    { id:'thesis', k:'thesis bachelor cartoon cartoonize cartoonizing anime animegan genetic algorithm ga ssim portrait face landmarks caricature mediapipe pygad favourite favorite proud best strongest project', q:'Tell me about your thesis',
+      a:"My thesis is a web app that turns a portrait into a cartoon. A pretrained AnimeGANv2 model does the style, a genetic algorithm tunes colour and contrast so the face keeps its structure, and 468 face landmarks drive a caricature effect on the eyes and face. The tuning raised structural similarity (SSIM) by about 0.15. It's the project I'm proudest of.",
+      links:[L('Read the code', GH + '/Cartoonizing-Images')], next:['why_ga','hotel','ai'] },
+    { id:'why_ga', k:'why genetic algorithm instead grid search optimisation optimization fitness', q:'Why a genetic algorithm?',
+      a:"The settings I tune pass through image filters, so there's no gradient to follow. A genetic algorithm only needs a score, so I used SSIM against the original as the fitness. It found good settings in about 30 runs, where a grid search would need around a thousand.", next:['thesis','ai'] },
+    { id:'hotel', k:'hotel travel assistant chatbot graph rag graphrag neo4j cypher llm groq faiss knowledge graph embeddings semantic search streamlit intent', q:'What is the Hotel Assistant?',
+      a:"A Graph-RAG travel assistant I built with a team of four. An LLM sorts each question into one of ten intents, Cypher queries on a Neo4j knowledge graph and vector search find the hotels, FAISS looks up visa rules, and the answer is written only from what was found. My part was the review, location and comparison flows: how their results are merged and how their prompts are built.",
+      links:[L('Read the code', GH + '/hotel-travel-assistant')], next:['ai','duck'] },
+    { id:'duck', k:'ducksplorer duck travel tourism mern booking stripe payments wallet amadeus tripadvisor flights mongodb express node', q:'What is Ducksplorer?',
+      a:"Ducksplorer is a MERN tourism platform for tourists, tour guides, advertisers, sellers and admins. Flights and transfers come from Amadeus, hotels from TripAdvisor, and tourists pay by card through Stripe or from an in-app wallet with loyalty points.",
+      links:[L('Read the code', GH + '/ducksplorer-travel-planner')], next:['maze','backend'] },
+    { id:'maze', k:'maze runner game opengl c++ cpp 3d graphics labyrinth lighting glut', q:'Tell me about the 3D game',
+      a:"A two-level 3D maze game in C++ and OpenGL. The maze is carved with a randomised depth-first search, the second level is lit only by a torch that follows you, and it has 3D models, a skybox, a day-cycle sun and first- and third-person cameras.",
+      links:[L('Read the code', GH + '/3d-maze-runner-opengl')], next:['db','projects'] },
+    { id:'db', k:'javaxsql database engine b+ tree btree index java sql pages storage', q:'What is JavaXSQL?',
+      a:"A database engine I wrote in Java. Tables live in pages on disk, queries use an SQL-like syntax, and B+ tree indexes find rows in a few steps instead of scanning the whole table. The code isn't public, but I'm happy to walk through it.", next:['databases','projects'] },
+    { id:'small', k:'last of us legacy joal charity java oop game requirements user stories', q:'Any other projects?',
+      a:"Two smaller ones: The Last of Us: Legacy, a turn-based Java game built around a clean class hierarchy, and JOAL, a charity platform where our team of six wrote 150 user stories and the requirements behind them.",
+      links:[L('Last of Us: Legacy', GH + '/last-of-us-legacy'), L('JOAL', GH + '/joal-charity-platform')], next:['projects'] },
+    { id:'projects', k:'projects portfolio built build work show examples what have you made', q:'What have you built?',
+      a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
+      next:['thesis','hotel','duck'] },
+    { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
+      a:"At I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
+      links:[L('My CV', CV)], next:['erp','hire'] },
+    { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
+      a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
+    { id:'ai', k:'ai artificial intelligence machine learning ml deep learning llm models train trained data science', q:'What AI work have you done?',
+      a:"I build systems around models: a GAN pipeline tuned by a genetic algorithm in my thesis, and a Graph-RAG assistant with LLMs, sentence embeddings, FAISS and Neo4j. To be straight with you: I've used pretrained models rather than trained large ones myself.", next:['thesis','hotel'] },
+    { id:'skills', k:'skills stack tech technologies tools languages programming know use good at', q:'What is your tech stack?',
+      a:"Languages: Python, Java, JavaScript, C#, C++ and SQL. Building: React, Node and Express, Flask, Spring Boot and .NET. Data: PostgreSQL, Oracle, MongoDB, Neo4j, Redis, Cassandra and Elasticsearch. AI and graphics: PyTorch, LLMs with RAG, FAISS and OpenGL. Plus Git and Docker.", next:['databases','ai'] },
+    { id:'databases', k:'databases database data sql nosql', q:'Which databases do you know?',
+      a:"Oracle at I-Axiom, MongoDB in Ducksplorer, Neo4j in the Hotel Assistant, and PostgreSQL, Redis, Cassandra and Elasticsearch in a multi-database Spring Boot platform at university. I also wrote my own database engine with B+ trees.", next:['db','skills'] },
+    { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
+      a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
+    { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
+      a:"Yes, I'm open to hearing about roles in full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
+    { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
+      a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
+    { id:'contact', k:'contact email reach phone linkedin github message talk', q:'How can I contact you?',
+      a:"Email is best: omartamer1009@gmail.com. You can also find me on LinkedIn and GitHub.", links:[L('Email', MAIL), L('LinkedIn', LI), L('GitHub', GH), L('CV', CV)] },
+    { id:'cv', k:'cv resume résumé download pdf', q:'Can I see your CV?', a:"Of course, here it is.", links:[L('Open my CV', CV)] },
+    { id:'where', k:'where based live location city country cairo egypt relocate', q:'Where are you based?', a:"I'm based in Cairo, Egypt.", next:['hire'] },
+    { id:'langs', k:'speak spoken languages arabic english french german spanish', q:'Which languages do you speak?',
+      a:"Arabic is my first language, I'm fluent in English and French, and I have a fair level of German and Spanish.", next:['about'] },
+    { id:'handball', k:'handball sport sports hobby hobbies free time play athlete', q:'What do you do outside work?',
+      a:"I've played professional handball since 2013. It taught me most of what I know about teams: train the boring parts, and pass when someone else has the better angle.", next:['about'] },
+    { id:'site', k:'this site website portfolio built build how made design designed eight versions views storybook cartoon avatar egypt timeline', q:'How did you make this site?',
+      a:"I designed it as eight different versions of the same portfolio, from a clean résumé view to a game and a trip through 5,000 years of Egypt, and built it with an AI coding assistant. It's plain HTML, CSS and JavaScript on GitHub Pages, with WebGL for the 3D parts. The cartoon of me was drawn with an AI image tool and animated here.", next:['projects','bot'] },
+    { id:'bot', k:'are you ai bot real human chatgpt how do you work you work', q:'Are you a real AI?',
+      a:"I'm a small search engine that runs in your browser. I match your question to what's actually in Omar's portfolio, so I never make things up. If I don't know something, I'll say so.", next:['about','hire'] },
+    { id:'salary', k:'salary pay rate expected compensation money', q:'What salary do you expect?', a:"Happy to talk about that directly. Drop me an email and we'll find a fit.", links:[L('Email me', MAIL)] },
+  ];
+  const HELLO = { a:"Hi! I'm Omar, or at least the version of me that lives on this page. Ask me about my projects, my skills, or whether I'm open to work." };
+
+  /* tech I can point to a real project for; anything else, I won't claim */
+  const TECH = {
+    python:'my thesis and the Hotel Assistant', java:'JavaXSQL, the Last of Us game and a Spring Boot platform', javascript:'Ducksplorer and this site', js:'Ducksplorer and this site',
+    'c#':'ERP modules at I-Axiom', csharp:'ERP modules at I-Axiom', 'c++':'my 3D maze game', cpp:'my 3D maze game', sql:'Oracle at I-Axiom and my own database engine',
+    react:'Ducksplorer and my thesis front end', node:'Ducksplorer\'s back end', nodejs:'Ducksplorer\'s back end', express:'Ducksplorer\'s back end', flask:'my thesis back end',
+    'spring':'a multi-database e-commerce platform at university', springboot:'a multi-database e-commerce platform at university', '.net':'ERP modules at I-Axiom', dotnet:'ERP modules at I-Axiom',
+    mongodb:'Ducksplorer', mongo:'Ducksplorer', postgresql:'a Spring Boot platform at university', postgres:'a Spring Boot platform at university', oracle:'ERP work at I-Axiom',
+    redis:'a Spring Boot platform at university', cassandra:'a Spring Boot platform at university', elasticsearch:'a Spring Boot platform at university', neo4j:'the Hotel Assistant\'s knowledge graph',
+    cypher:'the Hotel Assistant', docker:'a multi-service Spring Boot project', git:'every project', pytorch:'my thesis (AnimeGANv2)', torch:'my thesis', opengl:'my 3D maze game',
+    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)',
+    streamlit:'the Hotel Assistant\'s interface', stripe:'Ducksplorer\'s payments', html:'every web project', css:'every web project', vhdl:'university coursework', blender:'university coursework', maya:'university coursework'
+  };
+  const NOPE = ['kubernetes','k8s','aws','azure','gcp','terraform','angular','vue','svelte','swift','kotlin','flutter','golang','rust','php','laravel','ruby','rails','scala','tensorflow','keras','langchain','langgraph','kafka','graphql','typescript','next.js','nextjs','salesforce','sap'];
+
+  /* ---------- the matcher: tokens, a little stemming, fuzzy spelling, then scoring ---------- */
+  const STOP = new Set('a an the is are was were be been do does did you your yours i me my we our to of in on at for with and or but what whats which who whom how can could would should will tell about please any some it its this that there have has had as by from so just also more much very'.split(' '));
+  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/,'') : w;
+  const toks = s => s.toLowerCase().replace(/[“”"'’?!.,;:()]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  const keyTok = s => toks(s).filter(w => !STOP.has(w)).map(stem);
+  const DOCS = KB.map(e => ({ e, set: new Set(keyTok(e.k + ' ' + e.q)) }));
+  const VOCAB = new Set(DOCS.flatMap(d => [...d.set]));
+  const DF = {}; DOCS.forEach(d => d.set.forEach(w => DF[w] = (DF[w] || 0) + 1));
+  function lev(a, b){ if (Math.abs(a.length - b.length) > 1) return 9; const m = a.length, n = b.length, d = Array.from({ length:m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; }
+  function fix(w){ if (VOCAB.has(w) || w.length < 5) return w; for (const v of VOCAB) if (lev(w, v) === 1) return v; return w; }
+  function best(q){
+    const qs = keyTok(q).map(fix); if (!qs.length) return null;
+    let top = null, score = 0;
+    for (const d of DOCS){ let s = 0; for (const w of qs) if (d.set.has(w)) s += Math.log(1 + DOCS.length / DF[w]); if (s > score){ score = s; top = d.e; } }
+    return score >= 1.2 ? top : null;
+  }
+  function techAnswer(q){
+    const low = ' ' + q.toLowerCase().replace(/[?!,]/g, ' ') + ' ';
+    if (!/\b(use|used|using|know|experience|worked|work with|familiar|tried|skill)\b/.test(low) && !/\b(do you|have you|can you)\b/.test(low)) return null;
+    const hits = Object.keys(TECH).filter(t => low.includes(' ' + t + ' ') || low.includes(' ' + t + '?'));
+    if (hits.length){ const t = hits[0]; return { a:`Yes. I've used ${t === 'js' ? 'JavaScript' : t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
+    const miss = NOPE.find(t => low.includes(' ' + t + ' '));
+    if (miss) return { a:`I haven't used ${miss.replace(/^./, c => c.toUpperCase())} in a project yet, so I won't claim it. I pick things up fast, though: I learned C#, .NET and Oracle on the job.`, next:['skills','hire'] };
+    return null;
+  }
+  function answer(q){
+    const low = q.toLowerCase().trim();
+    if (/^(hi|hey|hello|salam|salam alaikum|ahlan|yo|good (morning|evening|afternoon))\b/.test(low)) return HELLO;
+    if (/\b(thanks|thank you|shukran|merci|cheers)\b/.test(low)) return { a:"Anytime! If you want to talk properly, email me at omartamer1009@gmail.com.", links:[L('Email me', MAIL)] };
+    if (/\b(joke|funny)\b/.test(low)) return { a:"Why did the B+ tree never get lost? Every leaf knows its next neighbour.", next:['db'] };
+    const t = techAnswer(q); if (t) return t;
+    const e = best(q); if (e) return e;
+    return { a:"I don't have a good answer for that one, and I'd rather not guess. Try one of these, or email me and I'll answer it myself.", links:[L('Email me', MAIL)], next:['projects','skills','hire'] };
+  }
+
+  /* ---------- the chat itself ---------- */
+  const byId = Object.fromEntries(KB.map(e => [e.id, e]));
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
+  function add(who, html){ const m = document.createElement('div'); m.className = 'oc-m ' + who; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+  function setChips(ids){ chips.replaceChildren(...ids.map(id => byId[id]).filter(Boolean).map(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e.q; b.addEventListener('click', () => ask(e.q)); return b; })); }
+  let busy = false; const queue = [];
+  function reply(r){
+    const dots = add('bot', '<span class="oc-dots"><i></i><i></i><i></i></span>');
+    const wait = Math.min(1100, 380 + r.a.length*3);
+    setTimeout(() => {
+      dots.innerHTML = '<p></p>'; const p = dots.querySelector('p'); const text = r.a; let i = 0;
+      const step = () => { i = Math.min(text.length, i + 4); p.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; if (i < text.length) requestAnimationFrame(step); else finish(); };
+      const finish = () => { if (r.links?.length){ const d = document.createElement('div'); d.className = 'oc-links'; r.links.forEach(([t, u]) => { const a = document.createElement('a'); a.textContent = t; a.href = u; if (!u.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } d.appendChild(a); }); dots.appendChild(d); }
+        setChips(r.next || ['projects','hire','contact']); busy = false; log.scrollTop = log.scrollHeight; if (queue.length) ask(queue.shift()); };
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? (p.textContent = text, finish()) : step();
+    }, wait);
+  }
+  function ask(q){ q = q.trim(); if (!q) return; if (busy){ queue.push(q); return; } busy = true; add('me', '<p>' + esc(q) + '</p>'); reply(answer(q)); }
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  let started = false;
+  function open(on){
+    panel.hidden = !on; root.classList.toggle('open', on); fab.setAttribute('aria-expanded', String(on));
+    if (on && !started){ started = true; reply(HELLO); setChips(['about','projects','hire','thesis']); }
+    if (on) setTimeout(() => input.focus({ preventScroll:true }), 60); else fab.focus({ preventScroll:true });
+  }
+  fab.addEventListener('click', () => open(true));
+  closeB.addEventListener('click', () => open(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  window.__askOmar = { open: () => open(true), ask: q => { open(true); setTimeout(() => ask(q), started ? 50 : 1400); } };
+})();
+</script>
+
+<!-- Small touches shared by every view: magnetic buttons, springy presses, menus that grow out of their buttons, a reading-progress bar. The normal cursor stays. -->
+<style>
+::selection{background:#1f5bb5;color:#ffffff}
+html.tx .ovs-panel,html.tx .oc-panel{animation:none}
+.tx-prog{position:fixed;left:0;top:0;z-index:99990;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:#1f5bb5;pointer-events:none}
+</style>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+  const PROG = false;
+  if (reduce) return;
+  document.documentElement.classList.add('tx');
+
+  /* ---------- springs: every moving thing eases toward a target, so nothing jumps ---------- */
+  const live = new Set();
+  const st = el => el.__tx || (el.__tx = { x:0, y:0, vx:0, vy:0, tx:0, ty:0, s:1, vs:0, ts:1 });
+  function loop(){
+    for (const el of live){
+      const s = st(el);
+      s.vx += ((s.tx - s.x)*220 - s.vx*20)/60; s.vy += ((s.ty - s.y)*220 - s.vy*20)/60; s.vs += ((s.ts - s.s)*520 - s.vs*24)/60;
+      s.x += s.vx/60; s.y += s.vy/60; s.s += s.vs/60;
+      el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`; el.style.scale = s.s.toFixed(4);
+      if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) < .05 && Math.abs(s.ts - s.s) + Math.abs(s.vs) < .001){ if (!s.tx && !s.ty) el.style.translate = ''; if (s.ts === 1) el.style.scale = ''; live.delete(el); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- magnetic buttons and springy presses ---------- */
+  const MAG = 'a.btn,button.btn,.enter,.pill,.ovs-pill,.oc-fab,.start,a.go,.skip,.welcome,.choose button,.icon-btn,.read,a.cta,.btn-o,.btn-l,.mbtn,.term-btn,.oc-chips button,.oc-form button,.oc-x,.turn,.links a,.list-link,.alt';
+  const PRESS = MAG + ',button,[role=button]';
+  const isMag = el => el && !el.closest('.mag,[data-no-magnet]') && el.getBoundingClientRect().width < 420;
+  if (fine){
+    addEventListener('pointermove', e => {
+      const el = e.target.closest && e.target.closest(MAG);
+      if (cur && cur !== el){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; }
+      if (el && isMag(el)){
+        cur = el; const r = el.getBoundingClientRect(), s = st(el), k = r.width > 240 ? .14 : .3;
+        s.tx = Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width/2 - s.x))*k)); s.ty = Math.max(-10, Math.min(10, (e.clientY - (r.top + r.height/2 - s.y))*k*1.2)); live.add(el);
+      }
+    }, { passive:true });
+    document.addEventListener('pointerleave', () => { if (cur){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; } });
+  }
+  let cur = null;
+  addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest(PRESS); if (!el || el.closest('.mag,canvas')) return; if (el.getBoundingClientRect().width > 420) return; const s = st(el); s.ts = .93; live.add(el);
+    const up = () => { s.ts = 1; live.add(el); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }, { passive:true });
+
+  /* ---------- menus grow out of the button that opened them ---------- */
+  function grow(panel, btn){
+    const now = performance.now(); if (now - (panel.__gt || 0) < 300) return; panel.__gt = now;
+    const p = panel.getBoundingClientRect(), b = btn.getBoundingClientRect(); if (!p.width || !b.width) return;
+    const w = Math.min(b.width, p.width), h = Math.min(b.height, p.height);
+    const x0 = Math.max(0, Math.min(p.width - w, b.left - p.left)), y0 = Math.max(0, Math.min(p.height - h, b.top - p.top));
+    const dx = (b.left - p.left) - x0, dy = (b.top - p.top) - y0, rr = getComputedStyle(panel).borderTopLeftRadius || '16px';
+    panel.animate([
+      { clipPath:`inset(${y0}px ${p.width - x0 - w}px ${p.height - y0 - h}px ${x0}px round ${h/2}px)`, translate:`${dx}px ${dy}px`, opacity:.4 },
+      { clipPath:`inset(0px 0px 0px 0px round ${rr})`, translate:'0px 0px', opacity:1 }
+    ], { duration:560, easing:'cubic-bezier(.2,.9,.1,1)' });
+    [...panel.querySelectorAll('a,[role=menuitem],.oc-m,.oc-chips button,.oc-head,.oc-form,li')].slice(0, 14).forEach((el, i) => el.animate([{ opacity:0, translate:'0 10px' }, { opacity:1, translate:'0 0' }], { duration:420, delay:140 + i*38, easing:'cubic-bezier(.2,.9,.1,1)', fill:'backwards' }));
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[aria-controls][aria-expanded]'); if (!btn) return;
+    requestAnimationFrame(() => { if (btn.getAttribute('aria-expanded') !== 'true') return; const panel = document.getElementById(btn.getAttribute('aria-controls')); if (panel && !panel.hidden && panel.getClientRects().length) grow(panel, btn); });
+  }, true);
+  // the chat can also be opened from page buttons (the Sphinx, "Ask" buttons): grow those from the chat button
+  if (window.MutationObserver){ const oc = document.querySelector('.oc-panel'); if (oc) new MutationObserver(() => { if (!oc.hidden && !oc.__grown){ oc.__grown = 1; requestAnimationFrame(() => { if (!oc.getAnimations().length) grow(oc, document.querySelector('.oc-fab')); }); } if (oc.hidden) oc.__grown = 0; }).observe(oc, { attributes:true, attributeFilter:['hidden'] }); }
+
+  /* ---------- reading progress on long pages ---------- */
+  if (PROG){
+    const bar = document.createElement('div'); bar.className = 'tx-prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY/m) : 0})`; };
+    addEventListener('scroll', upd, { passive:true }); upd();
+  }
+})();
+</script>
+
 </body>
 </html>

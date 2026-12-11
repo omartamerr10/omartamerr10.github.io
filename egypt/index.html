@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omar Tamer · 5,000 Years</title>
+<meta name="description" content="Omar Tamer's portfolio as a journey through 5,000 years of Egypt, from the pyramids of Giza to an imagined AI-powered Cairo in 2100.">
+<style>
+@font-face{font-family:"Cinzel";font-weight:600;font-display:swap;src:url(../assets/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:800;font-display:swap;src:url(../assets/fonts/cinzel-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(../assets/fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(../assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hiero";font-display:block;src:url(../assets/fonts/hiero-subset.woff2) format("woff2")}
+
+/* One long ride through time. Ancient eras are limestone, gold and lapis; the future is glass and neon. */
+:root{
+  --gold:#e9b949; --gold2:#c99a3b; --lapis:#1f3f8a; --sand:#e8c48a; --ink:#2a1c10; --papyrus:#f5e8c8; --papyrus2:#e9d6a8;
+  --neon:#4ff0ff; --neon2:#ff4fd8;
+  --serif:"Cinzel",Georgia,"Times New Roman",serif; --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --tech:"Chakra Petch","Inter",system-ui,sans-serif; --glyph:"Hiero","Noto Sans Egyptian Hieroglyphs",serif;
+  --ease:cubic-bezier(.2,.75,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:#120d1e}
+body{margin:0;background:#120d1e;color:#fff7e8;font:400 16px/1.6 var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- the ride ---------- */
+.ride{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,var(--s0,#1b1738) 0%,var(--s1,#5b3b6b) 55%,var(--s2,#e08b6b) 100%)}
+.orb{position:absolute;z-index:-2;width:min(16vh,120px);aspect-ratio:1;border-radius:50%;left:var(--ox,70%);top:var(--oy,30%);transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 40%,#fff9e0,var(--oc,#ffd27a) 60%,transparent 72%);box-shadow:0 0 90px 30px var(--og,rgba(255,200,110,.35));opacity:var(--oo,1);transition:background .6s}
+.orb.moon{background:radial-gradient(circle at 60% 40%,#f4f1ff,#cfd3f2 58%,transparent 70%);box-shadow:0 0 70px 18px rgba(200,210,255,.18)}
+.orb.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 78% 34%,var(--s0) 46%,transparent 48%)}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.world{position:absolute;inset:0;will-change:transform}
+.scene{position:absolute;top:0;height:100%;width:100vw;overflow:hidden}
+.art{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100vw,calc(100svh*1.62));height:auto;aspect-ratio:16/9;max-height:none;display:block;overflow:visible}
+
+/* era cards: papyrus for the ancient world, glass for the future */
+.card{position:absolute;z-index:2;top:clamp(96px,15vh,140px);width:min(430px,38vw);padding:26px 28px 24px;border-radius:6px 18px 18px 6px;background:linear-gradient(100deg,var(--papyrus) 0%,#f8edd2 50%,var(--papyrus2) 100%);color:var(--ink);box-shadow:0 30px 60px -28px rgba(20,8,0,.7),inset 0 0 0 1px rgba(120,80,20,.18),inset 6px 0 0 rgba(150,100,30,.25);opacity:0;transform:translateY(18px);transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
+.card.l{left:max(5vw,20px)}.card.r{right:max(5vw,20px)}
+.scene.on .card{opacity:1;transform:none;pointer-events:auto}
+.card .when{display:flex;align-items:center;gap:10px;margin:0;font:700 12px/1 var(--text);letter-spacing:.16em;text-transform:uppercase;color:#8a5a12}
+.card .when i{font:normal 20px/1 var(--glyph);letter-spacing:0;color:#9b6a1a}
+.card h2{margin:.45em 0 .35em;font:800 clamp(22px,2.2vw,30px)/1.08 var(--serif);letter-spacing:.01em;color:#2a1607;text-wrap:balance}
+.card .fact{margin:0;font-size:14.5px;line-height:1.55;color:#5a4128}
+.card .rule{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:#a87a2a;font:normal 16px/1 var(--glyph)}
+.card .rule::before,.card .rule::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#c99a3b,transparent)}
+.card .ch{margin:0 0 4px;font:700 11.5px/1 var(--text);letter-spacing:.18em;text-transform:uppercase;color:#1f3f8a}
+.card h3{margin:0 0 6px;font:800 19px/1.2 var(--serif);color:#1f3f8a}
+.card p.me{margin:0;font-size:15px;line-height:1.6;color:#2a1c10}
+.card .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:700 14px/1 var(--text);color:#8a3a12;text-decoration:none;border-bottom:2px solid rgba(138,58,18,.3);padding-bottom:3px}
+.card .go:hover{border-color:#8a3a12}
+.card .gos{display:flex;flex-wrap:wrap;gap:14px}
+.card .more{display:none;align-items:center;gap:6px;margin:8px 0 10px;padding:0;border:0;background:none;font:700 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#8a5a12;cursor:pointer}
+.card.neo .more{color:var(--neon)}
+.card .more::after{content:"+";font-size:15px}.card.hist .more::after{content:"–"}
+.card.neo{background:linear-gradient(160deg,rgba(20,8,48,.82),rgba(8,20,48,.82));color:#e9f6ff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 0 0 1px rgba(79,240,255,.4),0 0 40px -8px rgba(79,240,255,.45),0 30px 60px -30px #000}
+.card.neo .when{color:var(--neon);font-family:var(--tech)}.card.neo .when i{color:var(--neon2)}
+.card.neo h2,.card.neo h3{font-family:var(--tech);color:#fff;letter-spacing:.02em}
+.card.neo .fact{color:#b9c6e8}.card.neo p.me{color:#e9f6ff}
+.card.neo .ch{color:var(--neon2);font-family:var(--tech)}
+.card.neo .rule{color:var(--neon)}.card.neo .rule::before,.card.neo .rule::after{background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.card.neo .go{color:var(--neon);border-color:rgba(79,240,255,.35)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 16px;border-radius:999px;border:0;cursor:pointer;font:700 14px/1 var(--tech);letter-spacing:.03em;text-decoration:none}
+.btn.neo{background:var(--neon);color:#031a24;box-shadow:0 0 24px -2px var(--neon)}
+.btn.ghost{background:transparent;color:#e9f6ff;box-shadow:inset 0 0 0 1.5px rgba(233,246,255,.45)}
+
+/* ---------- HUD: the year, and a timeline you can jump along ---------- */
+.hud{position:absolute;z-index:20;left:max(20px,env(safe-area-inset-left,0px));top:max(18px,env(safe-area-inset-top,0px));pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.year{display:flex;align-items:baseline;gap:10px;font:800 clamp(30px,4.4vw,58px)/1 var(--serif);letter-spacing:.02em;color:#fff7e0;font-variant-numeric:tabular-nums}
+.year small{font-size:.42em;letter-spacing:.14em;color:var(--gold)}
+.era{margin-top:6px;font:600 12.5px/1 var(--text);letter-spacing:.2em;text-transform:uppercase;color:#ffe9b8;opacity:.9}
+.stage.future .year{font-family:var(--tech);color:#e9fdff;text-shadow:0 0 18px rgba(79,240,255,.7)}
+.stage.future .year small{color:var(--neon2)}
+.stage.future .era{color:var(--neon);font-family:var(--tech)}
+.line{position:absolute;z-index:20;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100vw - 180px));height:34px;display:flex;align-items:center}
+.line::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,240,210,.28);border-radius:2px}
+.line .fill{position:absolute;left:0;top:50%;height:2px;width:0;background:linear-gradient(90deg,var(--gold),#fff1c2);border-radius:2px;box-shadow:0 0 10px var(--gold)}
+.stage.future .line .fill{background:linear-gradient(90deg,var(--neon2),var(--neon));box-shadow:0 0 10px var(--neon)}
+.line button{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.line button::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff3d6;box-shadow:0 0 0 2px rgba(0,0,0,.25);transition:transform .25s}
+.line button.past::before{background:var(--gold)}
+.line button:hover::before,.line button.cur::before{transform:scale(1.6)}
+.line button span{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px/1 var(--text);letter-spacing:.06em;color:#fff3d6;background:rgba(20,12,4,.72);padding:5px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.line button:hover span,.line button:focus-visible span{opacity:1}
+.hint{position:absolute;z-index:20;right:max(20px,env(safe-area-inset-right,0px));bottom:62px;font:600 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#fff3d6;opacity:.85;transition:opacity .5s;display:flex;align-items:center;gap:10px}
+.hint i{display:block;width:34px;height:2px;background:currentColor;position:relative;animation:hint 1.6s ease-in-out infinite}
+.hint i::after{content:"";position:absolute;right:-1px;top:-4px;width:9px;height:9px;border-right:2px solid;border-top:2px solid;transform:rotate(45deg)}
+@keyframes hint{50%{transform:translateX(8px)}}
+
+/* ---------- 0. intro ---------- */
+.intro-c{position:absolute;z-index:2;inset:0;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;padding:90px 20px 120px}
+.cartouche{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 22px 30px;border:5px solid var(--gold);border-radius:60px;background:radial-gradient(ellipse at 50% 30%,rgba(255,220,140,.25),rgba(80,40,0,.2));box-shadow:0 0 40px rgba(233,185,73,.45),inset 0 0 24px rgba(233,185,73,.3);font:normal clamp(44px,6.5vh,64px)/1.05 var(--glyph);color:#ffe7a8;text-shadow:0 0 18px rgba(255,210,120,.7)}
+.cartouche::after{content:"";position:absolute;left:-12px;right:-12px;bottom:-18px;height:10px;border-radius:5px;background:var(--gold);box-shadow:0 0 18px rgba(233,185,73,.6)}
+.cartouche span{opacity:0;transform:translateY(10px) scale(.8);animation:glyphIn .9s var(--ease) forwards}
+.cartouche span:nth-child(2){animation-delay:.35s}.cartouche span:nth-child(3){animation-delay:.7s}
+@keyframes glyphIn{to{opacity:1;transform:none}}
+.reads{margin-top:6px;font:600 11.5px/1.4 var(--text);letter-spacing:.2em;text-transform:uppercase;color:#ffe7a8;opacity:.85}
+.intro-c h1{margin:6px 0 0;font:800 clamp(40px,7vw,92px)/.95 var(--serif);letter-spacing:.02em;color:#fff4dc;text-shadow:0 6px 40px rgba(40,10,0,.6)}
+.intro-c .sub{margin:0;max-width:560px;font:400 clamp(16px,1.7vw,20px)/1.5 var(--text);color:#ffe9c9}
+.intro-c .sub b{color:var(--gold);font-weight:600}
+
+/* ---------- scene art helpers ---------- */
+.glyphs{font:normal 34px/1 var(--glyph);fill:#7a4a14;opacity:.55}
+.dark-scene .glyphs{fill:#e9b949}
+.torch-mask{mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,60%),#000 30%,transparent 72%);-webkit-mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,60%),#000 30%,transparent 72%)}
+.beam{transform-origin:1052px 236px;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-38deg)}to{transform:rotate(22deg)}}
+.flame{animation:flame .5s ease-in-out infinite alternate;transform-origin:center bottom;transform-box:fill-box}
+@keyframes flame{to{transform:scaleY(1.18) scaleX(.9)}}
+.spin{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blinky{animation:blinky 1.6s steps(1) infinite}
+@keyframes blinky{50%{opacity:.15}}
+.train{animation:train 5s linear infinite}
+@keyframes train{from{transform:translateX(-500px)}to{transform:translateX(1900px)}}
+.drone{animation:drone 7s ease-in-out infinite alternate}
+@keyframes drone{to{transform:translate(60px,-30px)}}
+.sphinx-hit{cursor:pointer}
+.ask-tag{animation:askBob 2.2s ease-in-out infinite}
+@keyframes askBob{50%{transform:translateY(-6px)}}
+
+/* ---------- after the ride ---------- */
+.after{position:relative;padding:70px max(20px,env(safe-area-inset-left,0px)) 110px;text-align:center;background:linear-gradient(180deg,#0b0420,#120d1e)}
+.after .wave{display:block;margin:-20px auto 18px;height:200px;width:auto;animation:waveB 3s ease-in-out infinite}
+@keyframes waveB{50%{transform:translateY(-4px) rotate(-1deg)}}
+.after p{margin:0 auto;max-width:620px;color:#cfc4e8;font-size:15px}
+.after .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.after .links a{padding:10px 16px;border-radius:999px;text-decoration:none;font:600 14px/1 var(--text);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.after .links a:hover{box-shadow:inset 0 0 0 1.5px var(--neon)}
+.after small{display:block;margin-top:28px;color:rgba(207,196,232,.6);font-size:12.5px}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .card{left:12px!important;right:12px!important;width:auto;top:auto;bottom:calc(62px + env(safe-area-inset-bottom,0px));padding:16px 16px 14px;max-height:48svh;overflow:auto;overscroll-behavior:contain}
+  .card .fact,.card .rule{display:none}
+  .card.hist .fact{display:block;margin-bottom:10px}
+  .card .more{display:inline-flex}
+  .art{bottom:40svh}
+  .scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40svh;background:var(--gnd,#b9875a)}
+  .year{font-size:30px}
+  .inset,.nomob{display:none}
+  .era{max-width:calc(100vw - 190px);line-height:1.3}
+  .card .fact{font-size:13.5px}
+  .card p.me{font-size:14px}
+  .card h2{font-size:21px}
+  .hud{top:max(14px,env(safe-area-inset-top,0px))}
+  .line{width:calc(100vw - 150px);left:calc(50% + 24px)}
+  .line button span{display:none}
+  .hint{display:none}
+  .art{width:max(100vw,calc(100svh*1.25))}
+}
+@media (prefers-reduced-motion:reduce){
+  .beam,.flame,.spin,.blinky,.train,.drone,.ask-tag,.hint i{animation:none}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+<section class="ride" id="ride" aria-label="A journey through 5,000 years of Egypt">
+  <div class="stage" id="stage">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="orb" id="orb" aria-hidden="true"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="world" id="world">
+
+      <!-- 0 · intro -->
+      <section class="scene" data-year="-3000" style="--gnd:#3a1d1a" data-era="The journey begins">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><linearGradient id="dune0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b5a"/><stop offset="1" stop-color="#6b3c2a"/></linearGradient>
+          <linearGradient id="dune0b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f3a"/><stop offset="1" stop-color="#3a1d1a"/></linearGradient></defs>
+          <path d="M0 700Q260 640 520 690T1040 680T1600 660V900H0Z" fill="url(#dune0)" opacity=".8"/>
+          <path d="M0 780Q300 730 640 770T1300 760T1600 750V900H0Z" fill="url(#dune0b)"/>
+          <g fill="#2a1420" opacity=".9"><path d="M1180 690l60-70 60 70Z"/><path d="M1270 692l40-46 40 46Z"/><path d="M1335 694l22-26 22 26Z"/></g>
+                  <g class="me nomob" data-x="1170" data-y="792" transform="translate(1170 792)"><ellipse cx="62.05" cy="-2" rx="52" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/intro.webp" x="0" y="-250" width="124.1" height="250"/></g>
+        </svg>
+        <div class="intro-c">
+          <div class="cartouche" aria-label="Omar, written in hieroglyphs"><span>𓂝</span><span>𓅓</span><span>𓂋</span></div>
+          <p class="reads">Arm · owl · mouth: Omar, spelled sound by sound</p>
+          <h1>Omar Tamer</h1>
+          <p class="sub">A software engineer from Cairo, told through <b>5,000 years of Egypt</b>: from the first pyramids to the machines we haven't built yet.</p>
+        </div>
+      </section>
+
+      <!-- 1 · Giza -->
+      <section class="scene" data-year="-2560" data-fx="950" style="--gnd:#c9935a" data-era="Giza" id="giza">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="sand1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf94"/><stop offset="1" stop-color="#c9935a"/></linearGradient>
+            <pattern id="rows" width="8" height="16" patternUnits="userSpaceOnUse"><path d="M0 15.5H8" stroke="rgba(90,50,10,.22)" stroke-width="1"/></pattern>
+            <clipPath id="cKhufu"><rect id="rKhufu" x="680" y="760" width="440" height="0"/></clipPath>
+            <clipPath id="cKhafre"><rect id="rKhafre" x="1000" y="760" width="340" height="0"/></clipPath>
+            <clipPath id="cMenk"><rect id="rMenk" x="1220" y="760" width="230" height="0"/></clipPath>
+          </defs>
+          <path d="M0 720Q400 690 800 712T1600 700V900H0Z" fill="#e6bd80"/>
+          <g clip-path="url(#cMenk)"><path d="M1230 760L1335 640L1360 760Z" fill="#efcd93"/><path d="M1335 640L1440 760H1360Z" fill="#c4935a"/><path d="M1230 760L1335 640L1440 760Z" fill="url(#rows)"/></g>
+          <g clip-path="url(#cKhafre)"><path d="M1010 760L1170 552L1205 760Z" fill="#f1d199"/><path d="M1170 552L1330 760H1205Z" fill="#c08c52"/><path d="M1010 760L1170 552L1330 760Z" fill="url(#rows)"/><path d="M1143 587L1170 552L1197 587Z" fill="#f6e2b8"/></g>
+          <g clip-path="url(#cKhufu)"><path d="M690 760L900 492L940 760Z" fill="#f3d39b"/><path d="M900 492L1110 760H940Z" fill="#bf8a50"/><path d="M690 760L900 492L1110 760Z" fill="url(#rows)"/></g>
+          <path id="cap" d="M884 512L900 492L916 512Z" fill="#ffd34d" opacity="0" style="filter:drop-shadow(0 0 10px #ffd34d)"/>
+          <!-- the Sphinx -->
+          <g transform="translate(330 0)">
+            <path d="M40 760V716Q44 694 80 692L210 694Q228 692 232 676L236 636Q238 612 262 608H288Q312 610 314 636L316 676Q320 694 306 704L300 760Z" fill="#dcae6f"/>
+            <path d="M246 606Q275 584 304 606L318 668H232Z" fill="#c99556"/>
+            <path d="M252 618H298M248 632H302M246 646H304" stroke="#a6713a" stroke-width="3"/>
+            <path d="M264 640Q275 646 286 640M266 652h18" stroke="#7a4a20" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M40 760V730H250V760Z" fill="#c99556" opacity=".6"/>
+          </g>
+          <g fill="#2f6b3a"><path d="M250 760V640" stroke="#6b4a2a" stroke-width="7"/><path d="M250 640q-40-6-62 14q34-4 62-14Zm0 0q38-8 64 8q-32 0-64-8Zm0 0q-14-30-4-46q8 22 4 46Zm0 0q22-24 44-26q-18 20-44 26Z"/></g>
+          <path d="M0 790Q300 770 640 786T1300 780T1600 776V900H0Z" fill="url(#sand1)"/>
+                  <g class="me" data-x="600" data-y="800" transform="translate(600 800)"><ellipse cx="66.05" cy="-2" rx="55" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/giza.webp" x="0" y="-250" width="132.1" height="250"/></g>
+        </svg>
+        <article class="card l">
+          <p class="when"><i>𓇳</i>c. 2560 BC · Giza</p>
+          <h2>The Great Pyramid of Khufu</h2>
+          <p class="fact">Built for the pharaoh Khufu, it rose about 146 metres and stayed the tallest structure people had built for more than 3,800 years. It stands on a base that is almost perfectly level.</p>
+          <div class="rule" aria-hidden="true">𓉐</div>
+          <p class="ch">Chapter one · Foundations</p>
+          <h3>Laying the base</h3>
+          <p class="me">Every big build starts with the bottom layer. Mine was a B.Sc. in Computer Science and Engineering at the German University in Cairo (2021 to 2026): algorithms, systems, databases and graphics, finished with a thesis graded Excellent.</p>
+        </article>
+      </section>
+
+      <!-- 2 · Valley of the Kings -->
+      <section class="scene dark-scene" data-year="-1323" data-fx="860" style="--gnd:#140c07" data-era="Valley of the Kings" id="valley">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a35"/><stop offset="1" stop-color="#3a2218"/></linearGradient>
+            <radialGradient id="goldGlow"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M0 330Q120 230 260 300T520 250T820 300T1120 230T1400 290T1600 250V900H0Z" fill="url(#rock2)"/>
+          <rect x="0" y="360" width="1600" height="540" fill="#140c07"/>
+          <!-- the tomb, revealed by your torch -->
+          <g class="torch-mask" id="tomb">
+            <rect x="0" y="360" width="1600" height="540" fill="#2a1a10"/>
+            <g fill="none" stroke="#5a3a20" stroke-width="40" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M760 360V450H520V560H700V650H420V760H900V560H1100V450H1300V700H1080"/>
+              <path d="M520 560V700M1100 560V760H1240M900 450V500"/>
+            </g>
+            <g class="glyphs"><text x="430" y="430">𓂀𓋹𓆣𓇳𓊝𓅃</text><text x="960" y="410">𓆓𓃭𓈖𓉐𓋹𓂀</text><text x="560" y="830">𓅃𓆣𓋹𓇳𓂀𓆓𓃭</text><text x="1150" y="830">𓋹𓂀𓆣</text><text x="1180" y="540">𓇳𓊝</text></g>
+            <!-- the golden mask at the end of the path -->
+            <g transform="translate(1080 700)">
+              <circle r="70" fill="url(#goldGlow)" opacity=".6"/>
+              <path d="M-26-34Q0-48 26-34L30 10Q28 34 0 40Q-28 34-30 10Z" fill="#e9b949"/>
+              <path d="M-26-34L-40 14Q-36 30-30 10ZM26-34L40 14Q36 30 30 10Z" fill="#1f3f8a"/>
+              <path d="M-14-8h9M5-8h9" stroke="#1a1208" stroke-width="4" stroke-linecap="round"/><path d="M-4 30v14h8v-14" fill="#1f3f8a"/>
+            </g>
+          </g>
+          <path id="trail" d="M760 360V450H520V560H700V650H420V760H900V560H1100V450H1300V700H1080" fill="none" stroke="#ffd27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 9999" style="filter:drop-shadow(0 0 6px #ffb84d)"/>
+          <g id="torch"><circle r="22" fill="url(#goldGlow)"/><path class="flame" d="M0-14Q8-2 0 6Q-8-2 0-14Z" fill="#ffb84d"/></g>
+          <path d="M730 360h60v-36h-60Z" fill="#140c07"/>
+                  <g class="me" data-x="170" data-mx="600" data-y="850" transform="translate(170 850)"><circle cx="95" cy="-205" r="150" fill="url(#goldGlow)" opacity=".55"/><ellipse cx="67.85" cy="-2" rx="57" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/valley.webp" x="0" y="-250" width="135.7" height="250"/></g>
+        </svg>
+        <article class="card r">
+          <p class="when"><i>𓋹</i>c. 1323 BC · Valley of the Kings</p>
+          <h2>The Tomb of Tutankhamun</h2>
+          <p class="fact">The young pharaoh was buried in a hidden tomb in the hills of Thebes. It stayed almost untouched until Howard Carter found it in 1922, golden mask and all.</p>
+          <div class="rule" aria-hidden="true">𓂀</div>
+          <p class="ch">Chapter two · The Labyrinth</p>
+          <h3>A 3D maze game in C++ and OpenGL</h3>
+          <p class="me">Move your cursor: that's a torch. I built a two-level maze where the second level is lit only by a torch that follows the player, with the maze carved by a randomised depth-first search, 3D models, a skybox and a day-cycle sun.</p>
+          <a class="go" href="https://github.com/omartamerr10/3d-maze-runner-opengl" target="_blank" rel="noopener">Read the code ↗</a>
+        </article>
+      </section>
+
+      <!-- 3 · Abu Simbel -->
+      <section class="scene" data-year="-1264" data-fx="1000" style="--gnd:#3f6f9e" data-era="Abu Simbel" id="abusimbel">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="cliff3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a46a"/><stop offset="1" stop-color="#a8683a"/></linearGradient>
+            <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe7a0" stop-opacity="0"/><stop offset=".7" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c8" stop-opacity=".9"/></linearGradient>
+            <symbol id="colossus" viewBox="-80 -330 160 330">
+              <path d="M-34-300h68l-10-26h-48Z" fill="#c98a4f"/><path d="M-18-326q18-14 36 0v-26q-18-10-36 0Z" fill="#e8b47a"/>
+              <path d="M-46-300Q0-312 46-300L52-236Q40-224 30-226V-200H-30V-226Q-40-224-52-236Z" fill="#d99c5e"/>
+              <path d="M-46-300l-6 64M46-300l6 64M-40-284h80M-44-268h88M-48-252h96" stroke="#a86c38" stroke-width="4"/>
+              <ellipse cx="0" cy="-262" rx="22" ry="28" fill="#e3ab70"/><path d="M-10-266h7M3-266h7M-6-246h12" stroke="#7a4a22" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-8-232h16v24h-16Z" fill="#b97e48"/>
+              <path d="M-62-196Q0-214 62-196L58-110H-58Z" fill="#dca266"/>
+              <path d="M-58-110H58L66-40H-66Z" fill="#c98e55"/><path d="M-50-104h40v54h-40ZM10-104h40v54h-40Z" fill="#e2aa6e"/>
+              <path d="M-60-40H60V0H-60Z" fill="#b57a44"/><path d="M-48-40v-60M48-40v-60" stroke="#9a6234" stroke-width="5"/>
+            </symbol>
+          </defs>
+          <g transform="translate(170 0)"><path d="M380 760V360Q420 300 520 320Q640 270 800 300Q960 268 1100 302Q1240 280 1340 330L1420 760Z" fill="url(#cliff3)"/>
+          <path d="M600 330H1200V380H600Z" fill="#c98a4f" opacity=".7"/>
+          <g font-family="Hiero" font-size="26" fill="#8a5a2a" opacity=".6"><text x="640" y="364">𓇳𓂀𓋹𓇳𓂀𓋹𓇳𓂀𓋹𓇳𓂀𓋹𓇳𓂀𓋹𓇳𓂀</text></g>
+          <use href="#colossus" x="470" y="430" width="190" height="330"/>
+          <use href="#colossus" x="660" y="430" width="190" height="330"/>
+          <use href="#colossus" x="950" y="430" width="190" height="330"/>
+          <use href="#colossus" x="1140" y="430" width="190" height="330"/>
+          <path d="M865 760V640Q900 618 935 640V760Z" fill="#2a160a"/></g>
+          <!-- the sunbeam that reaches the sanctuary -->
+          <path id="sunbeam" d="M60 560L1050 690L1090 700L1050 735Z" fill="url(#beamG)" opacity="0"/>
+          <!-- cut-away: the sanctuary 60 m inside -->
+          <g transform="translate(1210 120)" class="inset">
+            <rect x="0" y="0" width="360" height="150" rx="10" fill="#1a0e06" stroke="#e9b949" stroke-width="2" opacity=".95"/>
+            <path d="M180 150L-130 560" stroke="#e9b949" stroke-width="1.5" stroke-dasharray="4 6" opacity=".7"/>
+            <text x="180" y="-12" text-anchor="middle" font-family="Inter" font-size="16" font-weight="600" fill="#fff3d6">The sanctuary, about 60 m inside</text>
+            <g id="sanct">
+              <g data-i="0" transform="translate(50 40)"><rect width="40" height="88" rx="6" fill="#3a2516"/><circle cx="20" cy="18" r="11" fill="#4a3020"/></g>
+              <g data-i="1" transform="translate(130 40)"><rect width="40" height="88" rx="6" fill="#3a2516"/><circle cx="20" cy="18" r="11" fill="#4a3020"/></g>
+              <g data-i="2" transform="translate(210 40)"><rect width="40" height="88" rx="6" fill="#3a2516"/><circle cx="20" cy="18" r="11" fill="#4a3020"/></g>
+              <g data-i="3" transform="translate(290 40)"><rect width="40" height="88" rx="6" fill="#2a1a10"/><circle cx="20" cy="18" r="11" fill="#33231a"/></g>
+            </g>
+            <g font-family="Inter" font-size="11.5" fill="#e9c98f" text-anchor="middle"><text x="70" y="145">Ra-Horakhty</text><text x="150" y="145">Ramesses</text><text x="230" y="145">Amun-Ra</text><text x="310" y="145">Ptah</text></g>
+          </g>
+          <path d="M0 760Q400 748 800 762T1600 752V900H0Z" fill="#d7a066"/>
+          <path d="M0 800Q500 790 900 806T1600 796V900H0Z" fill="#3f6f9a"/>
+                  <g class="me" data-x="560" data-y="805" transform="translate(560 805)"><ellipse cx="58.4" cy="-2" rx="49" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/abusimbel.webp" x="0" y="-245" width="116.8" height="245"/></g>
+        </svg>
+        <article class="card l">
+          <p class="when"><i>𓇳</i>13th century BC · Abu Simbel</p>
+          <h2>The Sun Temple of Ramesses II</h2>
+          <p class="fact">Carved into a cliff and aimed at the sunrise. Every 22 February and 22 October, the first light travels about 60 metres inside and lights three of the four statues in the sanctuary. Ptah, a god linked to the underworld, stays in shadow.</p>
+          <div class="rule" aria-hidden="true">𓋹</div>
+          <p class="ch">Chapter three · Precision</p>
+          <h3>JavaXSQL, a database engine</h3>
+          <p class="me">Ancient engineers aimed a beam of light at one spot. I aimed queries: a database engine in Java where B+ tree indexes find any row in a few steps instead of scanning the whole table.</p>
+        </article>
+      </section>
+
+      <!-- 4 · Alexandria -->
+      <section class="scene" data-year="-280" data-fx="1000" style="--gnd:#173a5c" data-era="Alexandria" id="alex">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="sea4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f9e"/><stop offset="1" stop-color="#173a5c"/></linearGradient>
+            <linearGradient id="stone4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3e2"/><stop offset=".6" stop-color="#e9dcc0"/><stop offset="1" stop-color="#c7b38e"/></linearGradient>
+            <linearGradient id="beam4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2b8" stop-opacity=".85"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g id="graph" opacity="0" stroke="#fff2c6" stroke-width="1.6" fill="#fff2c6">
+            <path d="M260 160L420 110L560 190L700 120L840 200L980 140M420 110L470 250L560 190M700 120L760 260L840 200M470 250L620 300L760 260" fill="none" opacity=".7"/>
+            <circle cx="260" cy="160" r="5"/><circle cx="420" cy="110" r="7"/><circle cx="560" cy="190" r="5"/><circle cx="700" cy="120" r="8"/><circle cx="840" cy="200" r="5"/><circle cx="980" cy="140" r="6"/><circle cx="470" cy="250" r="5"/><circle cx="760" cy="260" r="6"/><circle cx="620" cy="300" r="7"/>
+            <g font-family="Inter" font-size="15" stroke="none" fill="#fff8de"><text x="430" y="96">question</text><text x="680" y="104">knowledge graph</text><text x="600" y="330">answer</text><text x="960" y="126">vectors</text></g>
+          </g>
+          <path class="beam" d="M1052 236L-200 150L-200 330Z" fill="url(#beam4)" opacity=".55"/>
+          <!-- the Library -->
+          <g transform="translate(250 560)">
+            <path d="M0 40L160 0L320 40Z" fill="#efe3c8"/><rect x="10" y="40" width="300" height="14" fill="#dccca6"/>
+            <g fill="#f6eedb"><rect x="24" y="54" width="18" height="120"/><rect x="74" y="54" width="18" height="120"/><rect x="124" y="54" width="18" height="120"/><rect x="178" y="54" width="18" height="120"/><rect x="228" y="54" width="18" height="120"/><rect x="278" y="54" width="18" height="120"/></g>
+            <rect x="0" y="174" width="320" height="26" fill="#d7c59c"/>
+          </g>
+          <!-- the Pharos: square base, octagonal middle, round top with the fire -->
+          <path d="M960 760L975 470H1130L1145 760Z" fill="url(#stone4)"/>
+          <g fill="#6b5a40" opacity=".5"><rect x="1030" y="520" width="14" height="22" rx="7"/><rect x="1060" y="600" width="14" height="22" rx="7"/><rect x="1030" y="680" width="14" height="22" rx="7"/></g>
+          <path d="M970 470H1135V452H970Z" fill="#d9cba8"/>
+          <path d="M995 452L1005 320H1100L1110 452Z" fill="url(#stone4)"/>
+          <path d="M1000 320H1105V306H1000Z" fill="#d9cba8"/>
+          <path d="M1022 306L1028 246H1077L1083 306Z" fill="url(#stone4)"/>
+          <path class="flame" d="M1052 196Q1078 226 1062 246H1042Q1026 226 1052 196Z" fill="#ffb84d" style="filter:drop-shadow(0 0 16px #ffb84d)"/>
+          <path d="M1052 168v-18M1044 150h16" stroke="#b9a578" stroke-width="5"/>
+          <path d="M0 740Q400 724 800 742T1600 730V900H0Z" fill="url(#sea4)"/>
+          <g stroke="#bfe1ef" stroke-width="2" opacity=".45" fill="none"><path d="M60 780q30-8 60 0M300 800q30-8 60 0M620 772q30-8 60 0M900 812q30-8 60 0M1300 786q30-8 60 0"/></g>
+          <path d="M880 760Q1050 740 1230 762L1260 790H850Z" fill="#8f7a58"/>
+                  <g class="me" data-x="600" data-mx="740" data-y="778" transform="translate(600 778)"><ellipse cx="56.35" cy="-2" rx="47" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/alex.webp" x="0" y="-240" width="112.7" height="240"/></g>
+        </svg>
+        <article class="card r">
+          <p class="when"><i>𓊝</i>c. 280 BC · Alexandria</p>
+          <h2>The Lighthouse and the Library</h2>
+          <p class="fact">The Pharos of Alexandria, one of the Seven Wonders of the Ancient World, guided ships home with a fire at its top. Nearby, the Great Library set out to collect every book in the known world.</p>
+          <div class="rule" aria-hidden="true">𓏞</div>
+          <p class="ch">Chapter four · Knowledge</p>
+          <h3>The Hotel Oracle, a Graph-RAG assistant</h3>
+          <p class="me">A modern library you can talk to. An LLM reads the question, Cypher queries on a Neo4j knowledge graph and vector search find the answer, and the reply is written only from what was found. Built with a team of four.</p>
+          <a class="go" href="https://github.com/omartamerr10/hotel-travel-assistant" target="_blank" rel="noopener">Read the code ↗</a>
+        </article>
+      </section>
+
+      <!-- 5 · Rosetta Stone -->
+      <section class="scene" data-year="-196" data-fx="1090" style="--gnd:#c9935a" data-era="The Rosetta Stone" id="rosetta">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><linearGradient id="gran" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4650"/><stop offset="1" stop-color="#26232c"/></linearGradient></defs>
+          <path d="M0 740Q400 720 800 736T1600 726V900H0Z" fill="#e0bb82"/>
+          <g fill="#c99a62" opacity=".7"><path d="M200 740l20-180h40l20 180Z"/><path d="M1380 736l16-150h34l16 150Z"/></g>
+          <path d="M880 740V330L930 300L1000 318L1060 292L1130 312L1200 288L1270 318L1300 340V740Z" fill="url(#gran)" stroke="#16141a" stroke-width="3"/>
+          <path d="M905 455H1280M905 600H1280" stroke="#6a6474" stroke-width="2"/>
+          <g id="rs" font-size="23">
+            <text x="1092" y="372" text-anchor="middle" font-family="Hiero" fill="#d9d2e4" data-to="Arabic · English · French">𓂀𓋹𓇳𓆣𓊝𓅃𓆓𓃭</text>
+            <text x="1092" y="410" text-anchor="middle" font-family="Hiero" fill="#d9d2e4" data-to="German · Spanish">𓈖𓉐𓋹𓂀𓇳𓆣𓅃𓊝</text>
+            <text x="1092" y="510" text-anchor="middle" font-family="Georgia" font-style="italic" fill="#cfc6dc" data-to="Python · Java · JavaScript">ꜣꜥ ϣϥ ⲁⲛⲉ ⲙⲛ ϩⲁⲡ ⲧⲁ</text>
+            <text x="1092" y="548" text-anchor="middle" font-family="Georgia" font-style="italic" fill="#cfc6dc" data-to="C# · C++ · SQL">ϥⲏ ⲁⲩⲱ ⲡⲉⲧ ⲛⲁⲙ ϭⲉ</text>
+            <text x="1092" y="650" text-anchor="middle" font-family="Georgia" fill="#cfc6dc" data-to="React · Node · Flask">ΒΑΣΙΛΕΥΟΝΤΟΣ ΤΟΥ ΝΕΟΥ</text>
+            <text x="1092" y="688" text-anchor="middle" font-family="Georgia" fill="#cfc6dc" data-to="Neo4j · MongoDB · Oracle">ΚΑΙ ΠΑΡΑΛΑΒΟΝΤΟΣ ΤΗΝ</text>
+          </g>
+          <g font-family="Inter" font-size="14" font-weight="600" fill="#5a4128" text-anchor="end"><text x="868" y="396">Hieroglyphic</text><text x="868" y="534">Demotic</text><text x="868" y="674">Ancient Greek</text></g>
+          <path d="M850 740H1330V770H850Z" fill="#b98a52"/>
+          <path d="M0 790Q500 780 900 796T1600 786V900H0Z" fill="#c9935a"/>
+                  <g class="me" data-x="1330" data-y="800" transform="translate(1330 800)"><ellipse cx="59.4" cy="-2" rx="50" ry="7" fill="rgba(0,0,0,.18)"/><g transform="translate(118.8 0) scale(-1 1)"><image href="../assets/img/eras/rosetta.webp" x="0" y="-250" width="118.8" height="250"/></g></g>
+        </svg>
+        <article class="card l">
+          <p class="when"><i>𓏞</i>196 BC · Rashid (Rosetta)</p>
+          <h2>The Rosetta Stone</h2>
+          <p class="fact">One decree of Ptolemy V, carved three times: in hieroglyphs, in Demotic and in Ancient Greek. Found in 1799, it gave Jean-François Champollion the key to read hieroglyphs again in 1822.</p>
+          <div class="rule" aria-hidden="true">𓂋</div>
+          <p class="ch">Chapter five · Translation</p>
+          <h3>Many scripts, one meaning</h3>
+          <p class="me">Watch the stone translate. I speak Arabic, English and French fluently, with fair German and Spanish, and I write in six programming languages: Python, Java, JavaScript, C#, C++ and SQL.</p>
+        </article>
+      </section>
+
+      <!-- 6 · Ibn al-Haytham, Cairo -->
+      <section class="scene" data-year="1011" data-fx="1150" style="--gnd:#141433" data-era="Fatimid Cairo" id="optics">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <clipPath id="wallClip"><rect x="1180" y="430" width="200" height="260" rx="6"/></clipPath>
+            <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".1"/><stop offset="1" stop-color="#fff3c8" stop-opacity=".45"/></linearGradient>
+          </defs>
+          <g transform="translate(560 258) scale(.66)">
+          <!-- Fatimid Cairo skyline -->
+          <g fill="#1a1c44">
+            <path d="M0 700V610h90v-40h60v40h80v90Z"/><path d="M150 610q30-60 60 0Z"/>
+            <path d="M300 700V560h160v140Z"/><path d="M320 560q60-90 120 0Z"/><path d="M372 470v-24h16v24Z"/>
+            <rect x="420" y="380" width="26" height="320"/><path d="M414 380h38l-19-50Z"/><rect x="412" y="470" width="42" height="10"/>
+            <path d="M520 700V600h120v100Z"/><path d="M540 600q40-60 80 0Z"/>
+          </g>
+          <g fill="#f7d77a" opacity=".7"><rect x="330" y="600" width="10" height="16" rx="5"/><rect x="370" y="600" width="10" height="16" rx="5"/><rect x="410" y="600" width="10" height="16" rx="5"/><rect x="560" y="630" width="10" height="16" rx="5"/></g>
+          <!-- light rays from the minaret through the pinhole, crossing and landing upside down -->
+          <g id="rays" opacity="0">
+            <path d="M433 340L760 560L1380 700" stroke="url(#ray)" stroke-width="3" fill="none"/>
+            <path d="M433 700L760 560L1380 430" stroke="url(#ray)" stroke-width="3" fill="none"/>
+          </g>
+          <!-- the camera obscura: a dark room with one small hole -->
+          <path d="M760 420H1400V760H760Z" fill="#0b0a18" stroke="#3a3d74" stroke-width="3"/>
+          <circle cx="760" cy="560" r="6" fill="#fff3c8" style="filter:drop-shadow(0 0 8px #fff3c8)"/>
+          <g clip-path="url(#wallClip)">
+            <rect x="1180" y="430" width="200" height="260" fill="#1d1b30"/>
+            <g transform="translate(1280 560) scale(1 -1) translate(-1280 -560)">
+              <image id="photoImg" href="../assets/img/omar.jpg" x="1180" y="430" width="200" height="260" preserveAspectRatio="xMidYMid slice" opacity=".85"/>
+              <image id="toonImg" href="../assets/img/story/center.webp" x="1150" y="440" width="260" height="260" preserveAspectRatio="xMidYMid meet" opacity="0"/>
+            </g>
+            <rect x="1180" y="430" width="200" height="260" fill="#0b0a18" opacity=".25"/>
+          </g>
+          </g>
+          <path d="M0 760H1600V900H0Z" fill="#141433"/>
+          <text x="1273" y="800" text-anchor="middle" font-family="Inter" font-size="17" font-weight="600" fill="#cfd3f2">Light through a pinhole paints the world upside down</text>
+                  <g class="me" data-x="860" data-y="800" transform="translate(860 800)"><ellipse cx="57.95" cy="-2" rx="49" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/optics.webp" x="0" y="-245" width="115.9" height="245"/></g>
+        </svg>
+        <article class="card l">
+          <p class="when"><i>𓁹</i>1011 to 1021 AD · Cairo</p>
+          <h2>Ibn al-Haytham's Book of Optics</h2>
+          <p class="fact">Working in Cairo, Ibn al-Haytham showed that we see because light travels into the eye, not out of it. He tested it with experiments, including the camera obscura: a dark room with a pinhole that projects the world upside down.</p>
+          <div class="rule" aria-hidden="true">𓁹</div>
+          <p class="ch">Chapter six · Vision</p>
+          <h3>The Cartoon Machine, my thesis</h3>
+          <p class="me">A thousand years later, I taught a computer to see a face and redraw it: a pretrained AnimeGANv2 model for the style, a genetic algorithm tuning the look, and 468 face landmarks for a caricature effect. Graded Excellent.</p>
+          <a class="go" href="https://github.com/omartamerr10/Cartoonizing-Images" target="_blank" rel="noopener">Read the code ↗</a>
+        </article>
+      </section>
+
+      <!-- 7 · Suez Canal -->
+      <section class="scene" data-year="1869" style="--gnd:#dcb67a" data-era="The Suez Canal" id="suez">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><linearGradient id="canal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa0d8"/><stop offset="1" stop-color="#1d5f93"/></linearGradient></defs>
+          <path d="M0 640Q400 620 800 640T1600 630V900H0Z" fill="#e9c88f"/>
+          <text x="120" y="610" font-family="Inter" font-size="15" font-weight="600" fill="#33506b">Mediterranean →</text>
+          <text x="1480" y="610" text-anchor="end" font-family="Inter" font-size="15" font-weight="600" fill="#33506b">← Red Sea</text>
+          <path d="M0 700H1600V760H0Z" fill="#c9a26a"/>
+          <clipPath id="canalClip"><rect id="water" x="0" y="760" width="1600" height="0"/></clipPath>
+          <path d="M0 706H1600V760H0Z" fill="url(#canal)" clip-path="url(#canalClip)"/>
+          <g id="ship" transform="translate(-300 0)">
+            <path d="M0 722H230L210 752H24Z" fill="#20202a"/><rect x="40" y="700" width="150" height="22" fill="#f2ece0"/>
+            <rect x="92" y="660" width="22" height="40" fill="#b8402e"/><rect x="92" y="660" width="22" height="8" fill="#20202a"/>
+            <path d="M60 700V600M160 700V610" stroke="#3a3030" stroke-width="4"/><path d="M60 610L120 640H60Z" fill="#f6f0e2"/>
+            <g class="smoke" fill="#cfcfd6" opacity=".7"><circle cx="104" cy="640" r="10"/><circle cx="90" cy="622" r="13"/><circle cx="72" cy="600" r="16"/></g>
+          </g>
+          <path d="M0 760Q400 750 800 770T1600 760V900H0Z" fill="#dcb67a"/>
+          <g fill="#2f6b3a" transform="translate(1280 0)"><path d="M0 760V660" stroke="#6b4a2a" stroke-width="7"/><path d="M0 660q-40-6-62 14q34-4 62-14Zm0 0q38-8 64 8q-32 0-64-8Zm0 0q-14-30-4-46q8 22 4 46Z"/></g>
+                  <g class="me" data-x="240" data-y="800" transform="translate(240 800)"><ellipse cx="67.4" cy="-2" rx="57" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/suez.webp" x="0" y="-250" width="134.8" height="250"/></g>
+        </svg>
+        <article class="card r">
+          <p class="when"><i>𓈖</i>17 November 1869 · Suez</p>
+          <h2>The Suez Canal opens</h2>
+          <p class="fact">A channel cut through the desert joined the Mediterranean and the Red Sea, so ships between Europe and Asia no longer had to sail all the way around Africa.</p>
+          <div class="rule" aria-hidden="true">𓊝</div>
+          <p class="ch">Chapter seven · Connecting the world</p>
+          <h3>Ducksplorer, a MERN travel platform</h3>
+          <p class="me">Flights, hotels and museum tours in one place. Flights and transfers come from Amadeus, hotels from TripAdvisor, and tourists pay by card through Stripe or from a wallet that earns loyalty points. Five kinds of users, from tourists to admins.</p>
+          <a class="go" href="https://github.com/omartamerr10/ducksplorer-travel-planner" target="_blank" rel="noopener">Read the code ↗</a>
+        </article>
+      </section>
+
+      <!-- 8 · Aswan High Dam -->
+      <section class="scene" data-year="1970" data-fx="900" style="--gnd:#c99a62" data-era="The Aswan High Dam" id="aswan">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b84bd"/><stop offset="1" stop-color="#1f4f7d"/></linearGradient>
+            <symbol id="pylon" viewBox="-40 -260 80 260"><path d="M-6-250L-30 0M6-250L30 0M-24-60H24M-18-120H18M-12-180H12M-26-30L18-90M26-30L-18-90M-20-100L14-150M20-100L-14-150" stroke="#2a2f45" stroke-width="5" fill="none"/><path d="M-38-200H38M-30-226H30" stroke="#2a2f45" stroke-width="6"/></symbol>
+          </defs>
+          <path d="M0 520H640V760H0Z" fill="url(#lake)"/>
+          <g stroke="#bfe1ef" stroke-width="2" opacity=".4"><path d="M60 560h80M260 600h90M420 548h70M120 650h90"/></g>
+          <path d="M600 760L640 480H700L860 760Z" fill="#8f8a80"/>
+          <path d="M640 480H700V500H640Z" fill="#6f6a62"/>
+          <g transform="translate(700 640)"><circle r="40" fill="#2a2f45"/><g class="spin"><path d="M0-34V34M-34 0H34M-24-24L24 24M24-24L-24 24" stroke="#e9b949" stroke-width="6" stroke-linecap="round"/></g></g>
+          <g transform="translate(790 700)"><circle r="30" fill="#2a2f45"/><g class="spin"><path d="M0-25V25M-25 0H25M-18-18L18 18M18-18L-18 18" stroke="#e9b949" stroke-width="5" stroke-linecap="round"/></g></g>
+          <path d="M860 760H1600V690Q1200 680 860 700Z" fill="#3f86b8"/>
+          <use href="#pylon" x="930" y="470" width="80" height="260"/><use href="#pylon" x="1130" y="460" width="80" height="260"/>
+          <path id="wires" d="M970 480Q1070 540 1170 470Q1270 540 1370 480" stroke="#2a2f45" stroke-width="3" fill="none"/>
+          <circle id="spark" r="7" fill="#ffe27a" style="filter:drop-shadow(0 0 8px #ffd34d)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M970 480Q1070 540 1170 470Q1270 540 1370 480"/></circle>
+          <g id="city">
+            <rect x="1360" y="500" width="70" height="260" fill="#2a2f45"/><rect x="1440" y="440" width="60" height="320" fill="#232740"/><rect x="1510" y="540" width="90" height="220" fill="#2a2f45"/>
+          </g>
+          <g id="cityLights" fill="#ffd877"></g>
+          <path d="M0 760Q400 752 800 764T1600 756V900H0Z" fill="#c99a62"/>
+                  <g class="me" data-x="870" data-y="805" transform="translate(870 805)"><ellipse cx="59.95" cy="-2" rx="50" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/aswan.webp" x="0" y="-245" width="119.9" height="245"/></g>
+        </svg>
+        <article class="card l">
+          <p class="when"><i>𓇳</i>1970 · Aswan</p>
+          <h2>The Aswan High Dam</h2>
+          <p class="fact">Built between 1960 and 1970, the High Dam tamed the Nile's yearly flood, created Lake Nasser, and its turbines can produce about 2,100 megawatts of electricity for the country.</p>
+          <div class="rule" aria-hidden="true">𓈗</div>
+          <p class="ch">Chapter eight · Infrastructure</p>
+          <h3>ERP systems that keep companies running</h3>
+          <p class="me">At I-Axiom Cloud ERP (2025) I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures and Razor Pages screens. Before that, BSH's Pathfinder rotation showed me how a factory actually runs.</p>
+        </article>
+      </section>
+
+      <!-- 9 · Today -->
+      <section class="scene" data-year="2025" data-fx="840" style="--gnd:#b9875a" data-era="Today" id="today">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="gem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#c9a36c"/></linearGradient>
+            <pattern id="tri" width="40" height="34" patternUnits="userSpaceOnUse"><path d="M0 34L20 0L40 34Z" fill="none" stroke="rgba(120,80,30,.35)" stroke-width="1.5"/></pattern>
+          </defs>
+          <g fill="#7a4a6a" opacity=".7"><path d="M1180 640l70-84 70 84Z"/><path d="M1290 642l48-56 48 56Z"/><path d="M1370 644l26-30 26 30Z"/></g>
+          <path d="M380 760L520 520H1220L1300 760Z" fill="url(#gem)"/>
+          <path d="M380 760L520 520H1220L1300 760Z" fill="url(#tri)"/>
+          <path d="M520 520H1220L1230 540H510Z" fill="#a37a42" opacity=".5"/>
+          <path d="M760 760V640H900V760Z" fill="#3a2416" opacity=".8"/>
+          <g id="glow9" opacity=".6"><rect x="560" y="560" width="600" height="160" fill="#ffd98a" opacity=".18"/></g>
+          <!-- the hanging obelisk of Ramesses II at the entrance -->
+          <path d="M640 760V470L652 446L664 470V760Z" fill="#d8b276"/><path d="M652 446L664 470V760H652Z" fill="#b98f55"/>
+          <path d="M610 760H700V744H610Z" fill="#8f6a3a"/>
+          <path d="M0 760Q400 750 800 766T1600 756V900H0Z" fill="#b9875a"/>
+                  <g class="me" data-x="440" data-y="808" transform="translate(440 808)"><ellipse cx="63.6" cy="-2" rx="53" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/today.webp" x="0" y="-250" width="127.2" height="250"/></g>
+        </svg>
+        <article class="card r">
+          <p class="when"><i>𓂀</i>1 November 2025 · Giza</p>
+          <h2>The Grand Egyptian Museum</h2>
+          <p class="fact">Two decades in the making, the museum beside the Giza pyramids officially opened in November 2025. It's the largest in the world dedicated to a single civilization, with Tutankhamun's treasures under one roof.</p>
+          <div class="rule" aria-hidden="true">𓋹</div>
+          <p class="ch">Chapter nine · Today</p>
+          <h3>Two more pieces in my collection</h3>
+          <p class="me"><b>The Last of Us: Legacy</b>, a turn-based Java game designed around a clean class hierarchy, and <b>JOAL</b>, a charity platform where our team of six wrote 150 user stories and their requirements.</p>
+          <div class="gos"><a class="go" href="https://github.com/omartamerr10/last-of-us-legacy" target="_blank" rel="noopener">Last of Us ↗</a><a class="go" href="https://github.com/omartamerr10/joal-charity-platform" target="_blank" rel="noopener">JOAL ↗</a><a class="go" href="../assets/Omar-Tamer-CV.pdf" target="_blank" rel="noopener">My CV ↗</a></div>
+        </article>
+      </section>
+
+      <!-- 10 · Neo-Cairo 2100 (imagined) -->
+      <section class="scene future" data-year="2100" data-fx="640" style="--gnd:#0a0620" data-era="Neo-Cairo (imagined)" id="future">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="glassP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ff0ff" stop-opacity=".35"/><stop offset="1" stop-color="#ff4fd8" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6c8"/><stop offset=".5" stop-color="#4a5478"/><stop offset="1" stop-color="#232842"/></linearGradient>
+            <linearGradient id="nile" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4ff0ff" stop-opacity=".1"/><stop offset=".5" stop-color="#4ff0ff" stop-opacity=".55"/><stop offset="1" stop-color="#ff4fd8" stop-opacity=".15"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- skyline of towers -->
+          <g fill="#1a1040"><rect x="40" y="420" width="70" height="340"/><rect x="120" y="360" width="50" height="400"/><rect x="1450" y="380" width="60" height="380"/><rect x="1520" y="450" width="80" height="310"/></g>
+          <!-- Cairo Tower, reimagined -->
+          <path d="M1370 760L1378 280H1392L1400 760Z" fill="#2a1a5a"/><path d="M1360 300Q1385 270 1410 300L1404 250H1366Z" fill="#3a2470" stroke="#4ff0ff" stroke-width="2"/>
+          <circle cx="1385" cy="240" r="4" fill="#ff4fd8" class="blinky"/>
+          <!-- solar glass pyramids -->
+          <g filter="url(#glow)">
+            <path d="M560 760L800 430L1040 760Z" fill="url(#glassP)" stroke="#4ff0ff" stroke-width="2.5"/>
+            <path d="M800 430L860 760M800 430L740 760M640 650H960M700 570H900" stroke="#4ff0ff" stroke-opacity=".45" stroke-width="1.5"/>
+            <path d="M960 760L1130 520L1300 760Z" fill="url(#glassP)" stroke="#ff4fd8" stroke-width="2.5"/>
+            <path d="M1130 520L1170 760M1020 680H1240" stroke="#ff4fd8" stroke-opacity=".45" stroke-width="1.5"/>
+          </g>
+          <circle cx="800" cy="430" r="6" fill="#fff" filter="url(#glow)" class="blinky"/>
+          <!-- maglev -->
+          <path d="M0 560Q800 470 1600 540" stroke="#4ff0ff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+          <g class="train"><rect x="0" y="-12" width="160" height="16" rx="8" fill="#e9f6ff" transform="translate(0 515) rotate(-3)" filter="url(#glow)"/></g>
+          <!-- drones -->
+          <g class="drone"><circle cx="300" cy="300" r="4" fill="#4ff0ff" filter="url(#glow)"/><circle cx="1180" cy="230" r="4" fill="#ff4fd8" filter="url(#glow)"/><circle cx="560" cy="200" r="3" fill="#4ff0ff" filter="url(#glow)"/></g>
+          <!-- the neon Nile -->
+          <path d="M0 790Q800 760 1600 792V820Q800 790 0 818Z" fill="url(#nile)"/>
+          <!-- the robot Sphinx: its eyes follow you; click it to ask a question -->
+          <g class="sphinx-hit" id="robo" role="button" tabindex="0" aria-label="Ask the Sphinx">
+            <path d="M120 770V700Q130 670 180 668L400 670Q424 668 428 646L434 560Q438 526 470 520H520Q554 524 556 560L560 646Q566 670 546 686L540 770Z" fill="url(#metal)" stroke="#4ff0ff" stroke-opacity=".6" stroke-width="2"/>
+            <path d="M444 520Q495 486 546 520L566 620H426Z" fill="#2a3058" stroke="#4ff0ff" stroke-width="2"/>
+            <path d="M452 540H540M448 560H544M446 580H546" stroke="#4ff0ff" stroke-opacity=".5" stroke-width="2"/>
+            <rect x="456" y="596" width="80" height="26" rx="13" fill="#05061a" stroke="#4ff0ff" stroke-width="2"/>
+            <circle id="eyeL" cx="478" cy="609" r="7" fill="#4ff0ff" filter="url(#glow)"/><circle id="eyeR" cx="514" cy="609" r="7" fill="#4ff0ff" filter="url(#glow)"/>
+            <path d="M478 636h36" stroke="#ff4fd8" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+            <path d="M180 700H400M200 730H380" stroke="#4ff0ff" stroke-opacity=".35" stroke-width="2"/>
+            <g transform="translate(560 470)"><g class="ask-tag"><rect x="0" y="-26" width="170" height="40" rx="20" fill="#4ff0ff"/><text x="85" y="0" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="17" fill="#031a24">Ask the Sphinx</text></g></g>
+          </g>
+          <path d="M0 820H1600V900H0Z" fill="#0a0620"/>
+                  <g class="me" data-x="590" data-y="840" transform="translate(590 840)"><ellipse cx="62.6" cy="-2" rx="53" ry="7" fill="rgba(0,0,0,.18)"/><image href="../assets/img/eras/future.webp" x="0" y="-255" width="125.2" height="255"/><g transform="translate(150 -235)" opacity=".9"><rect width="96" height="120" rx="8" fill="rgba(79,240,255,.16)" stroke="#4ff0ff" stroke-width="2"/><circle cx="48" cy="52" r="22" fill="none" stroke="#4ff0ff" stroke-width="2"/><circle cx="48" cy="52" r="8" fill="#4ff0ff"/><path d="M16 92h64M16 104h40" stroke="#4ff0ff" stroke-width="2"/></g></g>
+        </svg>
+        <article class="card r neo">
+          <p class="when"><i>𓂀</i>2100 · Neo-Cairo (imagined)</p>
+          <h2>When the pyramids power the cloud</h2>
+          <p class="fact">Picture it: glass pyramids soaking up desert sun, data centres cooled by the Nile, a maglev humming past Cairo Tower, and AI agents running whole factories from the first order to the last shipment.</p>
+          <div class="rule" aria-hidden="true">𓂀</div>
+          <p class="ch">Chapter ten · What's next</p>
+          <h3>Let's build that part together</h3>
+          <p class="me">That last line is the future I want to work on: AI agents that run real operations, built on the systems businesses already depend on. If you're building something like it, I'd love to hear from you.</p>
+          <div class="gos"><button class="btn neo" type="button" id="askBtn">Ask the Sphinx</button><a class="btn ghost" href="mailto:omartamer1009@gmail.com">Email me</a></div>
+        </article>
+      </section>
+    </div>
+
+    <div class="hud" aria-live="polite"><div class="year" id="year">3000 <small>BC</small></div><div class="era" id="era">The journey begins</div></div>
+    <nav class="line" id="line" aria-label="Jump to an era"><span class="fill" id="fill"></span></nav>
+    <p class="hint" id="hint"><span>Scroll to travel</span><i></i></p>
+  </div>
+</section>
+
+<footer class="after">
+  <img class="wave" src="../assets/img/eras/wave.webp" alt="Omar waving goodbye" width="97" height="200">
+  <p>That's 5,000 years in about two minutes. Everything above about ancient and modern Egypt is real history. The 2100 city is imagined, and so is the robot Sphinx, sadly.</p>
+  <div class="links"><a href="mailto:omartamer1009@gmail.com">omartamer1009@gmail.com</a><a href="https://github.com/omartamerr10" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/omar-tamer-farouk" target="_blank" rel="noopener">LinkedIn</a><a href="../assets/Omar-Tamer-CV.pdf" target="_blank" rel="noopener">CV</a></div>
+  <small>Hieroglyphs set in Noto Sans Egyptian Hieroglyphs. Built with an AI coding assistant.</small>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ride = document.getElementById('ride'), stage = document.getElementById('stage'), world = document.getElementById('world');
+  const scenes = [...world.querySelectorAll('.scene')], N = scenes.length;
+  const yearEl = document.getElementById('year'), eraEl = document.getElementById('era'), fill = document.getElementById('fill'), line = document.getElementById('line'), hint = document.getElementById('hint');
+  const sky = document.getElementById('sky'), orb = document.getElementById('orb');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a)*t, ease = t => t*t*(3 - 2*t);
+  ride.style.height = (N*110 + 20) + 'svh';
+  scenes.forEach((s, i) => s.style.left = (i*100) + 'vw');
+  // on phones the history sits behind a toggle so the scene stays visible
+  document.querySelectorAll('.card').forEach(c => { const f = c.querySelector('.fact'); if (!f) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'more'; b.textContent = 'The history'; b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', () => { const o = c.classList.toggle('hist'); b.setAttribute('aria-expanded', o); }); f.before(b); });
+
+  /* sky per era: three gradient stops, then where the sun or moon sits */
+  const SKY = [
+    ['#1b1738','#5b3b6b','#e08b6b', 88, 74, 'sun', .5],
+    ['#5d8fc7','#a9c9e3','#f6dcae', 78, 22, 'sun', 1],
+    ['#2a1d3a','#7a3f4a','#d77a4c', 18, 30, 'sun', .7],
+    ['#34477f','#e3875b','#ffd08a', 8, 58, 'sun', 1],
+    ['#0b1a3a','#1d3a6b','#3f6f9e', 44, 52, 'moon', .9],
+    ['#7aa9d6','#c9dff0','#f4e7c8', 70, 16, 'sun', 1],
+    ['#0d1230','#1c2552','#3b3d74', 80, 18, 'moon', 1],
+    ['#3a8fd6','#8ec5ef','#e9f1e6', 50, 12, 'sun', 1],
+    ['#4d7fb8','#f0b070','#f7d39a', 86, 30, 'sun', 1],
+    ['#3a2a6a','#c25d7d','#f6a35f', 18, 60, 'sun', 1],
+    ['#05010f','#1a0b3d','#3a1265', 58, 12, 'moon', .8],
+  ];
+  const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; };
+
+  /* the timeline */
+  scenes.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.left = (i/(N - 1)*100) + '%'; b.innerHTML = `<span>${s.dataset.era}</span>`; b.setAttribute('aria-label', s.dataset.era); b.addEventListener('click', () => go(i)); line.appendChild(b); });
+  const dots = [...line.querySelectorAll('button')];
+  function go(i){ const top = ride.offsetTop + i*(ride.offsetHeight - innerHeight)/(N - 1); scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' }); }
+  addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const i = Math.round(cur); if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.min(N - 1, i + 1)); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(0, i - 1)); } });
+
+  const fmtYear = y => { const r = Math.round(y); return r < 0 ? `${Math.abs(r)} <small>BC</small>` : `${r} <small>AD</small>`; };
+  const YEARS = scenes.map(s => +s.dataset.year);
+
+  /* scene effects */
+  const R = id => document.getElementById(id);
+  const giza = [[R('rKhufu'), 268, 0], [R('rKhafre'), 208, .12], [R('rMenk'), 120, .22]];
+  const trail = R('trail'), trailLen = trail.getTotalLength(), torch = R('torch'), tomb = R('tomb');
+  const sunbeam = R('sunbeam'), sanct = [...R('sanct').children];
+  const graph = R('graph');
+  const rs = [...R('rs').children].map(t => ({ el:t, from:t.textContent, to:t.dataset.to }));
+  const rays = R('rays'), toon = R('toonImg'), photo = R('photoImg');
+  const water = R('water'), ship = R('ship');
+  const lightsG = R('cityLights'), wins = [];
+  [[1360, 500, 70, 260], [1440, 440, 60, 320], [1510, 540, 90, 220]].forEach(([x, y, w, h]) => { for (let yy = y + 16; yy < y + h - 20; yy += 26) for (let xx = x + 10; xx < x + w - 12; xx += 18) { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('x', xx); r.setAttribute('y', yy); r.setAttribute('width', 8); r.setAttribute('height', 12); r.setAttribute('opacity', 0); lightsG.appendChild(r); wins.push(r); } });
+  wins.sort(() => Math.random() - .5);
+  const eyes = [R('eyeL'), R('eyeR')];
+  const GLY = '𓂀𓋹𓇳𓆣𓊝𓅃𓆓𓃭𓈖𓉐', GRK = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+  function decode(o, b){
+    const n = o.to.length, k = Math.floor(clamp((b - .1)/.55, 0, 1)*n);
+    if (k <= 0){ if (o.el.textContent !== o.from){ o.el.textContent = o.from; o.el.style.fontFamily = o.el.dataset.ff || o.el.getAttribute('font-family'); } return; }
+    if (!o.el.dataset.ff) o.el.dataset.ff = o.el.getAttribute('font-family');
+    let s = o.to.slice(0, k); for (let i = k; i < Math.min(n, k + 6); i++) s += GRK[(Math.random()*GRK.length)|0];
+    o.el.textContent = s; o.el.setAttribute('font-family', 'Inter'); o.el.setAttribute('fill', k >= n ? '#ffe7a8' : '#d9d2e4');
+  }
+  const FX = {
+    giza(b){ giza.forEach(([r, h, d]) => { const v = ease(clamp((b - d)/.55, 0, 1)); r.setAttribute('y', 760 - h*v); r.setAttribute('height', h*v); }); R('cap').setAttribute('opacity', clamp((b - .8)/.15, 0, 1)); },
+    valley(b){ const L = trailLen*ease(clamp(b, 0, 1)); trail.setAttribute('stroke-dasharray', `${L} 9999`); const p = trail.getPointAtLength(Math.max(1, L)); torch.setAttribute('transform', `translate(${p.x} ${p.y})`);
+      if (performance.now() - lastPointer > 2500 || !finePointer){ tomb.style.setProperty('--mx', (p.x/16) + '%'); tomb.style.setProperty('--my', (p.y/9) + '%'); } },
+    abusimbel(b){ sunbeam.setAttribute('opacity', clamp(b*1.4, 0, .95)); sanct.forEach((g, i) => { const lit = i < 3 && b > .45 + i*.12; g.querySelector('rect').setAttribute('fill', lit ? '#f2c66a' : (i === 3 ? '#2a1a10' : '#3a2516')); g.querySelector('circle').setAttribute('fill', lit ? '#ffe2a0' : (i === 3 ? '#33231a' : '#4a3020')); if (lit) g.style.filter = 'drop-shadow(0 0 10px #ffd27a)'; else g.style.filter = ''; }); },
+    alex(b){ graph.setAttribute('opacity', clamp((b - .2)*1.6, 0, 1)); },
+    rosetta(b){ rs.forEach((o, i) => decode(o, clamp(b - i*.05, 0, 1))); },
+    optics(b){ rays.setAttribute('opacity', clamp(b*1.5, 0, 1)); const c = clamp((b - .45)/.35, 0, 1); toon.setAttribute('opacity', c); photo.setAttribute('opacity', .85*(1 - c)); },
+    suez(b, t){ const v = ease(clamp(b*1.4, 0, 1)); water.setAttribute('y', 760 - 54*v); water.setAttribute('height', 54*v); ship.setAttribute('transform', `translate(${lerp(-300, 1650, clamp((t + 1)/2, 0, 1))} ${(1 - v)*14})`); },
+    aswan(b){ const k = Math.floor(clamp((b - .2)/.6, 0, 1)*wins.length); wins.forEach((w, i) => w.setAttribute('opacity', i < k ? .9 : 0)); },
+    today(){}, future(){},
+  };
+
+  /* pointer: the tomb torch and the Sphinx's eyes */
+  let px = innerWidth/2, py = innerHeight/2, lastPointer = -1e9; const finePointer = matchMedia('(pointer: fine)').matches;
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; lastPointer = performance.now();
+    const r = tomb.getBoundingClientRect(); if (r.width){ tomb.style.setProperty('--mx', ((px - r.left)/r.width*100) + '%'); tomb.style.setProperty('--my', ((py - r.top)/r.height*100) + '%'); } }, { passive:true });
+  const robo = R('robo');
+  const ask = () => { if (window.__askOmar) window.__askOmar.ask('What is the future you want to build?'); };
+  robo.addEventListener('click', () => window.__askOmar ? window.__askOmar.open() : null);
+  robo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); robo.click(); } });
+  R('askBtn').addEventListener('click', () => window.__askOmar ? window.__askOmar.open() : location.href = 'mailto:omartamer1009@gmail.com');
+
+  /* dust in the old world, stars at night, sparks in the future */
+  const cv = R('dust'), g = cv.getContext('2d'); let W = 0, H = 0, D = 1;
+  const size = () => { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W*D; cv.height = H*D; g.setTransform(D, 0, 0, D, 0, 0); };
+  // on narrow screens, slide each drawing so its main monument sits in the middle
+  const focus = () => scenes.forEach(s => { const art = s.querySelector('.art'), fx = +(s.dataset.fx || 800); if (!art) return; const w = art.getBoundingClientRect().width, over = (w - innerWidth)/2; s._shift = innerWidth < 760 ? clamp((800 - fx)/1600*w, -over, over) : 0; });
+  size(); focus(); addEventListener('resize', () => { size(); focus(); });
+  const MOTES = Array.from({ length:90 }, () => ({ x:Math.random(), y:Math.random(), r:Math.random()*1.6 + .4, s:Math.random()*.6 + .2, p:Math.random()*6.3 }));
+  const STARS = Array.from({ length:140 }, () => ({ x:Math.random(), y:Math.random()*.6, r:Math.random()*1.2 + .3, p:Math.random()*6.3 }));
+
+  let cur = 0, target = 0, last = performance.now(), T = 0;
+  const night = [1, 0, .5, 0, 1, 0, 1, 0, 0, .2, 1];
+  function frame(now){
+    const dt = Math.min(.05, (now - last)/1000); last = now; T += dt;
+    const max = ride.offsetHeight - innerHeight, p = clamp((scrollY - ride.offsetTop)/max, 0, 1);
+    target = p*(N - 1); cur = reduce ? target : cur + (target - cur)*(1 - Math.pow(.0008, dt));
+    if (Math.abs(target - cur) < .0005) cur = target;
+    world.style.transform = `translate3d(${(-cur*100).toFixed(3)}vw,0,0)`;
+    const i0 = Math.floor(cur), f = cur - i0, i1 = Math.min(N - 1, i0 + 1), e = ease(f);
+    // sky
+    const A = SKY[i0], B = SKY[i1];
+    sky.style.setProperty('--s0', mix(A[0], B[0], e)); sky.style.setProperty('--s1', mix(A[1], B[1], e)); sky.style.setProperty('--s2', mix(A[2], B[2], e));
+    stage.style.setProperty('--s0', mix(A[0], B[0], e));
+    const kind = e < .5 ? A[5] : B[5], fade = Math.abs(e - .5)*2;
+    orb.classList.toggle('moon', kind === 'moon');
+    orb.style.setProperty('--ox', lerp(A[3], B[3], e) + '%'); orb.style.setProperty('--oy', lerp(A[4], B[4], e) + '%');
+    orb.style.setProperty('--oo', (A[5] === B[5] ? lerp(A[6], B[6], e) : fade*(e < .5 ? A[6] : B[6])).toFixed(3));
+    // year, era, timeline
+    yearEl.innerHTML = fmtYear(lerp(YEARS[i0], YEARS[i1], ease(clamp((f - .2)/.6, 0, 1))));
+    const ci = Math.round(cur); eraEl.textContent = scenes[ci].dataset.era;
+    stage.classList.toggle('future', cur > N - 1.5);
+    fill.style.width = (cur/(N - 1)*100) + '%';
+    dots.forEach((d, i) => { d.classList.toggle('past', i <= cur + .01); d.classList.toggle('cur', i === ci); });
+    hint.style.opacity = cur < .3 ? .85 : 0;
+    // scenes
+    scenes.forEach((s, i) => {
+      const t = cur - i; if (Math.abs(t) > 1.2) return;
+      const b = clamp(1 - Math.abs(t)*1.25, 0, 1)*(t < 0 ? 1 : 1);
+      const bb = t <= 0 ? clamp(1 + t*1.25, 0, 1) : 1;      // effects build up as you arrive and stay built as you leave
+      s.classList.toggle('on', Math.abs(t) < .38);
+      const fx = FX[s.id]; if (fx) fx(bb, t);
+      const me = s._me || (s._me = s.querySelector('.me')); if (me && !reduce){ const x = +((innerWidth < 760 && me.dataset.mx) || me.dataset.x) + clamp(t, -1, 1)*170, y = +me.dataset.y - Math.abs(Math.sin(t*16))*8; me.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+      const art = s.querySelector('.art'); if (art) art.style.transform = `translateX(calc(-50% + ${reduce ? 0 : (t*-6).toFixed(2)}vw + ${s._shift || 0}px))`;
+    });
+    // the Sphinx watches you
+    if (Math.abs(cur - (N - 1)) < 1.1){ eyes.forEach(el => { const r = el.getBoundingClientRect(); if (!r.width) return; const dx = px - (r.left + r.width/2), dy = py - (r.top + r.height/2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d/300); el.setAttribute('transform', `translate(${(dx/d*k*6).toFixed(2)} ${(dy/d*k*3).toFixed(2)})`); }); }
+    // dust, stars, sparks
+    g.clearRect(0, 0, W, H);
+    const nt = lerp(night[i0], night[i1], e), fut = cur > N - 1.6 ? clamp((cur - (N - 1.6))/.6, 0, 1) : 0;
+    if (nt > .05) for (const s of STARS){ g.globalAlpha = nt*(.35 + .5*Math.sin(T*1.3 + s.p)); g.fillStyle = fut > .5 ? '#bff8ff' : '#fff6e0'; g.beginPath(); g.arc(s.x*W, s.y*H, s.r, 0, 6.29); g.fill(); }
+    if (!reduce) for (const m of MOTES){ m.x += (fut > .5 ? -.0004 : .0006)*m.s; m.y += Math.sin(T + m.p)*.0002; if (m.x > 1.02) m.x = -.02; if (m.x < -.02) m.x = 1.02;
+      g.globalAlpha = (1 - nt*.6)*.5; g.fillStyle = fut > .5 ? (m.p > 3 ? '#4ff0ff' : '#ff4fd8') : '#ffe3b0'; g.beginPath(); g.arc(m.x*W, m.y*H, m.r, 0, 6.29); g.fill(); }
+    g.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<!-- view switcher: shared by every version -->
+<div class="ovs" data-pos="tr" data-current="egypt">
+  <button class="ovs-pill" type="button" aria-expanded="false" aria-controls="ovsPanel"><span class="ovs-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Switch view</span></button>
+  <div class="ovs-panel" id="ovsPanel" role="menu" hidden>
+    <p class="ovs-h">Eight ways to meet Omar</p>
+    <a role="menuitem" href="../pro/index.html" data-v="pro"><b style="--c:#1f5bb5">Professional</b><span>Clean and quick to read</span></a>
+    <a role="menuitem" href="../cinematic/index.html" data-v="cinematic"><b style="--c:#e8c98f">Cinematic 3D</b><span>14,000 particles, playable apps</span></a>
+    <a role="menuitem" href="../os/index.html" data-v="os"><b style="--c:#2fc7a7">OmarOS</b><span>A working desktop and terminal</span></a>
+    <a role="menuitem" href="../board/index.html" data-v="board"><b style="--c:#f2a65a">The Board</b><span>An infinite canvas to explore</span></a>
+    <a role="menuitem" href="../arcade/index.html" data-v="arcade"><b style="--c:#d94f4f">Omar's Quest</b><span>Play through my story</span></a>
+    <a role="menuitem" href="../storybook/index.html" data-v="storybook"><b style="--c:#f4c46b">Storybook</b><span>A cartoon me tells the story</span></a>
+    <a role="menuitem" href="../egypt/index.html" data-v="egypt"><b style="--c:#c99a3b">5,000 Years</b><span>From the pyramids to Cairo in 2100</span></a>
+    <a role="menuitem" href="../og/index.html" data-v="og"><b style="--c:#8a7f6e">The OG</b><span>The original portfolio</span></a>
+    <a class="ovs-all" role="menuitem" href="../index.html">See all eight side by side</a>
+  </div>
+</div>
+<style>
+.ovs{position:fixed;z-index:99990;font:500 14px/1.3 "Inter",system-ui,sans-serif;color:#0f1a2a}
+.ovs[data-pos="bl"]{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.ovs[data-pos="br"]{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.ovs[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.ovs[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.ovs-pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#0f1a2a;font:600 13.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.45),0 0 0 1px rgba(15,26,42,.08);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.ovs-pill:hover{transform:translateY(-2px)}
+.ovs-dots{display:grid;grid-template-columns:repeat(8,6px);gap:3px}
+.ovs-dots i{width:6px;height:6px;border-radius:50%;background:#c3cad5}
+.ovs-dots i:nth-child(1){background:#1f5bb5}.ovs-dots i:nth-child(2){background:#e8c98f}.ovs-dots i:nth-child(3){background:#2fc7a7}.ovs-dots i:nth-child(4){background:#f2a65a}.ovs-dots i:nth-child(5){background:#d94f4f}.ovs-dots i:nth-child(6){background:#f4c46b}.ovs-dots i:nth-child(7){background:#c99a3b}.ovs-dots i:nth-child(8){background:#8a7f6e}
+.ovs-panel{position:absolute;width:290px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -16px rgba(0,0,0,.5),0 0 0 1px rgba(15,26,42,.08);display:grid;gap:2px;transform-origin:bottom left;animation:ovsIn .3s cubic-bezier(.16,1,.3,1)}
+.ovs[data-pos^="b"] .ovs-panel{bottom:50px}
+.ovs[data-pos^="t"] .ovs-panel{top:50px;transform-origin:top right}
+.ovs[data-pos$="l"] .ovs-panel{left:0}
+.ovs[data-pos$="r"] .ovs-panel{right:0}
+.ovs-panel[hidden]{display:none}
+@keyframes ovsIn{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.ovs-h{margin:4px 10px 8px;font:600 11px/1 "Inter",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#718096}
+.ovs-panel a{display:grid;gap:2px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#0f1a2a;transition:background-color .15s}
+.ovs-panel a:hover,.ovs-panel a:focus-visible{background:#f1f4f8;outline:none}
+.ovs-panel a b{display:flex;align-items:center;gap:8px;font-weight:600}
+.ovs-panel a b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ovs-panel a span{color:#5b6779;font-size:12.5px;padding-left:17px}
+.ovs-panel a[aria-current="page"]{background:#f1f4f8}
+.ovs-panel a[aria-current="page"] b::after{content:"You're here";margin-left:auto;font:500 11px/1 "Inter",system-ui,sans-serif;color:#718096}
+.ovs-panel .ovs-all{margin-top:4px;padding:11px 10px;border-radius:12px;background:#0f1a2a;color:#fff;font-weight:600;text-align:center}
+.ovs-panel .ovs-all:hover{background:#24324a}
+.ovs-veil{position:fixed;inset:0;z-index:99999;pointer-events:none;background:#0f1a2a;clip-path:circle(0% at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.ovs-veil.on{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+@media (prefers-reduced-motion:reduce){.ovs-panel{animation:none}.ovs-veil{transition:none}}
+</style>
+<script>
+(() => {
+  const root = document.querySelector('.ovs'), pill = root.querySelector('.ovs-pill'), panel = root.querySelector('.ovs-panel');
+  const cur = root.dataset.current;
+  try { localStorage.setItem('omar-view', cur); } catch {}
+  panel.querySelector(`[data-v="${cur}"]`)?.setAttribute('aria-current', 'page');
+  const toggle = (open) => { panel.hidden = !open; pill.setAttribute('aria-expanded', String(open)); if (open) panel.querySelector('a')?.focus(); };
+  pill.addEventListener('click', e => { e.stopPropagation(); toggle(panel.hidden); });
+  document.addEventListener('click', e => { if (!root.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { toggle(false); pill.focus(); } });
+  // circular wipe out of the page, in the colour of where you're going
+  const veil = document.createElement('div'); veil.className = 'ovs-veil'; document.body.appendChild(veil);
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); toggle(false); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault(); const r = pill.getBoundingClientRect();
+    veil.style.setProperty('--x', (r.left + r.width/2) + 'px'); veil.style.setProperty('--y', (r.top + r.height/2) + 'px');
+    veil.style.background = getComputedStyle(a.querySelector('b') || a).getPropertyValue('--c') || '#0f1a2a';
+    veil.classList.add('on'); setTimeout(() => { location.href = a.href; }, 560);
+  }));
+  addEventListener('pageshow', () => veil.classList.remove('on'));
+})();
+</script>
+
+<!-- Ask Omar: a small chat that answers from the portfolio itself. No server, no guessing. -->
+<div class="oc" data-pos="bl" data-view="egypt">
+  <button class="oc-fab" type="button" aria-expanded="false" aria-controls="ocPanel">
+    <span class="oc-face" aria-hidden="true"><img src="../assets/img/story/center.webp" alt=""></span>
+    <span class="oc-label">Ask the Sphinx</span>
+    <span class="oc-ping" aria-hidden="true"></span>
+  </button>
+  <div class="oc-panel" id="ocPanel" role="dialog" aria-label="Ask the Sphinx" hidden>
+    <div class="oc-head">
+      <span class="oc-face lg" aria-hidden="true"><img src="../assets/img/story/center.webp" alt=""></span>
+      <div><b>Ask the Sphinx</b><small><i></i>Answers from my real work</small></div>
+      <button class="oc-x" type="button" aria-label="Close chat"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="oc-log" role="log" aria-live="polite"></div>
+    <div class="oc-chips"></div>
+    <form class="oc-form" autocomplete="off">
+      <label class="sr-oc" for="ocIn">Ask a question</label>
+      <input id="ocIn" type="text" maxlength="200" placeholder="Ask me anything about my work…">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h12M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </div>
+</div>
+<style>
+.oc{--oc-accent:#c99a3b;--oc-on:#1a1206;position:fixed;z-index:99980;font:400 14.5px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:#122033}
+.oc[data-pos="bl"]{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.oc[data-pos="br"]{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.oc[data-pos="tl"]{left:max(16px,env(safe-area-inset-left,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.oc[data-pos="tr"]{right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px))}
+.oc[data-view="arcade"]{top:calc(max(16px,env(safe-area-inset-top,0px)) + 54px)}
+@media (max-width:760px){.oc[data-view="os"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))}body.has-win .oc[data-view="os"]{display:none}}
+.oc,.oc *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+.oc-panel,.oc-head,.oc-log,.oc-form,.oc-chips{margin:0;position:static}
+.oc .oc-panel{position:absolute}
+.sr-oc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.oc-fab{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 5px;border:0;border-radius:999px;background:#fff;color:#122033;font:650 13.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5),0 0 0 1px rgba(18,32,51,.08);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.oc-fab:hover{transform:translateY(-2px)}
+.oc-face{--f:38px;position:relative;display:block;flex:none;width:var(--f);height:var(--f)}
+.oc-face::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 75%,#f6c284,#b56c8f 70%,#5a4590);box-shadow:0 0 0 2px var(--oc-accent)}
+.oc-face img{position:absolute;left:50%;bottom:0;width:calc(var(--f)*1.42);height:calc(var(--f)*1.42);max-width:none;transform:translateX(-50%);display:block;transition:transform .35s cubic-bezier(.16,1,.3,1);transform-origin:50% 100%;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2));
+  mask:linear-gradient(#000,#000) top/100% calc(100% - var(--f)/2) no-repeat,radial-gradient(circle calc(var(--f)/2) at 50% calc(100% - var(--f)/2),#000 calc(var(--f)/2 - 1px),transparent calc(var(--f)/2))}
+.oc-fab:hover .oc-face img{transform:translateX(-50%) scale(1.06) rotate(-3deg)}
+.oc-face.lg{--f:42px}
+.oc-ping{position:absolute;left:34px;top:4px;width:10px;height:10px;border-radius:50%;background:#2fc76b;box-shadow:0 0 0 2px #fff}
+.oc-ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fc76b;animation:ocPing 2.4s ease-out infinite}
+@keyframes ocPing{70%,100%{transform:scale(2.6);opacity:0}}
+.oc.open .oc-fab{opacity:0;pointer-events:none}
+.oc-panel{position:absolute;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100svh - 110px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -20px rgba(0,0,0,.55),0 0 0 1px rgba(18,32,51,.08);animation:ocIn .35s cubic-bezier(.16,1,.3,1)}
+.oc-panel[hidden]{display:none}
+.oc[data-pos^="b"] .oc-panel{bottom:0;transform-origin:bottom}
+.oc[data-pos^="t"] .oc-panel{top:0;transform-origin:top}
+.oc[data-pos$="l"] .oc-panel{left:0}
+.oc[data-pos$="r"] .oc-panel{right:0}
+@keyframes ocIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.oc-head{display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px;border-bottom:1px solid #eef1f5}
+.oc-head div{flex:1;min-width:0;display:grid;gap:1px}
+.oc-head b{font:700 15.5px/1.2 "Inter",system-ui,sans-serif}
+.oc-head small{display:flex;align-items:center;gap:6px;color:#667085;font-size:12.5px}
+.oc-head small i{width:7px;height:7px;border-radius:50%;background:#2fc76b}
+.oc-x{width:34px;height:34px;border:0;border-radius:10px;background:#f2f4f7;color:#344054;display:grid;place-items:center;cursor:pointer}
+.oc-x:hover{background:#e4e7ec}
+.oc-log{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.oc-m{max-width:86%;padding:10px 13px;border-radius:16px;animation:ocMsg .3s cubic-bezier(.16,1,.3,1);overflow-wrap:anywhere}
+@keyframes ocMsg{from{opacity:0;transform:translateY(6px)}}
+.oc-m.bot{align-self:flex-start;background:#f2f4f7;border-bottom-left-radius:5px}
+.oc-m.me{align-self:flex-end;background:var(--oc-accent);color:var(--oc-on);border-bottom-right-radius:5px}
+.oc-m p{margin:0}.oc-m p+p{margin-top:6px}
+.oc-m a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.oc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.oc-links a{padding:5px 10px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e4e7ec;text-decoration:none;font-size:12.5px;color:#122033}
+.oc-links a:hover{box-shadow:0 0 0 1.5px var(--oc-accent)}
+.oc-dots{display:inline-flex;gap:4px;padding:2px 0}
+.oc-dots i{width:7px;height:7px;border-radius:50%;background:#98a2b3;animation:ocDot 1s ease-in-out infinite}
+.oc-dots i:nth-child(2){animation-delay:.15s}.oc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ocDot{40%{transform:translateY(-4px);opacity:.5}}
+.oc-chips{display:flex;gap:6px;padding:6px 14px 8px;overflow-x:auto;scrollbar-width:none}
+.oc-chips::-webkit-scrollbar{display:none}
+.oc-chips button{flex:none;padding:7px 11px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e4e7ec;color:#122033;font:550 12.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.oc-chips button:hover{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
+.oc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid #eef1f5}
+.oc-form input{flex:1;min-width:0;height:42px;padding:0 14px;border:0;border-radius:12px;background:#f2f4f7;color:#122033;font:16px/1 "Inter",system-ui,sans-serif;outline:none}
+.oc-form input:focus{box-shadow:inset 0 0 0 1.5px var(--oc-accent)}
+.oc-form button{width:42px;height:42px;border:0;border-radius:12px;background:var(--oc-accent);color:var(--oc-on);display:grid;place-items:center;cursor:pointer}
+@media (max-width:560px){
+  .oc .oc-fab .oc-label{display:none}
+  .oc .oc-fab{padding:0 5px;width:44px;justify-content:center}
+  .oc .oc-ping{left:34px}
+  .oc-panel{position:fixed;left:8px!important;right:8px!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto;height:min(78svh,600px)}
+}
+@media (prefers-reduced-motion:reduce){.oc-panel,.oc-m{animation:none}.oc-ping::after{animation:none}}
+</style>
+<script>
+(() => {
+  const root = document.querySelector('.oc'); if (!root) return;
+  const fab = root.querySelector('.oc-fab'), panel = root.querySelector('.oc-panel'), log = root.querySelector('.oc-log'), chips = root.querySelector('.oc-chips');
+  const form = root.querySelector('.oc-form'), input = root.querySelector('input'), closeB = root.querySelector('.oc-x');
+  const CV = '../assets/Omar-Tamer-CV.pdf', GH = 'https://github.com/omartamerr10', LI = 'https://linkedin.com/in/omar-tamer-farouk', MAIL = 'mailto:omartamer1009@gmail.com';
+  const L = (t, u) => [t, u];
+
+  /* ---------- what I know: every answer comes from the portfolio ---------- */
+  const KB = [
+    { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. I've also worked on ERP software that client companies use every day.",
+      links:[L('My CV', CV), L('GitHub', GH)], next:['thesis','hire','skills'] },
+    { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
+      a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
+    { id:'thesis', k:'thesis bachelor cartoon cartoonize cartoonizing anime animegan genetic algorithm ga ssim portrait face landmarks caricature mediapipe pygad favourite favorite proud best strongest project', q:'Tell me about your thesis',
+      a:"My thesis is a web app that turns a portrait into a cartoon. A pretrained AnimeGANv2 model does the style, a genetic algorithm tunes colour and contrast so the face keeps its structure, and 468 face landmarks drive a caricature effect on the eyes and face. The tuning raised structural similarity (SSIM) by about 0.15. It's the project I'm proudest of.",
+      links:[L('Read the code', GH + '/Cartoonizing-Images')], next:['why_ga','hotel','ai'] },
+    { id:'why_ga', k:'why genetic algorithm instead grid search optimisation optimization fitness', q:'Why a genetic algorithm?',
+      a:"The settings I tune pass through image filters, so there's no gradient to follow. A genetic algorithm only needs a score, so I used SSIM against the original as the fitness. It found good settings in about 30 runs, where a grid search would need around a thousand.", next:['thesis','ai'] },
+    { id:'hotel', k:'hotel travel assistant chatbot graph rag graphrag neo4j cypher llm groq faiss knowledge graph embeddings semantic search streamlit intent', q:'What is the Hotel Assistant?',
+      a:"A Graph-RAG travel assistant I built with a team of four. An LLM sorts each question into one of ten intents, Cypher queries on a Neo4j knowledge graph and vector search find the hotels, FAISS looks up visa rules, and the answer is written only from what was found. My part was the review, location and comparison flows: how their results are merged and how their prompts are built.",
+      links:[L('Read the code', GH + '/hotel-travel-assistant')], next:['ai','duck'] },
+    { id:'duck', k:'ducksplorer duck travel tourism mern booking stripe payments wallet amadeus tripadvisor flights mongodb express node', q:'What is Ducksplorer?',
+      a:"Ducksplorer is a MERN tourism platform for tourists, tour guides, advertisers, sellers and admins. Flights and transfers come from Amadeus, hotels from TripAdvisor, and tourists pay by card through Stripe or from an in-app wallet with loyalty points.",
+      links:[L('Read the code', GH + '/ducksplorer-travel-planner')], next:['maze','backend'] },
+    { id:'maze', k:'maze runner game opengl c++ cpp 3d graphics labyrinth lighting glut', q:'Tell me about the 3D game',
+      a:"A two-level 3D maze game in C++ and OpenGL. The maze is carved with a randomised depth-first search, the second level is lit only by a torch that follows you, and it has 3D models, a skybox, a day-cycle sun and first- and third-person cameras.",
+      links:[L('Read the code', GH + '/3d-maze-runner-opengl')], next:['db','projects'] },
+    { id:'db', k:'javaxsql database engine b+ tree btree index java sql pages storage', q:'What is JavaXSQL?',
+      a:"A database engine I wrote in Java. Tables live in pages on disk, queries use an SQL-like syntax, and B+ tree indexes find rows in a few steps instead of scanning the whole table. The code isn't public, but I'm happy to walk through it.", next:['databases','projects'] },
+    { id:'small', k:'last of us legacy joal charity java oop game requirements user stories', q:'Any other projects?',
+      a:"Two smaller ones: The Last of Us: Legacy, a turn-based Java game built around a clean class hierarchy, and JOAL, a charity platform where our team of six wrote 150 user stories and the requirements behind them.",
+      links:[L('Last of Us: Legacy', GH + '/last-of-us-legacy'), L('JOAL', GH + '/joal-charity-platform')], next:['projects'] },
+    { id:'projects', k:'projects portfolio built build work show examples what have you made', q:'What have you built?',
+      a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
+      next:['thesis','hotel','duck'] },
+    { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
+      a:"At I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
+      links:[L('My CV', CV)], next:['erp','hire'] },
+    { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
+      a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
+    { id:'ai', k:'ai artificial intelligence machine learning ml deep learning llm models train trained data science', q:'What AI work have you done?',
+      a:"I build systems around models: a GAN pipeline tuned by a genetic algorithm in my thesis, and a Graph-RAG assistant with LLMs, sentence embeddings, FAISS and Neo4j. To be straight with you: I've used pretrained models rather than trained large ones myself.", next:['thesis','hotel'] },
+    { id:'skills', k:'skills stack tech technologies tools languages programming know use good at', q:'What is your tech stack?',
+      a:"Languages: Python, Java, JavaScript, C#, C++ and SQL. Building: React, Node and Express, Flask, Spring Boot and .NET. Data: PostgreSQL, Oracle, MongoDB, Neo4j, Redis, Cassandra and Elasticsearch. AI and graphics: PyTorch, LLMs with RAG, FAISS and OpenGL. Plus Git and Docker.", next:['databases','ai'] },
+    { id:'databases', k:'databases database data sql nosql', q:'Which databases do you know?',
+      a:"Oracle at I-Axiom, MongoDB in Ducksplorer, Neo4j in the Hotel Assistant, and PostgreSQL, Redis, Cassandra and Elasticsearch in a multi-database Spring Boot platform at university. I also wrote my own database engine with B+ trees.", next:['db','skills'] },
+    { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
+      a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
+    { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
+      a:"Yes, I'm open to hearing about roles in full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
+    { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
+      a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
+    { id:'contact', k:'contact email reach phone linkedin github message talk', q:'How can I contact you?',
+      a:"Email is best: omartamer1009@gmail.com. You can also find me on LinkedIn and GitHub.", links:[L('Email', MAIL), L('LinkedIn', LI), L('GitHub', GH), L('CV', CV)] },
+    { id:'cv', k:'cv resume résumé download pdf', q:'Can I see your CV?', a:"Of course, here it is.", links:[L('Open my CV', CV)] },
+    { id:'where', k:'where based live location city country cairo egypt relocate', q:'Where are you based?', a:"I'm based in Cairo, Egypt.", next:['hire'] },
+    { id:'langs', k:'speak spoken languages arabic english french german spanish', q:'Which languages do you speak?',
+      a:"Arabic is my first language, I'm fluent in English and French, and I have a fair level of German and Spanish.", next:['about'] },
+    { id:'handball', k:'handball sport sports hobby hobbies free time play athlete', q:'What do you do outside work?',
+      a:"I've played professional handball since 2013. It taught me most of what I know about teams: train the boring parts, and pass when someone else has the better angle.", next:['about'] },
+    { id:'site', k:'this site website portfolio built build how made design designed eight versions views storybook cartoon avatar egypt timeline', q:'How did you make this site?',
+      a:"I designed it as eight different versions of the same portfolio, from a clean résumé view to a game and a trip through 5,000 years of Egypt, and built it with an AI coding assistant. It's plain HTML, CSS and JavaScript on GitHub Pages, with WebGL for the 3D parts. The cartoon of me was drawn with an AI image tool and animated here.", next:['projects','bot'] },
+    { id:'bot', k:'are you ai bot real human chatgpt how do you work you work', q:'Are you a real AI?',
+      a:"I'm a small search engine that runs in your browser. I match your question to what's actually in Omar's portfolio, so I never make things up. If I don't know something, I'll say so.", next:['about','hire'] },
+    { id:'salary', k:'salary pay rate expected compensation money', q:'What salary do you expect?', a:"Happy to talk about that directly. Drop me an email and we'll find a fit.", links:[L('Email me', MAIL)] },
+  ];
+  const HELLO = { a:"Hi! I'm Omar, or at least the version of me that lives on this page. Ask me about my projects, my skills, or whether I'm open to work." };
+
+  /* tech I can point to a real project for; anything else, I won't claim */
+  const TECH = {
+    python:'my thesis and the Hotel Assistant', java:'JavaXSQL, the Last of Us game and a Spring Boot platform', javascript:'Ducksplorer and this site', js:'Ducksplorer and this site',
+    'c#':'ERP modules at I-Axiom', csharp:'ERP modules at I-Axiom', 'c++':'my 3D maze game', cpp:'my 3D maze game', sql:'Oracle at I-Axiom and my own database engine',
+    react:'Ducksplorer and my thesis front end', node:'Ducksplorer\'s back end', nodejs:'Ducksplorer\'s back end', express:'Ducksplorer\'s back end', flask:'my thesis back end',
+    'spring':'a multi-database e-commerce platform at university', springboot:'a multi-database e-commerce platform at university', '.net':'ERP modules at I-Axiom', dotnet:'ERP modules at I-Axiom',
+    mongodb:'Ducksplorer', mongo:'Ducksplorer', postgresql:'a Spring Boot platform at university', postgres:'a Spring Boot platform at university', oracle:'ERP work at I-Axiom',
+    redis:'a Spring Boot platform at university', cassandra:'a Spring Boot platform at university', elasticsearch:'a Spring Boot platform at university', neo4j:'the Hotel Assistant\'s knowledge graph',
+    cypher:'the Hotel Assistant', docker:'a multi-service Spring Boot project', git:'every project', pytorch:'my thesis (AnimeGANv2)', torch:'my thesis', opengl:'my 3D maze game',
+    faiss:'the Hotel Assistant (visa search)', llm:'the Hotel Assistant (Groq-hosted Llama and Qwen)', llms:'the Hotel Assistant', rag:'the Hotel Assistant', mediapipe:'my thesis (468 face landmarks)',
+    streamlit:'the Hotel Assistant\'s interface', stripe:'Ducksplorer\'s payments', html:'every web project', css:'every web project', vhdl:'university coursework', blender:'university coursework', maya:'university coursework'
+  };
+  const NOPE = ['kubernetes','k8s','aws','azure','gcp','terraform','angular','vue','svelte','swift','kotlin','flutter','golang','rust','php','laravel','ruby','rails','scala','tensorflow','keras','langchain','langgraph','kafka','graphql','typescript','next.js','nextjs','salesforce','sap'];
+
+  /* ---------- the matcher: tokens, a little stemming, fuzzy spelling, then scoring ---------- */
+  const STOP = new Set('a an the is are was were be been do does did you your yours i me my we our to of in on at for with and or but what whats which who whom how can could would should will tell about please any some it its this that there have has had as by from so just also more much very'.split(' '));
+  const stem = w => w.length > 4 ? w.replace(/(ing|ed|es|s)$/,'') : w;
+  const toks = s => s.toLowerCase().replace(/[“”"'’?!.,;:()]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  const keyTok = s => toks(s).filter(w => !STOP.has(w)).map(stem);
+  const DOCS = KB.map(e => ({ e, set: new Set(keyTok(e.k + ' ' + e.q)) }));
+  const VOCAB = new Set(DOCS.flatMap(d => [...d.set]));
+  const DF = {}; DOCS.forEach(d => d.set.forEach(w => DF[w] = (DF[w] || 0) + 1));
+  function lev(a, b){ if (Math.abs(a.length - b.length) > 1) return 9; const m = a.length, n = b.length, d = Array.from({ length:m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; }
+  function fix(w){ if (VOCAB.has(w) || w.length < 5) return w; for (const v of VOCAB) if (lev(w, v) === 1) return v; return w; }
+  function best(q){
+    const qs = keyTok(q).map(fix); if (!qs.length) return null;
+    let top = null, score = 0;
+    for (const d of DOCS){ let s = 0; for (const w of qs) if (d.set.has(w)) s += Math.log(1 + DOCS.length / DF[w]); if (s > score){ score = s; top = d.e; } }
+    return score >= 1.2 ? top : null;
+  }
+  function techAnswer(q){
+    const low = ' ' + q.toLowerCase().replace(/[?!,]/g, ' ') + ' ';
+    if (!/\b(use|used|using|know|experience|worked|work with|familiar|tried|skill)\b/.test(low) && !/\b(do you|have you|can you)\b/.test(low)) return null;
+    const hits = Object.keys(TECH).filter(t => low.includes(' ' + t + ' ') || low.includes(' ' + t + '?'));
+    if (hits.length){ const t = hits[0]; return { a:`Yes. I've used ${t === 'js' ? 'JavaScript' : t.replace(/^./, c => c.toUpperCase())} in ${TECH[t]}.`, next:['skills','projects'] }; }
+    const miss = NOPE.find(t => low.includes(' ' + t + ' '));
+    if (miss) return { a:`I haven't used ${miss.replace(/^./, c => c.toUpperCase())} in a project yet, so I won't claim it. I pick things up fast, though: I learned C#, .NET and Oracle on the job.`, next:['skills','hire'] };
+    return null;
+  }
+  function answer(q){
+    const low = q.toLowerCase().trim();
+    if (/^(hi|hey|hello|salam|salam alaikum|ahlan|yo|good (morning|evening|afternoon))\b/.test(low)) return HELLO;
+    if (/\b(thanks|thank you|shukran|merci|cheers)\b/.test(low)) return { a:"Anytime! If you want to talk properly, email me at omartamer1009@gmail.com.", links:[L('Email me', MAIL)] };
+    if (/\b(joke|funny)\b/.test(low)) return { a:"Why did the B+ tree never get lost? Every leaf knows its next neighbour.", next:['db'] };
+    const t = techAnswer(q); if (t) return t;
+    const e = best(q); if (e) return e;
+    return { a:"I don't have a good answer for that one, and I'd rather not guess. Try one of these, or email me and I'll answer it myself.", links:[L('Email me', MAIL)], next:['projects','skills','hire'] };
+  }
+
+  /* ---------- the chat itself ---------- */
+  const byId = Object.fromEntries(KB.map(e => [e.id, e]));
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
+  function add(who, html){ const m = document.createElement('div'); m.className = 'oc-m ' + who; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+  function setChips(ids){ chips.replaceChildren(...ids.map(id => byId[id]).filter(Boolean).map(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e.q; b.addEventListener('click', () => ask(e.q)); return b; })); }
+  let busy = false; const queue = [];
+  function reply(r){
+    const dots = add('bot', '<span class="oc-dots"><i></i><i></i><i></i></span>');
+    const wait = Math.min(1100, 380 + r.a.length*3);
+    setTimeout(() => {
+      dots.innerHTML = '<p></p>'; const p = dots.querySelector('p'); const text = r.a; let i = 0;
+      const step = () => { i = Math.min(text.length, i + 4); p.textContent = text.slice(0, i); log.scrollTop = log.scrollHeight; if (i < text.length) requestAnimationFrame(step); else finish(); };
+      const finish = () => { if (r.links?.length){ const d = document.createElement('div'); d.className = 'oc-links'; r.links.forEach(([t, u]) => { const a = document.createElement('a'); a.textContent = t; a.href = u; if (!u.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; } d.appendChild(a); }); dots.appendChild(d); }
+        setChips(r.next || ['projects','hire','contact']); busy = false; log.scrollTop = log.scrollHeight; if (queue.length) ask(queue.shift()); };
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? (p.textContent = text, finish()) : step();
+    }, wait);
+  }
+  function ask(q){ q = q.trim(); if (!q) return; if (busy){ queue.push(q); return; } busy = true; add('me', '<p>' + esc(q) + '</p>'); reply(answer(q)); }
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+  let started = false;
+  function open(on){
+    panel.hidden = !on; root.classList.toggle('open', on); fab.setAttribute('aria-expanded', String(on));
+    if (on && !started){ started = true; reply(HELLO); setChips(['about','projects','hire','thesis']); }
+    if (on) setTimeout(() => input.focus({ preventScroll:true }), 60); else fab.focus({ preventScroll:true });
+  }
+  fab.addEventListener('click', () => open(true));
+  closeB.addEventListener('click', () => open(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  window.__askOmar = { open: () => open(true), ask: q => { open(true); setTimeout(() => ask(q), started ? 50 : 1400); } };
+})();
+</script>
+
+<!-- Small touches shared by every view: magnetic buttons, springy presses, menus that grow out of their buttons, a reading-progress bar. The normal cursor stays. -->
+<style>
+::selection{background:#c99a3b;color:#1a1206}
+html.tx .ovs-panel,html.tx .oc-panel{animation:none}
+.tx-prog{position:fixed;left:0;top:0;z-index:99990;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:#c99a3b;pointer-events:none}
+</style>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
+  const PROG = false;
+  if (reduce) return;
+  document.documentElement.classList.add('tx');
+
+  /* ---------- springs: every moving thing eases toward a target, so nothing jumps ---------- */
+  const live = new Set();
+  const st = el => el.__tx || (el.__tx = { x:0, y:0, vx:0, vy:0, tx:0, ty:0, s:1, vs:0, ts:1 });
+  function loop(){
+    for (const el of live){
+      const s = st(el);
+      s.vx += ((s.tx - s.x)*220 - s.vx*20)/60; s.vy += ((s.ty - s.y)*220 - s.vy*20)/60; s.vs += ((s.ts - s.s)*520 - s.vs*24)/60;
+      s.x += s.vx/60; s.y += s.vy/60; s.s += s.vs/60;
+      el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`; el.style.scale = s.s.toFixed(4);
+      if (Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) + Math.abs(s.vx) + Math.abs(s.vy) < .05 && Math.abs(s.ts - s.s) + Math.abs(s.vs) < .001){ if (!s.tx && !s.ty) el.style.translate = ''; if (s.ts === 1) el.style.scale = ''; live.delete(el); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- magnetic buttons and springy presses ---------- */
+  const MAG = 'a.btn,button.btn,.enter,.pill,.ovs-pill,.oc-fab,.start,a.go,.skip,.welcome,.choose button,.icon-btn,.read,a.cta,.btn-o,.btn-l,.mbtn,.term-btn,.oc-chips button,.oc-form button,.oc-x,.turn,.links a,.list-link,.alt';
+  const PRESS = MAG + ',button,[role=button]';
+  const isMag = el => el && !el.closest('.mag,[data-no-magnet]') && el.getBoundingClientRect().width < 420;
+  if (fine){
+    addEventListener('pointermove', e => {
+      const el = e.target.closest && e.target.closest(MAG);
+      if (cur && cur !== el){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; }
+      if (el && isMag(el)){
+        cur = el; const r = el.getBoundingClientRect(), s = st(el), k = r.width > 240 ? .14 : .3;
+        s.tx = Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width/2 - s.x))*k)); s.ty = Math.max(-10, Math.min(10, (e.clientY - (r.top + r.height/2 - s.y))*k*1.2)); live.add(el);
+      }
+    }, { passive:true });
+    document.addEventListener('pointerleave', () => { if (cur){ const s = st(cur); s.tx = s.ty = 0; live.add(cur); cur = null; } });
+  }
+  let cur = null;
+  addEventListener('pointerdown', e => { const el = e.target.closest && e.target.closest(PRESS); if (!el || el.closest('.mag,canvas')) return; if (el.getBoundingClientRect().width > 420) return; const s = st(el); s.ts = .93; live.add(el);
+    const up = () => { s.ts = 1; live.add(el); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }, { passive:true });
+
+  /* ---------- menus grow out of the button that opened them ---------- */
+  function grow(panel, btn){
+    const now = performance.now(); if (now - (panel.__gt || 0) < 300) return; panel.__gt = now;
+    const p = panel.getBoundingClientRect(), b = btn.getBoundingClientRect(); if (!p.width || !b.width) return;
+    const w = Math.min(b.width, p.width), h = Math.min(b.height, p.height);
+    const x0 = Math.max(0, Math.min(p.width - w, b.left - p.left)), y0 = Math.max(0, Math.min(p.height - h, b.top - p.top));
+    const dx = (b.left - p.left) - x0, dy = (b.top - p.top) - y0, rr = getComputedStyle(panel).borderTopLeftRadius || '16px';
+    panel.animate([
+      { clipPath:`inset(${y0}px ${p.width - x0 - w}px ${p.height - y0 - h}px ${x0}px round ${h/2}px)`, translate:`${dx}px ${dy}px`, opacity:.4 },
+      { clipPath:`inset(0px 0px 0px 0px round ${rr})`, translate:'0px 0px', opacity:1 }
+    ], { duration:560, easing:'cubic-bezier(.2,.9,.1,1)' });
+    [...panel.querySelectorAll('a,[role=menuitem],.oc-m,.oc-chips button,.oc-head,.oc-form,li')].slice(0, 14).forEach((el, i) => el.animate([{ opacity:0, translate:'0 10px' }, { opacity:1, translate:'0 0' }], { duration:420, delay:140 + i*38, easing:'cubic-bezier(.2,.9,.1,1)', fill:'backwards' }));
+  }
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[aria-controls][aria-expanded]'); if (!btn) return;
+    requestAnimationFrame(() => { if (btn.getAttribute('aria-expanded') !== 'true') return; const panel = document.getElementById(btn.getAttribute('aria-controls')); if (panel && !panel.hidden && panel.getClientRects().length) grow(panel, btn); });
+  }, true);
+  // the chat can also be opened from page buttons (the Sphinx, "Ask" buttons): grow those from the chat button
+  if (window.MutationObserver){ const oc = document.querySelector('.oc-panel'); if (oc) new MutationObserver(() => { if (!oc.hidden && !oc.__grown){ oc.__grown = 1; requestAnimationFrame(() => { if (!oc.getAnimations().length) grow(oc, document.querySelector('.oc-fab')); }); } if (oc.hidden) oc.__grown = 0; }).observe(oc, { attributes:true, attributeFilter:['hidden'] }); }
+
+  /* ---------- reading progress on long pages ---------- */
+  if (PROG){
+    const bar = document.createElement('div'); bar.className = 'tx-prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    const upd = () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY/m) : 0})`; };
+    addEventListener('scroll', upd, { passive:true }); upd();
+  }
+})();
+</script>
+
+</body>
+</html>
