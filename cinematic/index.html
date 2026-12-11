@@ -446,7 +446,7 @@ body.has-win .scrim{opacity:1;pointer-events:auto}
       <p class="kicker" data-scramble>Experience</p>
       <h2 data-split>Where I've worked</h2>
       <ul class="xp">
-        <li class="fade"><small>2026–now</small><div><b>ERP Support Engineer, Powerline</b><span>ERPNext on the Frappe Framework, user tickets in Frappe Helpdesk, and AI agents to automate the path from order to factory. I also handle QA for the launch of Seafood Factory's new website, admin panel and mobile apps.</span></div></li>
+        <li class="fade"><small>2026–now</small><div><b>ERP Support Engineer and Software Developer, Powerline</b><span>ERPNext on the Frappe Framework, user tickets in Frappe Helpdesk, and AI agents to automate the path from order to factory. I also handle QA for the launch of Seafood Factory's new website, admin panel and mobile apps.</span></div></li>
         <li class="fade" style="--d:60"><small>2025</small><div><b>Junior Software Developer, I-Axiom Cloud ERP</b><span>ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD, and Razor Pages dashboards with pagination and filtering.</span></div></li>
         <li class="fade" style="--d:100"><small>2024</small><div><b>Pathfinder Intern, BSH Home Appliances Egypt</b><span>Rotations through IT, marketing, logistics and HR, including factory IT infrastructure.</span></div></li>
         <li class="fade" style="--d:200"><small>2021–26</small><div><b>B.Sc. Computer Science and Engineering, GUC</b><span>Overall grade Very Good, thesis graded Excellent.</span></div></li>
@@ -607,7 +607,7 @@ RENDER.about = (b) => {
       <div class="facts"><span>GUC, class of 2026</span><span>Thesis graded Excellent</span><span>Arabic · English · French</span><span>German and Spanish, fair</span></div>
     </div></div>
     <div class="sect"><h3>Experience</h3><ol class="tl">
-      <li><b>ERP Support Engineer, Powerline</b><small>Sep 2026 – now</small><p>Powerline makes electrical panels in Egypt. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.</p></li>
+      <li><b>ERP Support Engineer and Software Developer, Powerline</b><small>Sep 2026 – now</small><p>Powerline makes electrical panels in Egypt. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.</p></li>
       <li><b>QA for the platform launch, Seafood Factory</b><small>2026 – now</small><p>Part of the team launching Seafood Factory's new website, admin panel and mobile apps. I handle quality assurance, testing every flow end to end so issues get fixed before customers see them.</p></li>
       <li><b>Junior Software Developer, I-Axiom Cloud ERP</b><small>Apr – Sep 2025</small><p>ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows, and Razor Pages dashboards with pagination and filtering.</p></li>
       <li><b>Pathfinder Intern, BSH Home Appliances Egypt</b><small>Summer 2024</small><p>Rotations through IT, marketing, logistics and HR, including factory IT infrastructure.</p></li>
@@ -692,7 +692,7 @@ Full-stack apps, AI systems and 3D games. Right wing on the handball court.`),
               <span class="s">Status</span>   <span class="g">open to work</span>`),
     ls: () => print(PROJECTS.map(p => `<span class="b">${p.id.padEnd(8)}</span> ${esc(p.name)}`).join('\n') + `\n<span class="d">cat &lt;name&gt; for details</span>`),
     cat: (a) => { const p = PROJECTS.find(p => p.id === a); if (!p) return print(`cat: ${esc(a||'')}: no such project. Try <span class="b">ls</span>`); print(`<span class="s">${esc(p.name)}</span>  <span class="d">${p.when}</span>\n${esc(p.text)}\n<span class="d">stack:</span> ${p.stack.join(', ')}${p.repo ? `\n<span class="d">code:</span> <a href="${p.repo}" target="_blank" rel="noopener">${p.repo.replace('https://','')}</a>` : ''}${p.demo ? `\n<span class="d">demo:</span> open ${p.demo[0]}` : ''}`); },
-    experience: () => print(`<span class="s">2026</span>  ERP Support Engineer, Powerline (ERPNext, Frappe)
+    experience: () => print(`<span class="s">2026</span>  ERP Support Engineer and Software Developer, Powerline (ERPNext, Frappe)
 <span class="s">2026</span>  QA for the platform launch, Seafood Factory (web, admin, mobile)
 <span class="s">2025</span>  Junior Software Developer, I-Axiom Cloud ERP (C#, .NET, Oracle)
 <span class="s">2024</span>  Pathfinder Intern, BSH Home Appliances Egypt
@@ -1329,7 +1329,7 @@ RENDER.maze = (b, ctx) => {
   /* ---------- what I know: every answer comes from the portfolio ---------- */
   const KB = [
     { id:'about', k:'who are you about yourself introduce tell me omar background summary', q:'Who are you?',
-      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels.",
+      a:"I'm Omar Tamer, a software engineer from Cairo. I graduated in Computer Science and Engineering from the German University in Cairo in 2026, and I build full-stack apps and AI systems. Today I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels.",
       links:[L('My CV', CV), L('GitHub', GH)], next:['powerline','thesis','skills'] },
     { id:'edu', k:'education university study studied degree guc german university cairo graduate graduated grade gpa bachelor school', q:'Where did you study?',
       a:"I studied Computer Science and Engineering at the German University in Cairo (2021 to 2026). I graduated with a Very Good grade, and my bachelor thesis was graded Excellent.", next:['thesis','work'] },
@@ -1356,13 +1356,13 @@ RENDER.maze = (b, ctx) => {
       a:"Seven projects: my cartoonizing thesis, a Graph-RAG hotel assistant, Ducksplorer (a MERN travel platform), a 3D maze game in OpenGL, JavaXSQL (a database engine with B+ trees), a Java survival game and JOAL, a charity platform. Ask me about any of them.",
       next:['thesis','hotel','duck'] },
     { id:'powerline', k:'powerline current currently nowadays today panels electrical erpnext frappe helpdesk tickets support engineer agents automate automation order factory', q:'Where do you work now?',
-      a:"Since September 2026 I'm an ERP Support Engineer at Powerline, an Egyptian maker of electrical panels. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.",
+      a:"Since September 2026 I'm an ERP Support Engineer and Software Developer at Powerline, an Egyptian maker of electrical panels. I look after its ERPNext system on the Frappe Framework, handle user tickets through Frappe Helpdesk, and help automate the path from customer order to factory floor with AI agents.",
       next:['seafood','work','erp'] },
     { id:'seafood', k:'seafood factory seafoodfactory launch testing tester test qa quality website admin panel apps sister', q:'What do you do at Seafood Factory?',
       a:"Seafood Factory is a Powerline sister company, and I'm part of the team launching its new website, admin panel and mobile apps. I handle quality assurance: I test every flow end to end across the website, the apps and the admin side, so issues get fixed before customers see them.",
       next:['powerline','work'] },
     { id:'work', k:'experience work job worked internship intern iaxiom i-axiom erp company employer career bsh pathfinder', q:'Where have you worked?',
-      a:"Right now I'm an ERP Support Engineer at Powerline (since September 2026), and I handle QA for the launch of its sister company Seafood Factory's new website and apps. Before that, at I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
+      a:"Right now I'm an ERP Support Engineer and Software Developer at Powerline (since September 2026), and I handle QA for the launch of its sister company Seafood Factory's new website and apps. Before that, at I-Axiom Cloud ERP in 2025, I built ERP modules for client companies in C#, .NET and Oracle: SQL, stored procedures, CRUD flows and Razor Pages screens with pagination and filtering. Before that, in summer 2024, I did BSH Home Appliances Egypt's Pathfinder rotation across IT, logistics, marketing and HR.",
       links:[L('My CV', CV)], next:['powerline','erp','hire'] },
     { id:'erp', k:'erp oracle stored procedures razor pages dotnet .net c# csharp enterprise', q:'What did you do in ERP?',
       a:"I worked across the stack: Oracle SQL and stored procedures on the back end, C# on .NET, and Razor Pages screens on the front end, including pagination and filtering. We worked in sprints with planning, testing and releases through Git.", next:['work','skills'] },
@@ -1375,7 +1375,7 @@ RENDER.maze = (b, ctx) => {
     { id:'backend', k:'backend back end api rest server', q:'Are you more frontend or backend?',
       a:"Both, but I lean backend: APIs, databases and the logic between them. I've built back ends in Flask, Node and Express, Spring Boot and .NET, and front ends in React and Razor Pages.", next:['skills','hire'] },
     { id:'hire', k:'hire hiring available availability open to work opportunities job role position looking freelance remote contract', q:'Are you open to work?',
-      a:"I work at Powerline as an ERP Support Engineer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
+      a:"I work at Powerline as an ERP Support Engineer and Software Developer right now, and I'm always happy to hear about full-stack, backend or applied AI work. The fastest way to reach me is email: omartamer1009@gmail.com.",
       links:[L('Email me', MAIL), L('My CV', CV), L('LinkedIn', LI)], next:['why','contact'] },
     { id:'why', k:'why should we hire you strengths strength good fit value bring', q:'Why should we hire you?',
       a:"I can take something from the database to the screen, I've shipped ERP features for real client companies, and my thesis shows I can turn a research idea into a working app. I also learn new stacks fast and I'm honest about what I don't know yet.", next:['hire','projects'] },
