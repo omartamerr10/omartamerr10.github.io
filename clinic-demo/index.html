@@ -31,7 +31,7 @@ a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;curso
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:4px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .18s var(--ease),background .18s}
 .btn:hover{background:#ffcc4d}.btn:active{transform:scale(.97)}
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;height:60px;padding:0 var(--m);background:var(--enamel)}
-.bar .name{font:400 26px/1 Rakkas,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
+.bar .name{font:400 26px/1 Rakkas,serif;text-decoration:none;margin-inline-end:auto;white-space:nowrap}.bar small{font:700 15px/1 Almarai,sans-serif;margin-inline-start:14px;color:var(--red)}
 .bar a:not(.name):not(.btn),.bar button{font-size:16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .bar a:not(.name):not(.btn):hover,.bar button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .bar .btn{min-height:42px;padding:6px 20px;font-size:16px}
@@ -100,7 +100,7 @@ html[lang=en] footer .big{font-size:clamp(54px,15vw,270px)}footer p{max-width:62
 .wait{opacity:0;transform:translateY(28px)}[data-in]{transition:opacity .6s var(--d,0s),transform .7s var(--d,0s) var(--ease)}.wait.in{opacity:1;transform:none}
 @media(max-width:1100px){.bar a.x:not(.btn):not(.name){display:none}}
 @media(max-width:819px){
- body{font-size:17px}.pin canvas,.pin .poster{inset:56px 0 0;height:calc(100% - 56px)}.bar{height:56px;gap:14px}.bar .name{font-size:23px}#load{top:56px}
+ body{font-size:17px}.pin canvas,.pin .poster{inset:56px 0 0;height:calc(100% - 56px)}.bar{height:56px;gap:14px}.bar .name{font-size:22px}.bar small{display:block;margin:4px 0 0;font-size:13px}#load{top:56px}
  #stage{height:820svh}
  .beat{inset-inline:10px;bottom:10px;width:auto;padding:20px 20px 22px}
  .beat h1{font-size:clamp(40px,12.2vw,54px)}.beat h2{font-size:clamp(34px,9.6vw,44px)}.beat p{margin-top:10px;font-size:16.5px;line-height:1.55}.beat .btn,.act .status{margin-top:14px}
@@ -116,7 +116,7 @@ html[lang=en] footer .big{font-size:clamp(54px,15vw,270px)}footer p{max-width:62
 </head>
 <body>
 <header class="bar">
- <a class="name" href="#top" data-t="name">عيادة نموذج</a>
+ <a class="name" href="#top"><span data-t="name">عيادة نموذج</span><small data-t="tag">موقع تجريبي</small></a>
  <a class="x" href="#prices" data-t="n1">الأسعار</a><a class="x" href="#before" data-t="n2">المواعيد والأسئلة</a>
  <button id="sun" type="button" class="hide">شوفها بالليل</button><button id="lang" type="button" lang="en">English</button>
  <a class="btn" href="#book" data-t="n3">احجز</a>
@@ -177,7 +177,7 @@ html[lang=en] footer .big{font-size:clamp(54px,15vw,270px)}footer p{max-width:62
 </main>
 <footer><p class="big" data-t="big">عمارة الضرس</p><p data-t="ft">موقع تجريبي. العيادة والعنوان والأسعار والأسماء كلها متألفة، والعمارة متصممة ومترسمة 3D مخصوص للموقع ده. تصميم وتنفيذ عمر تامر، 2026.</p></footer>
 <script type="application/json" id="en">{
-"name":"Namozag Dental","n1":"Prices","n2":"Hours and questions","n3":"Book",
+"name":"Namozag Dental","tag":"Sample site","n1":"Prices","n2":"Hours and questions","n3":"Book",
 "h0":"Come up, nothing bites","p0":"Namozag Dental: check-ups, fillings, cleaning and braces. You know the price before we start.","b0":"Book a check-up",
 "h1":"Tell Saber you’re here for the clinic","p1":"He is at the door Saturday to Thursday, 3 to 9 pm. The lift works.",
 "h2":"See inside before you come","p2":"Reception below, treatment in the middle, <span class='nb'>X-ray</span> on top. No closed doors on any floor.",
